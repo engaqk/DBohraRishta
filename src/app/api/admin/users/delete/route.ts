@@ -27,8 +27,23 @@ export async function POST(request: Request) {
         const userDoc = await userRef.get();
         const userData = userDoc.data();
 
-        // 2. Clear Firestore user data
-        await userRef.delete();
+        // 2. Clear Firestore user data and all associated requests
+        const batch = adminDb.batch();
+        batch.delete(userRef);
+
+        // Delete all rishta_requests where this user was sender or recipient
+        const reqSnap1 = await adminDb.collection('rishta_requests').where('from', '==', userId).get();
+        reqSnap1.forEach(d => batch.delete(d.ref));
+        const reqSnap2 = await adminDb.collection('rishta_requests').where('to', '==', userId).get();
+        reqSnap2.forEach(d => batch.delete(d.ref));
+
+        // Delete bookmarks & views for this user
+        const bSnap1 = await adminDb.collection('bookmarks').where('userId', '==', userId).get();
+        bSnap1.forEach(d => batch.delete(d.ref));
+        const bSnap2 = await adminDb.collection('bookmarks').where('profileId', '==', userId).get();
+        bSnap2.forEach(d => batch.delete(d.ref));
+
+        await batch.commit();
 
         // 3. Delete from Firebase Auth if exists
         try {

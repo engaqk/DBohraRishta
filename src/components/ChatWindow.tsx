@@ -32,6 +32,7 @@ interface ChatMessage {
 export default function ChatWindow({ connectionId, otherUserId, otherUserName, otherUserImageUrl, isInterestAccepted = false, otherUserMobile, otherUserEmail, onClose, onStartCall, onBrowseProfiles }: ChatWindowProps) {
     const router = useRouter();
     const { user } = useAuth();
+    const [resolvedOtherUserName, setResolvedOtherUserName] = useState<string>(otherUserName && otherUserName !== 'Unknown Member' ? otherUserName : 'Candidate');
     const [mySenderName, setMySenderName] = useState<string>(user?.displayName || 'Candidate');
     const [otherUserStatus, setOtherUserStatus] = useState<{ isOnline: boolean; lastActive: any } | null>(null);
     const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -90,6 +91,9 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
         const unsub = onSnapshot(doc(db, 'users', otherUserId), (snap) => {
             if (snap.exists()) {
                 const data = snap.data();
+                if (data?.name && data.name.trim() && data.name.trim().toLowerCase() !== 'unknown member') {
+                    setResolvedOtherUserName(data.name.trim());
+                }
                 setOtherUserStatus({ 
                     isOnline: data.isOnline || false, 
                     lastActive: data.lastActive 
@@ -387,14 +391,14 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                     <div 
                         onClick={() => router.push(`/profile?id=${otherUserId}&from=chat`)}
                         className="flex items-center gap-2 cursor-pointer group/user p-1 -m-1 rounded-2xl hover:bg-white/15 transition-all min-w-0 flex-1"
-                        title={`View ${otherUserName}'s full biodata and photos`}
+                        title={`View ${resolvedOtherUserName}'s full biodata and photos`}
                     >
                         <div className="relative shrink-0">
                             <div className="w-9 h-9 sm:w-10 sm:h-10 bg-rose-100 text-[#881337] rounded-full flex items-center justify-center font-bold text-base sm:text-lg overflow-hidden border-2 border-white/80 shadow-sm group-hover/user:scale-105 transition-transform">
                                 {otherUserImageUrl ? (
-                                    <img src={otherUserImageUrl} alt={otherUserName} className="w-full h-full object-cover" />
+                                    <img src={otherUserImageUrl} alt={resolvedOtherUserName} className="w-full h-full object-cover" />
                                 ) : (
-                                    otherUserName.charAt(0)
+                                    resolvedOtherUserName.charAt(0)
                                 )}
                             </div>
                             {otherUserStatus?.isOnline && (
@@ -403,7 +407,7 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                         </div>
                         <div className="min-w-0 flex-1 text-left">
                             <h3 className="font-bold leading-tight truncate group-hover/user:underline text-sm sm:text-base">
-                                {otherUserName}
+                                {resolvedOtherUserName}
                             </h3>
                             <p className="text-[10px] text-rose-200 font-medium truncate leading-none mt-0.5">
                                 {formatLastSeen()}

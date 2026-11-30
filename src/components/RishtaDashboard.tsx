@@ -1870,23 +1870,39 @@ export default function RishtaDashboard() {
                 }
 
                 try {
+                    if (!targetId || targetId === user.uid || targetId.includes('service-account') || targetId.includes('admin-')) continue;
+
                     const uRef = await getDoc(doc(db, "users", targetId));
-                    if (uRef.exists()) {
-                        const uData = uRef.data();
-                        if (uData.status === 'archived') continue;
-                        resolvedRequests.push({
-                            ...req,
-                            otherUserName: uData.name || "Unknown Member",
-                            otherUserAge: uData.dob ? Math.floor((new Date().getTime() - new Date(uData.dob).getTime()) / 31557600000) : 25,
-                            otherUserLocation: uData.location || uData.hizratLocation || "Global Network",
-                            otherUserEducation: uData.education || uData.profession || "Graduated",
-                            otherUserMobile: uData.mobile ? formatMobileDisplay(uData.mobileCode, uData.mobile) : "Not Shared",
-                            otherUserEmail: uData.email || "Not Shared",
-                            otherUserLibasUrl: uData.libasImageUrl || null,
-                            otherUserBlurSecurityEnabled: uData.isBlurSecurityEnabled !== false,
-                            otherUserId: targetId,
-                        });
-                    }
+                    if (!uRef.exists()) continue;
+
+                    const uData = uRef.data();
+                    if (!uData) continue;
+
+                    // Exclude internal admin / service accounts
+                    if (uData.role === 'admin') continue;
+
+                    // Exclude archived, deleted, or deactivated accounts
+                    if (uData.status === 'archived' || uData.status === 'deleted' || uData.status === 'deactivated') continue;
+
+                    // Exclude users without a valid real name (prevent "Unknown Member" / blank profiles from showing)
+                    const validName = (uData.name || '').trim();
+                    if (!validName || validName.toLowerCase() === 'unknown' || validName.toLowerCase() === 'unknown member') continue;
+
+                    // Exclude incomplete registration drafts
+                    if (uData.isCandidateFormComplete === false) continue;
+
+                    resolvedRequests.push({
+                        ...req,
+                        otherUserName: validName,
+                        otherUserAge: uData.dob ? Math.floor((new Date().getTime() - new Date(uData.dob).getTime()) / 31557600000) : 25,
+                        otherUserLocation: uData.location || uData.hizratLocation || "Global Network",
+                        otherUserEducation: uData.education || uData.profession || "Graduated",
+                        otherUserMobile: uData.mobile ? formatMobileDisplay(uData.mobileCode, uData.mobile) : "Not Shared",
+                        otherUserEmail: uData.email || "Not Shared",
+                        otherUserLibasUrl: uData.libasImageUrl || null,
+                        otherUserBlurSecurityEnabled: uData.isBlurSecurityEnabled !== false,
+                        otherUserId: targetId,
+                    });
                 } catch (e) { }
             }
 
@@ -2315,7 +2331,7 @@ export default function RishtaDashboard() {
 
         switch (activeTab) {
             case 'requests':
-                const pendingRequests = (allRequests || []).filter(r => r && r.status === "pending_response");
+                const pendingRequests = (allRequests || []).filter(r => r && r.status === "pending_response" && r.otherUserName && r.otherUserName !== 'Unknown Member');
                 return (
                     <section className="lg:col-span-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <div className="flex justify-between items-center mb-6">
@@ -2414,7 +2430,8 @@ export default function RishtaDashboard() {
                 );
             case 'messages':
                 const acceptedRequests = allRequests.filter(r => 
-                    r.status === "accepted" || (isOpenChatActive && (r.isOpenChat || r.status === "open_chat"))
+                    r && r.otherUserName && r.otherUserName !== 'Unknown Member' &&
+                    (r.status === "accepted" || (isOpenChatActive && (r.isOpenChat || r.status === "open_chat")))
                 );
 
                 if (activeChat) {

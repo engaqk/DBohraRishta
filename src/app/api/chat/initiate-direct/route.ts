@@ -17,6 +17,24 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: 'Missing currentUserId or targetUserId' }, { status: 400 });
         }
 
+        if (targetUserId.includes('service-account') || targetUserId.includes('admin-') || currentUserId === targetUserId) {
+            return NextResponse.json({ error: 'Invalid candidate target' }, { status: 400 });
+        }
+
+        const [currUserDoc, targetUserDoc] = await Promise.all([
+            adminDb.collection('users').doc(currentUserId).get(),
+            adminDb.collection('users').doc(targetUserId).get()
+        ]);
+
+        if (!currUserDoc.exists || !targetUserDoc.exists) {
+            return NextResponse.json({ error: 'Candidate profile not found' }, { status: 404 });
+        }
+
+        const targetData = targetUserDoc.data();
+        if (targetData?.status === 'archived' || targetData?.status === 'deleted' || targetData?.status === 'deactivated' || !targetData?.name) {
+            return NextResponse.json({ error: 'Candidate profile is inactive or incomplete' }, { status: 400 });
+        }
+
         const sortedIds = [currentUserId, targetUserId].sort();
         const roomId = `direct_${sortedIds.join('_')}`;
 

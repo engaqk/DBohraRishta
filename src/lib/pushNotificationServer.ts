@@ -155,8 +155,11 @@ export async function sendPushNotificationToUser(
             await adminDb.collection('users').doc(uid).collection('notifications').add({
                 title: payload.title,
                 body: payload.body,
+                message: payload.body,
                 link: targetUrl,
                 data: payload.data || {},
+                audience: payload.data?.audience || 'candidate',
+                isRead: false,
                 unread: true,
                 createdAt: admin.firestore.FieldValue.serverTimestamp()
             });
@@ -218,7 +221,11 @@ export async function notifyAdmins(payload: PushNotificationPayload) {
 
         return await sendPushNotificationToUser(adminIds, {
             ...payload,
-            url: payload.url || '/admin/approvals'
+            url: payload.url || '/admin/approvals',
+            data: {
+                ...(payload.data || {}),
+                audience: 'admin'
+            }
         });
     } catch (err) {
         console.error('[PushServer] Error notifying admins:', err);

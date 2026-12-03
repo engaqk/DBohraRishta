@@ -46,9 +46,35 @@ export default function PushNotificationHandler() {
         if (typeof window === "undefined") return;
 
         const unsubscribe = subscribeForegroundMessages((payload: any) => {
-            const title = payload?.notification?.title || payload?.data?.title || "53DBohraRishta Notification";
-            const body = payload?.notification?.body || payload?.data?.body || "";
-            const targetUrl = payload?.data?.url || payload?.fcmOptions?.link || "/";
+            const data = payload?.data || {};
+            const isAdminSession =
+                typeof window !== "undefined" &&
+                (localStorage.getItem("admin_auth_token") === "secure_admin_session_active" ||
+                    window.location.pathname.startsWith("/admin"));
+
+            // 1. Admin notifications must only be visible to admins
+            if (data.audience === "admin" && !isAdminSession) {
+                return;
+            }
+
+            // 2. Candidate notifications must not appear in admin-only views
+            if (data.audience === "candidate" && window.location.pathname.startsWith("/admin")) {
+                return;
+            }
+
+            // 3. Never show a notification intended for a different user
+            if (data.targetUserId && user?.uid && data.targetUserId !== user.uid) {
+                return;
+            }
+
+            // 4. Never show a self-notification to the sender
+            if (data.senderId && user?.uid && data.senderId === user.uid) {
+                return;
+            }
+
+            const title = payload?.notification?.title || data.title || "53DBohraRishta Notification";
+            const body = payload?.notification?.body || data.body || "";
+            const targetUrl = data.url || payload?.fcmOptions?.link || "/";
 
             // Render interactive floating toast
             toast.custom(
@@ -107,7 +133,7 @@ export default function PushNotificationHandler() {
         return () => {
             if (typeof unsubscribe === "function") unsubscribe();
         };
-    }, [router]);
+    }, [router, user?.uid]);
 
     return null;
 }

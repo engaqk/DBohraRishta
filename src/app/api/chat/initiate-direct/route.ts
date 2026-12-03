@@ -35,6 +35,12 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: 'Candidate profile is inactive or incomplete' }, { status: 400 });
         }
 
+        const currGender = (currUserDoc.data()?.gender || '').toLowerCase().trim();
+        const targetGender = (targetData?.gender || '').toLowerCase().trim();
+        if (currGender && targetGender && currGender === targetGender) {
+            return NextResponse.json({ error: 'Same-gender communication is not permitted' }, { status: 403 });
+        }
+
         const sortedIds = [currentUserId, targetUserId].sort();
         const roomId = `direct_${sortedIds.join('_')}`;
 

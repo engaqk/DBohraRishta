@@ -1285,7 +1285,9 @@ export default function RishtaDashboard() {
             limit(30)
         );
         const unsub = onSnapshot(q, (snap) => {
-            const notifs = snap.docs.map(d => ({ id: d.id, ...d.data() } as any));
+            const notifs = snap.docs
+                .map(d => ({ id: d.id, ...d.data() } as any))
+                .filter(n => n.audience !== 'admin' && n.data?.audience !== 'admin');
             setNotifications(notifs);
 
             // Calculate unread
@@ -1297,6 +1299,7 @@ export default function RishtaDashboard() {
                 snap.docChanges().forEach((change) => {
                     if (change.type === 'added') {
                         const data = change.doc.data();
+                        if (data.audience === 'admin' || data.data?.audience === 'admin') return;
                         const title = data.title || 'New Notification';
                         const body = data.message || data.body || 'You have an update on 53DBohraRishta';
                         

@@ -11,20 +11,28 @@ export default function RefreshManager() {
     useEffect(() => {
         const checkVersion = async () => {
             try {
-                const res = await fetch('/api/version', { cache: 'no-store' });
+                const res = await fetch(`/api/version?t=${Date.now()}`, { cache: 'no-store' });
                 const data = await res.json();
                 const currentServerVersion = data.version;
+                if (!currentServerVersion || currentServerVersion === 'development') return;
 
-                if (currentVersionRef.current === null) {
+                const storedVersion = localStorage.getItem('app_build_version');
+
+                if (!storedVersion) {
+                    localStorage.setItem('app_build_version', currentServerVersion);
                     currentVersionRef.current = currentServerVersion;
-                } else if (currentVersionRef.current !== currentServerVersion && currentServerVersion !== 'development') {
-                    console.log("New version detected:", currentServerVersion);
+                    return;
+                }
+
+                if (storedVersion !== currentServerVersion) {
+                    console.log("New version detected:", currentServerVersion, "replacing:", storedVersion);
 
                     // If user is actively typing in a form or input, postpone reload
                     const activeEl = document.activeElement;
                     const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || (activeEl as HTMLElement).isContentEditable);
 
                     if (!isTyping) {
+                        localStorage.setItem('app_build_version', currentServerVersion);
                         try {
                             if ('caches' in window) {
                                 const cacheKeys = await caches.keys();
@@ -35,6 +43,7 @@ export default function RefreshManager() {
                         (window as any).location.reload();
                     } else {
                         sessionStorage.setItem('pendingUpdate', 'true');
+                        sessionStorage.setItem('pendingUpdateVersion', currentServerVersion);
                     }
                 }
             } catch (e) {}
@@ -65,7 +74,10 @@ export default function RefreshManager() {
     useEffect(() => {
         if (sessionStorage.getItem('pendingUpdate') === 'true') {
             console.log("Applying pending update silently on navigation...");
+            const nextVer = sessionStorage.getItem('pendingUpdateVersion');
+            if (nextVer) localStorage.setItem('app_build_version', nextVer);
             sessionStorage.removeItem('pendingUpdate');
+            sessionStorage.removeItem('pendingUpdateVersion');
             try {
                 if ('caches' in window) {
                     caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).finally(() => {

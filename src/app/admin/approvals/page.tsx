@@ -14,6 +14,7 @@ import BroadcastTab from "@/components/admin/BroadcastTab";
 import SmsBroadcastTab from "@/components/admin/SmsBroadcastTab";
 import PushNotificationTab from "@/components/admin/PushNotificationTab";
 import AuditLogsTab from "@/components/admin/AuditLogsTab";
+import AdminNotificationsTab from "@/components/admin/AdminNotificationsTab";
 import OpenChatController from "@/components/admin/OpenChatController";
 import SoulSyncController from "@/components/admin/SoulSyncController";
 import CoffeeController from "@/components/admin/CoffeeController";
@@ -89,7 +90,7 @@ export default function AdminVerificationPage() {
     // Auth Directory States
     const [authUsers, setAuthUsers] = useState<any[]>([]);
     const [loadingAuth, setLoadingAuth] = useState(false);
-    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit'>('firestore');
+    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications'>('firestore');
     const [showFeatureControls, setShowFeatureControls] = useState(false);
     const [adminSection, setAdminSection] = useState<'pipeline' | 'selfie' | 'video' | 'latest'>('pipeline');
     const [isSyncing, setIsSyncing] = useState(false);
@@ -693,6 +694,14 @@ export default function AdminVerificationPage() {
                         <ShieldAlert className="w-3.5 h-3.5" />
                         <span>Audit Logs</span>
                         {activeMainTab === 'audit' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
+                    </button>
+                    <button
+                        onClick={() => setActiveMainTab('notifications')}
+                        className={`py-2.5 px-3 sm:px-4 text-xs font-black uppercase tracking-wider transition-all relative flex items-center gap-1.5 shrink-0 cursor-pointer ${activeMainTab === 'notifications' ? 'text-[#881337]' : 'text-gray-400 hover:text-gray-600'}`}
+                    >
+                        <Bell className="w-3.5 h-3.5" />
+                        <span>Admin Alerts</span>
+                        {activeMainTab === 'notifications' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
                     </button>
                 </div>
 
@@ -1695,6 +1704,8 @@ export default function AdminVerificationPage() {
                         <SmsBroadcastTab />
                     ) : activeMainTab === 'audit' ? (
                         <AuditLogsTab />
+                    ) : activeMainTab === 'notifications' ? (
+                        <AdminNotificationsTab />
                     ) : null
                 )}
                 {/* Image Full-View Modal for Admin */}

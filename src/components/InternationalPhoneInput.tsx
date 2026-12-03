@@ -102,22 +102,26 @@ export default function InternationalPhoneInput({
                 disabled ? "bg-gray-100 opacity-75 cursor-not-allowed" : "bg-gray-50"
             } ${hasError ? "border-red-500 ring-1 ring-red-500" : "border-gray-200 focus-within:ring-2 focus-within:ring-[#881337]"}`}
         >
-            <div className="relative flex items-center pl-3 pr-1 border-r border-gray-200 shrink-0">
+            <div className="relative flex items-center gap-1.5 pl-3 pr-2.5 py-4 border-r border-gray-200 shrink-0 select-none">
                 <img
                     src={`https://flagcdn.com/w20/${country.code.toLowerCase()}.png`}
                     alt={country.name}
-                    className="w-5 h-3.5 object-cover rounded-[2px] shrink-0 mr-1.5"
+                    className="w-5 h-3.5 object-cover rounded-[2px] shrink-0"
                 />
+                <span className="text-sm font-bold text-gray-800 whitespace-nowrap">{country.dialCode}</span>
+                <svg className="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                </svg>
                 <select
                     aria-label="Country code"
                     disabled={disabled}
                     value={country.code}
                     onChange={handleCountryChange}
-                    className="bg-transparent py-4 pr-1 text-sm font-bold text-gray-800 outline-none cursor-pointer"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 >
                     {COUNTRY_PHONE_LIST.map((c) => (
                         <option key={c.code} value={c.code}>
-                            {c.dialCode} {c.name}
+                            {c.dialCode} — {c.name}
                         </option>
                     ))}
                 </select>
@@ -129,8 +133,8 @@ export default function InternationalPhoneInput({
                 value={localNumber}
                 onChange={handleNumberChange}
                 maxLength={country.maxDigits}
-                placeholder={`${country.placeholder} (${country.maxDigits} digits)`}
-                className="w-full bg-transparent px-4 py-4 outline-none font-semibold text-gray-900 text-sm"
+                placeholder={country.placeholder}
+                className="flex-1 min-w-0 w-full bg-transparent px-3.5 py-4 outline-none font-semibold text-gray-900 text-sm sm:text-base"
             />
         </div>
     );

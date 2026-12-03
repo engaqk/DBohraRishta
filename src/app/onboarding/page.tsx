@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/contexts/AuthContext";
 import { doc, setDoc, addDoc, collection, serverTimestamp, getDoc, query, where, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
 import toast from "react-hot-toast";
+import InternationalPhoneInput, { validateInternationalPhone } from "@/components/InternationalPhoneInput";
 import { notifyDuplicateRegistration, notifyAdminNewRegistration, notifyWelcomeOnboarding } from "@/lib/emailService";
 import { normalizePhone } from "@/lib/phoneUtils";
 

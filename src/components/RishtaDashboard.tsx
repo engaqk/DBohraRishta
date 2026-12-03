@@ -681,6 +681,10 @@ export default function RishtaDashboard() {
                 })
             });
 
+            if (res.status === 403 || res.status === 400) {
+                return;
+            }
+
             if (!res.ok) {
                 // Fallback to client setDoc with merge: true (never calls getDoc first)
                 const reqRef = doc(db, 'rishta_requests', targetUser.id);

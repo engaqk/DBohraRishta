@@ -1258,12 +1258,24 @@ export default function RishtaDashboard() {
             limit(10)
         );
         const unsub = onSnapshot(q, (snap) => {
-            // Deduplicate by viewerId to show only unique recent visitors
+            // Deduplicate by viewerId to show only valid, named recent visitors
             const unique = new Map();
             snap.docs.forEach(d => {
                 const data = d.data();
-                if (!unique.has(data.viewerId)) {
-                    unique.set(data.viewerId, { id: d.id, ...data });
+                const vId = data.viewerId;
+                const vName = (data.viewerName || '').trim();
+                if (
+                    !vId ||
+                    vId === user.uid ||
+                    vId.includes('admin-') ||
+                    vId.includes('service-account') ||
+                    !vName ||
+                    vName.toLowerCase() === 'anonymous'
+                ) {
+                    return;
+                }
+                if (!unique.has(vId)) {
+                    unique.set(vId, { id: d.id, ...data, viewerName: vName });
                 }
             });
             setRecentViews(Array.from(unique.values()));

@@ -193,25 +193,9 @@ export default function OnboardingPage() {
             } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
                 newErrors.email = "Please enter a valid email address.";
             }
-            if (!formData.mobile) {
-                newErrors.mobile = "Mobile Number is required.";
-            } else {
-                const normalized = normalizePhone(formData.mobile);
-                // Strip to digits only to check basic length
-                const digitsOnly = formData.mobile.replace(/\D/g, '');
-                if (normalized) {
-                    // normalizePhone succeeded — store the clean E.164 version
-                    setFormData(prev => ({ ...prev, mobile: normalized }));
-                } else if (digitsOnly.length >= 7 && digitsOnly.length <= 15) {
-                    // Valid-length international number normalizePhone doesn't know about
-                    // (e.g. UAE +971, US +1, UK +44) — store with + prefix if missing
-                    const stored = formData.mobile.trim().startsWith('+')
-                        ? formData.mobile.trim()
-                        : '+' + digitsOnly;
-                    setFormData(prev => ({ ...prev, mobile: stored }));
-                } else {
-                    newErrors.mobile = "Enter a valid number with country code (e.g. +971501234567)";
-                }
+            const phoneErr = validateInternationalPhone(formData.mobile);
+            if (phoneErr) {
+                newErrors.mobile = phoneErr;
             }
             if (!formData.gender) newErrors.gender = "Gender is required.";
             if (!formData.dob) {
@@ -559,15 +543,13 @@ export default function OnboardingPage() {
                                     </div>
                                     <div>
                                         <label className="block text-sm font-black text-gray-700 mb-2 uppercase tracking-tight">Mobile Number</label>
-                                        <input 
-                                            type="tel" 
-                                            name="mobile" 
-                                            onChange={handleChange} 
-                                            value={formData.mobile} 
-                                            placeholder="+919876543210 or +971501234567"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-2xl px-5 py-4 font-semibold shadow-sm focus:ring-2 focus:ring-[#881337] outline-none" 
-                                            readOnly={loginMethod === 'mobile'} 
+                                        <InternationalPhoneInput
+                                            value={formData.mobile}
+                                            onChange={(val) => setFormData(prev => ({ ...prev, mobile: val }))}
+                                            disabled={loginMethod === 'mobile'}
+                                            hasError={!!errors.mobile}
                                         />
+                                        {errors.mobile && <p className="text-[11px] font-bold text-red-500 mt-1.5 px-1">{errors.mobile}</p>}
                                         <p className="text-[10px] text-gray-400 mt-2 font-bold px-1 italic">Include country code (e.g. +91 India · +971 UAE · +1 USA · +44 UK)</p>
                                     </div>
                                 </div>

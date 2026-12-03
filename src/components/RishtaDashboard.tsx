@@ -1953,7 +1953,8 @@ export default function RishtaDashboard() {
             // If doc doesn't exist OR form is incomplete, send to onboarding.
             // SKIP this for Admins or if Impersonating.
             if (!isImpersonating && profileData.role !== 'admin') {
-                if (!meRef.exists() || profileData.isCandidateFormComplete === false) {
+                const isLegacyVerified = profileData.status === 'verified' || profileData.status === 'approved';
+                if (!meRef.exists() || (!profileData.isCandidateFormComplete && !isLegacyVerified)) {
                     console.log("Redirecting to onboarding: Incomplete profile.");
                     router.push('/onboarding');
                     return;

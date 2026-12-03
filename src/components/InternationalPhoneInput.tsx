@@ -102,19 +102,26 @@ export default function InternationalPhoneInput({
                 disabled ? "bg-gray-100 opacity-75 cursor-not-allowed" : "bg-gray-50"
             } ${hasError ? "border-red-500 ring-1 ring-red-500" : "border-gray-200 focus-within:ring-2 focus-within:ring-[#881337]"}`}
         >
-            <select
-                aria-label="Country code"
-                disabled={disabled}
-                value={country.code}
-                onChange={handleCountryChange}
-                className="bg-transparent pl-3 pr-1 py-4 text-sm font-bold text-gray-800 outline-none border-r border-gray-200 cursor-pointer shrink-0"
-            >
-                {COUNTRY_PHONE_LIST.map((c) => (
-                    <option key={c.code} value={c.code}>
-                        {c.flag} {c.dialCode} ({c.code})
-                    </option>
-                ))}
-            </select>
+            <div className="relative flex items-center pl-3 pr-1 border-r border-gray-200 shrink-0">
+                <img
+                    src={`https://flagcdn.com/w20/${country.code.toLowerCase()}.png`}
+                    alt={country.name}
+                    className="w-5 h-3.5 object-cover rounded-[2px] shrink-0 mr-1.5"
+                />
+                <select
+                    aria-label="Country code"
+                    disabled={disabled}
+                    value={country.code}
+                    onChange={handleCountryChange}
+                    className="bg-transparent py-4 pr-1 text-sm font-bold text-gray-800 outline-none cursor-pointer"
+                >
+                    {COUNTRY_PHONE_LIST.map((c) => (
+                        <option key={c.code} value={c.code}>
+                            {c.dialCode} {c.name}
+                        </option>
+                    ))}
+                </select>
+            </div>
             <input
                 type="tel"
                 inputMode="numeric"

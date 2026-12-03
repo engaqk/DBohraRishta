@@ -101,9 +101,7 @@ export default function OnboardingPage() {
                 if (user?.email && !user.email.endsWith('@dbohrarishta.local')) {
                     setFormData(prev => ({ ...prev, email: prev.email || user.email || '' }));
                 }
-                if (!formData.name && user?.displayName) {
-                    setFormData(prev => ({ ...prev, name: prev.name || user.displayName || '' }));
-                }
+                // Keep name blank for new users so they enter their own full name
 
             } catch (err) {
                 console.error("Error loading existing onboarding data:", err);

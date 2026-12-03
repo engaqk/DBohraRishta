@@ -80,7 +80,7 @@ export default function AdminVerificationPage() {
     const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
     const [filterGender, setFilterGender] = useState<string>('male');
     const [visibleCount, setVisibleCount] = useState(50); // Pagination
-    const [activeMainViewTab, setActiveMainViewTab] = useState<'complete' | 'pending' | 'verified_only' | 'incomplete'>('complete');
+    const [activeMainViewTab, setActiveMainViewTab] = useState<'complete' | 'pending' | 'verified_only' | 'incomplete' | 'deactivated'>('complete');
     const { user, impersonateUser } = useAuth();
     const router = useRouter();
 
@@ -106,20 +106,23 @@ export default function AdminVerificationPage() {
             
             const matchesGender = u.gender?.toLowerCase() === filterGender;
             
+            const isDeactivated = u.status === 'deactivated' || u.status === 'archived' || u.isDeactivated === true;
             const isPendingVerif = u.status === 'pending_verification' || u.selfieStatus === 'pending' || u.videoStatus === 'pending';
             const isVerified = u.status === 'verified' || u.status === 'approved';
             const isCompletedCandidate = u.isCandidateFormComplete || isVerified || isPendingVerif || u.status === 'hold';
 
             let matchesTab = true;
-            if (activeMainViewTab === 'pending') {
-                matchesTab = isPendingVerif;
+            if (activeMainViewTab === 'deactivated') {
+                matchesTab = isDeactivated;
+            } else if (activeMainViewTab === 'pending') {
+                matchesTab = !isDeactivated && isPendingVerif;
             } else if (activeMainViewTab === 'verified_only') {
-                matchesTab = isVerified;
+                matchesTab = !isDeactivated && isVerified;
             } else if (activeMainViewTab === 'incomplete') {
-                matchesTab = !isCompletedCandidate;
+                matchesTab = !isDeactivated && !isCompletedCandidate;
             } else {
                 // 'complete' (All Pipeline): includes both pending verification (prioritized at the top) and verified members
-                matchesTab = isCompletedCandidate;
+                matchesTab = !isDeactivated && isCompletedCandidate;
             }
 
             return matchesSearch && matchesGender && matchesTab;
@@ -169,15 +172,17 @@ export default function AdminVerificationPage() {
     }, [activeMainTab]);
 
     const genderCounts = useMemo(() => {
+        const isDeactivated = (u: any) => u.status === 'deactivated' || u.status === 'archived' || u.isDeactivated === true;
         const isPending = (u: any) => u.status === 'pending_verification' || u.selfieStatus === 'pending' || u.videoStatus === 'pending';
         const isVerified = (u: any) => u.status === 'verified' || u.status === 'approved';
         const isCompletedCandidate = (u: any) => u.isCandidateFormComplete || isVerified(u) || isPending(u) || u.status === 'hold';
 
         const filteredByTab = allUsers.filter(u => {
-            if (activeMainViewTab === 'pending') return isPending(u);
-            if (activeMainViewTab === 'verified_only') return isVerified(u);
-            if (activeMainViewTab === 'incomplete') return !isCompletedCandidate(u);
-            return isCompletedCandidate(u);
+            if (activeMainViewTab === 'deactivated') return isDeactivated(u);
+            if (activeMainViewTab === 'pending') return !isDeactivated(u) && isPending(u);
+            if (activeMainViewTab === 'verified_only') return !isDeactivated(u) && isVerified(u);
+            if (activeMainViewTab === 'incomplete') return !isDeactivated(u) && !isCompletedCandidate(u);
+            return !isDeactivated(u) && isCompletedCandidate(u);
         });
 
         return {
@@ -1265,6 +1270,17 @@ export default function AdminVerificationPage() {
                                     className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${activeMainViewTab === 'incomplete' ? 'bg-[#881337] text-white shadow-md' : 'text-gray-500 hover:text-gray-800'}`}
                                 >
                                     Incomplete Drafts
+                                </button>
+                                <button
+                                    onClick={() => setActiveMainViewTab('deactivated')}
+                                    className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-1.5 ${activeMainViewTab === 'deactivated' ? 'bg-gray-800 text-white shadow-md' : 'text-gray-500 hover:text-gray-800'}`}
+                                >
+                                    Deactivated
+                                    {allUsers.filter(u => u.status === 'deactivated' || u.status === 'archived' || u.isDeactivated === true).length > 0 && (
+                                        <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-black ${activeMainViewTab === 'deactivated' ? 'bg-white text-gray-800' : 'bg-gray-200 text-gray-700'}`}>
+                                            {allUsers.filter(u => u.status === 'deactivated' || u.status === 'archived' || u.isDeactivated === true).length}
+                                        </span>
+                                    )}
                                 </button>
                             </div>
 

@@ -617,7 +617,7 @@ export default function OnboardingPage() {
                             {/* Photo Inputs */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className={`border-2 border-dashed ${errors.itsImage ? 'border-red-500 bg-red-50/30' : 'border-gray-200 bg-gray-50/50'} rounded-3xl p-6 flex flex-col items-center gap-3 transition-colors`}>
-                                    <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full ${errors.itsImage ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-400'}`}>Upload Candidate ITS Card *</span>
+                                    <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full text-center ${errors.itsImage ? 'bg-red-500 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'}`}>Upload ITS Card Soft Copy (Not Personal Photo) *</span>
                                     {imagePreview ? (
                                         <div className="relative group w-full aspect-video rounded-2xl overflow-hidden shadow-md">
                                             <img src={imagePreview} className="w-full h-full object-cover" />

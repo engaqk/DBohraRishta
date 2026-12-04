@@ -911,6 +911,40 @@ function ProfileContent() {
                             </div>
                         )}
 
+                        {/* Social Credibility: Male LinkedIn always visible if added; Instagram & Facebook visible after acceptance */}
+                        {(() => {
+                            const showLinkedin = Boolean((isAccepted || !isFemale) && profile?.linkedinUrl?.trim());
+                            const showInstagram = Boolean(isAccepted && profile?.instagramHandle?.trim());
+                            const showFacebook = Boolean(isAccepted && profile?.facebookName?.trim());
+                            if (!showLinkedin && !showInstagram && !showFacebook) return null;
+                            const linkedinHref = profile.linkedinUrl.trim().startsWith('http')
+                                ? profile.linkedinUrl.trim()
+                                : `https://${profile.linkedinUrl.trim()}`;
+                            return (
+                                <div className="bg-blue-50/60 rounded-xl px-3 py-3 border border-blue-100 mt-2 space-y-1.5">
+                                    <p className="text-[8px] font-black text-blue-800 uppercase tracking-wider">Social Credibility</p>
+                                    {showLinkedin && (
+                                        <p className="text-xs font-bold text-blue-700 truncate">
+                                            🔗 LinkedIn:{' '}
+                                            <a href={linkedinHref} target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-900">
+                                                {profile.linkedinUrl.trim()}
+                                            </a>
+                                        </p>
+                                    )}
+                                    {showInstagram && (
+                                        <p className="text-xs font-bold text-rose-700 truncate">
+                                            📸 Instagram: {profile.instagramHandle.trim()}
+                                        </p>
+                                    )}
+                                    {showFacebook && (
+                                        <p className="text-xs font-bold text-indigo-700 truncate">
+                                            📘 Facebook: {profile.facebookName.trim()}
+                                        </p>
+                                    )}
+                                </div>
+                            );
+                        })()}
+
                         {/* Privacy notice if not accepted */}
                         {!canZoom && (
                             <div className="bg-amber-50 rounded-xl p-3 border border-amber-100 flex gap-3 items-start">

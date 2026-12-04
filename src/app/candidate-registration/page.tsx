@@ -80,6 +80,9 @@ export default function CandidateRegistrationPage() {
         status: "",
         adminMessage: "",
         isBlurSecurityEnabled: true,
+        linkedinUrl: '',
+        instagramHandle: '',
+        facebookName: '',
     });
 
     useEffect(() => {
@@ -977,6 +980,52 @@ export default function CandidateRegistrationPage() {
                                     </select>
                                 </div>
 
+                            </div>
+                        </section>
+
+                        {/* Social Credibility (Optional) */}
+                        <section className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                            <div className="flex items-center gap-3 border-b-2 border-gray-100 pb-3 mb-6">
+                                <span className="bg-[#D4AF37] text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">★</span>
+                                <div>
+                                    <h2 className="text-xl font-bold font-serif text-[#881337]">SOCIAL CREDIBILITY (OPTIONAL)</h2>
+                                    <p className="text-xs text-gray-500">LinkedIn is visible for male profiles; Instagram &amp; Facebook are unlocked only after mutual interest acceptance.</p>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">LinkedIn Profile URL</label>
+                                    <input
+                                        type="url"
+                                        name="linkedinUrl"
+                                        onChange={handleChange}
+                                        value={formData.linkedinUrl}
+                                        placeholder="https://linkedin.com/in/yourprofile"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#881337]"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">Instagram Handle</label>
+                                    <input
+                                        type="text"
+                                        name="instagramHandle"
+                                        onChange={handleChange}
+                                        value={formData.instagramHandle}
+                                        placeholder="@yourhandle"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#881337]"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-gray-700 mb-2">Facebook Profile Name</label>
+                                    <input
+                                        type="text"
+                                        name="facebookName"
+                                        onChange={handleChange}
+                                        value={formData.facebookName}
+                                        placeholder="Your Facebook Name or URL"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#881337]"
+                                    />
+                                </div>
                             </div>
                         </section>
 

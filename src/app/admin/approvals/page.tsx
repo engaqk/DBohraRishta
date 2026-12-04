@@ -215,27 +215,28 @@ export default function AdminVerificationPage() {
 
     const fetchDashboardData = useCallback(async () => {
         if (allUsers.length === 0) setLoading(true);
-        try {
-            const token = localStorage.getItem('admin_auth_token');
-            const res = await fetch('/api/admin/dashboard-data', {
-                headers: { 'Authorization': token || '' }
-            });
-            const data = await res.json();
-            
-            if (data.users) {
-                setAllUsers(data.users);
+        const token = localStorage.getItem('admin_auth_token');
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+                const res = await fetch('/api/admin/dashboard-data', {
+                    headers: { 'Authorization': token || '' },
+                    cache: 'no-store'
+                });
+                const data = await res.json();
+
+                if (data.users) setAllUsers(data.users);
+                if (data.msgCounts) setMsgCounts(data.msgCounts);
+                if (data.requestStats) setRequestStats(data.requestStats);
+                break;
+            } catch (e) {
+                if (attempt === 3) {
+                    console.error('Failed to fetch dashboard data after retries:', e);
+                } else {
+                    await new Promise(r => setTimeout(r, 1000 * attempt));
+                }
             }
-            if (data.msgCounts) {
-                setMsgCounts(data.msgCounts);
-            }
-            if (data.requestStats) {
-                setRequestStats(data.requestStats);
-            }
-        } catch (e) {
-            console.error('Failed to fetch dashboard data:', e);
-        } finally {
-            setLoading(false);
         }
+        setLoading(false);
     }, []);
 
     const fetchAuthUsers = async () => {

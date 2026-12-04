@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { collection, query, getDocs, doc, updateDoc, onSnapshot, addDoc, serverTimestamp, orderBy, collectionGroup, writeBatch, where } from "firebase/firestore";
+import { collection, query, getDocs, doc, updateDoc, onSnapshot, addDoc, serverTimestamp, orderBy, collectionGroup, writeBatch, where, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
 import { auth } from "@/lib/firebase/config";
 import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
@@ -92,6 +92,7 @@ export default function AdminVerificationPage() {
     const [authUsers, setAuthUsers] = useState<any[]>([]);
     const [loadingAuth, setLoadingAuth] = useState(false);
     const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications' | 'recent_comms'>('firestore');
+    const [newChatsCount, setNewChatsCount] = useState(0);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -101,6 +102,37 @@ export default function AdminVerificationPage() {
             }
         }
     }, []);
+
+    useEffect(() => {
+        if (activeMainTab === 'recent_comms') {
+            localStorage.setItem('admin_last_seen_recent_chats', String(Date.now()));
+            setNewChatsCount(0);
+        }
+    }, [activeMainTab]);
+
+    useEffect(() => {
+        const q = query(
+            collection(db, 'rishta_requests'),
+            orderBy('updatedAt', 'desc'),
+            limit(50)
+        );
+        const unsub = onSnapshot(q, (snap) => {
+            if (activeMainTab === 'recent_comms') {
+                setNewChatsCount(0);
+                return;
+            }
+            const lastSeen = Number(localStorage.getItem('admin_last_seen_recent_chats') || 0);
+            const count = snap.docs.filter(d => {
+                const r = d.data();
+                const isActive = r.status === 'accepted' || r.status === 'open_chat' || r.isOpenChat || !!r.lastMessage;
+                if (!isActive) return false;
+                const ts = r.lastMessageAt?.seconds ? r.lastMessageAt.seconds * 1000 : r.updatedAt?.seconds ? r.updatedAt.seconds * 1000 : 0;
+                return ts > lastSeen;
+            }).length;
+            setNewChatsCount(count);
+        }, () => {});
+        return () => unsub();
+    }, [activeMainTab]);
     const [showFeatureControls, setShowFeatureControls] = useState(false);
     const [adminSection, setAdminSection] = useState<'pipeline' | 'selfie' | 'video' | 'latest'>('pipeline');
     const [isSyncing, setIsSyncing] = useState(false);
@@ -720,6 +752,11 @@ export default function AdminVerificationPage() {
                     >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>Recent Chats</span>
+                        {newChatsCount > 0 && (
+                            <span className="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-emerald-500 text-white animate-pulse">
+                                {newChatsCount}
+                            </span>
+                        )}
                         {activeMainTab === 'recent_comms' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
                     </button>
                 </div>

@@ -15,6 +15,7 @@ import SmsBroadcastTab from "@/components/admin/SmsBroadcastTab";
 import PushNotificationTab from "@/components/admin/PushNotificationTab";
 import AuditLogsTab from "@/components/admin/AuditLogsTab";
 import AdminNotificationsTab from "@/components/admin/AdminNotificationsTab";
+import RecentCommunicationsTab from "@/components/admin/RecentCommunicationsTab";
 import OpenChatController from "@/components/admin/OpenChatController";
 import SoulSyncController from "@/components/admin/SoulSyncController";
 import CoffeeController from "@/components/admin/CoffeeController";
@@ -90,7 +91,7 @@ export default function AdminVerificationPage() {
     // Auth Directory States
     const [authUsers, setAuthUsers] = useState<any[]>([]);
     const [loadingAuth, setLoadingAuth] = useState(false);
-    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications'>('firestore');
+    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications' | 'recent_comms'>('firestore');
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -711,6 +712,14 @@ export default function AdminVerificationPage() {
                         <Bell className="w-3.5 h-3.5" />
                         <span>Admin Alerts</span>
                         {activeMainTab === 'notifications' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
+                    </button>
+                    <button
+                        onClick={() => setActiveMainTab('recent_comms')}
+                        className={`py-2.5 px-3 sm:px-4 text-xs font-black uppercase tracking-wider transition-all relative flex items-center gap-1.5 shrink-0 cursor-pointer ${activeMainTab === 'recent_comms' ? 'text-[#881337]' : 'text-gray-400 hover:text-gray-600'}`}
+                    >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>Recent Chats</span>
+                        {activeMainTab === 'recent_comms' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
                     </button>
                 </div>
 
@@ -1715,6 +1724,14 @@ export default function AdminVerificationPage() {
                         <AuditLogsTab />
                     ) : activeMainTab === 'notifications' ? (
                         <AdminNotificationsTab />
+                    ) : activeMainTab === 'recent_comms' ? (
+                        <RecentCommunicationsTab
+                            allUsers={allUsers}
+                            onAssumeIdentity={(uid, name) => {
+                                impersonateUser(uid, name);
+                                router.push('/?tab=messages');
+                            }}
+                        />
                     ) : null
                 )}
                 {/* Image Full-View Modal for Admin */}

@@ -1952,7 +1952,8 @@ export default function RishtaDashboard() {
             // Critical Redirection Guard:
             // If doc doesn't exist OR form is incomplete, send to onboarding.
             // SKIP this for Admins or if Impersonating.
-            if (!isImpersonating && profileData.role !== 'admin') {
+            const isAdminSession = typeof window !== 'undefined' && localStorage.getItem('admin_auth_token') === 'secure_admin_session_active';
+            if (!isImpersonating && !isAdminSession && profileData.role !== 'admin') {
                 const isLegacyVerified = profileData.status === 'verified' || profileData.status === 'approved';
                 if (!meRef.exists() || (!profileData.isCandidateFormComplete && !isLegacyVerified)) {
                     console.log("Redirecting to onboarding: Incomplete profile.");

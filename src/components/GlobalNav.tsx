@@ -102,7 +102,8 @@ export default function GlobalNav() {
                                             if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
                                                 window.dispatchEvent(new CustomEvent('trigger-push-permission'));
                                             }
-                                            router.push('/?tab=notifications');
+                                            const isAdmin = isAdminPage || (typeof window !== 'undefined' && localStorage.getItem('admin_auth_token') === 'secure_admin_session_active');
+                                            router.push(isAdmin ? '/admin/approvals?tab=notifications' : '/?tab=notifications');
                                         }}
                                         className={`relative p-2 transition-all duration-300 rounded-xl ${isNotificationsActive ? 'text-white bg-[#881337] shadow-md ring-2 ring-rose-100' : 'text-gray-500 hover:text-[#881337] hover:bg-rose-50'}`}
                                         title="Notifications"
@@ -177,7 +178,10 @@ export default function GlobalNav() {
                             {!isAdminPage && user && (
                                 <>
                                     <button
-                                        onClick={() => router.push('/?tab=notifications')}
+                                        onClick={() => {
+                                            const isAdmin = isAdminPage || (typeof window !== 'undefined' && localStorage.getItem('admin_auth_token') === 'secure_admin_session_active');
+                                            router.push(isAdmin ? '/admin/approvals?tab=notifications' : '/?tab=notifications');
+                                        }}
                                         className={`relative p-2 transition-all rounded-xl ${isNotificationsActive ? 'text-white bg-[#881337] shadow-lg' : 'text-[#881337]'}`}
                                     >
                                         <Bell className="w-5 h-5" />

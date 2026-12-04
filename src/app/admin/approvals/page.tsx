@@ -91,6 +91,15 @@ export default function AdminVerificationPage() {
     const [authUsers, setAuthUsers] = useState<any[]>([]);
     const [loadingAuth, setLoadingAuth] = useState(false);
     const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications'>('firestore');
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const tab = new URLSearchParams(window.location.search).get('tab');
+            if (tab === 'notifications') {
+                setActiveMainTab('notifications');
+            }
+        }
+    }, []);
     const [showFeatureControls, setShowFeatureControls] = useState(false);
     const [adminSection, setAdminSection] = useState<'pipeline' | 'selfie' | 'video' | 'latest'>('pipeline');
     const [isSyncing, setIsSyncing] = useState(false);

@@ -98,6 +98,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
     const [isBookmarked, setIsBookmarked] = useState(false);
     const [showIcebreakerModal, setShowIcebreakerModal] = useState(false);
     const [showMatchBreakdown, setShowMatchBreakdown] = useState(false);
+    const [fullTextModal, setFullTextModal] = useState<{ title: string; text: string } | null>(null);
     const [icebreakerText, setIcebreakerText] = useState('');
     const [activePhotoIdx, setActivePhotoIdx] = useState(0);
     const [showLightbox, setShowLightbox] = useState(false);
@@ -796,9 +797,23 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                             )}
                             {partnerQualities && (
                                 <div className="pt-2 border-t border-amber-200/60 bg-amber-50/40 -mx-1 px-2.5 py-2 rounded-xl">
-                                    <p className="text-[9px] font-black text-[#881337] uppercase tracking-wider mb-0.5 flex items-center gap-1">
-                                        <Sparkles className="w-3 h-3 text-[#D4AF37]" /> {t("Partner Preferences")}
-                                    </p>
+                                    <div className="flex items-center justify-between gap-2 mb-0.5">
+                                        <p className="text-[9px] font-black text-[#881337] uppercase tracking-wider flex items-center gap-1">
+                                            <Sparkles className="w-3 h-3 text-[#D4AF37]" /> {t("Partner Preferences")}
+                                        </p>
+                                        {partnerQualities.length > 65 && (
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setFullTextModal({ title: t("Partner Preferences"), text: partnerQualities });
+                                                }}
+                                                className="text-[9px] font-black text-[#881337] bg-white border border-rose-200 px-1.5 py-0.5 rounded-md hover:bg-rose-50 cursor-pointer shrink-0"
+                                            >
+                                                Full
+                                            </button>
+                                        )}
+                                    </div>
                                     <p className="text-xs text-gray-700 italic font-medium line-clamp-2 leading-snug">
                                         &ldquo;{partnerQualities}&rdquo;
                                     </p>
@@ -871,7 +886,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                     {/* Profile link */}
                     <button
                         onClick={(e) => { e.stopPropagation(); router.push(`/profile?id=${id}`); }}
-                        className="text-[10px] font-bold text-[#881337]/60 hover:text-[#881337] flex items-center gap-1 mx-auto transition-colors mt-2 mb-2 relative z-40">
+                        className="text-[10px] font-bold text-[#881337]/60 hover:text-[#881337] flex items-center gap-1 mx-auto transition-colors mt-auto pt-3 mb-2 relative z-40">
                         <ExternalLink className="w-3 h-3" /> {t("View Full Profile")}
                     </button>
 
@@ -1104,6 +1119,31 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                 )
             }
             {/* Compatibility Breakdown Modal */}
+            {/* Full Text Popup Modal */}
+            {fullTextModal && (
+                <div
+                    className="fixed inset-0 z-[130] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+                    onClick={(e) => { e.stopPropagation(); setFullTextModal(null); }}
+                >
+                    <div
+                        className="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-rose-100"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+                            <h4 className="text-sm font-black text-[#881337] uppercase tracking-wider">{fullTextModal.title}</h4>
+                            <button
+                                type="button"
+                                onClick={() => setFullTextModal(null)}
+                                className="text-xs font-bold text-gray-500 hover:text-gray-800 px-2 py-1 rounded-lg bg-gray-100 cursor-pointer"
+                            >
+                                Close
+                            </button>
+                        </div>
+                        <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{fullTextModal.text}</p>
+                    </div>
+                </div>
+            )}
+
             {showMatchBreakdown && (
                 <div
                     className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"

@@ -259,6 +259,7 @@ export default function AdminVerificationPage() {
                 });
                 if (res.status === 429) {
                     console.warn('Dashboard data rate-limited (429); skipping retry.');
+                    toast.error('Daily database read quota reached. Some live stats may be paused until quota resets.', { id: 'quota-429-warn' });
                     break;
                 }
                 const data = await res.json();

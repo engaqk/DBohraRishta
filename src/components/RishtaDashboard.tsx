@@ -2741,6 +2741,7 @@ export default function RishtaDashboard() {
                         return [...priorityIncoming, ...validPicks, ...remaining];
                     })();
 
+                if (myProfile?.status === 'hold' && !isImpersonating) return null;
                 return (
                     <section className="lg:col-span-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <div className="mb-3">

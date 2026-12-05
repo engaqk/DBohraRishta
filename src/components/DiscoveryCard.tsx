@@ -11,6 +11,9 @@ import toast from 'react-hot-toast';
 import { triggerHaptic, HapticPatterns } from '@/lib/uiUtils';
 import { formatMobileDisplay } from '@/lib/phoneUtils';
 
+// Toggle to false to revert equal-height card & 2-pill truncation polish
+const ENABLE_EQUAL_HEIGHT_CARD_POLISH = true;
+
 interface DiscoveryCardProps {
     id: string;
     name: string;
@@ -656,13 +659,36 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                 </span>
                             )}
                             {sharedPolls && sharedPolls.length > 0 && (
-                                <span
-                                    className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-800 border border-indigo-200/80 text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-2xs"
-                                    title={sharedPolls.map(s => `${s.emoji} ${s.label}`).join(' • ')}
-                                >
-                                    <span>🤝 {sharedPolls.length} {sharedPolls.length === 1 ? 'Shared Value' : 'Shared Values'}:</span>
-                                    <span className="font-black">{sharedPolls[0].emoji} {sharedPolls[0].label}</span>
-                                </span>
+                                ENABLE_EQUAL_HEIGHT_CARD_POLISH ? (
+                                    <>
+                                        {sharedPolls.slice(0, 2).map((s, idx) => (
+                                            <span
+                                                key={idx}
+                                                className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-800 border border-indigo-200/80 text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-2xs"
+                                            >
+                                                <span>{s.emoji}</span>
+                                                <span className="truncate max-w-[120px]">{s.label}</span>
+                                            </span>
+                                        ))}
+                                        {sharedPolls.length > 2 && (
+                                            <button
+                                                type="button"
+                                                onClick={(e) => { e.stopPropagation(); setShowMatchBreakdown(true); }}
+                                                className="inline-flex items-center bg-indigo-100/80 hover:bg-indigo-200/80 text-indigo-900 border border-indigo-200 text-[10px] font-black px-2 py-1 rounded-lg cursor-pointer"
+                                            >
+                                                +{sharedPolls.length - 2} more
+                                            </button>
+                                        )}
+                                    </>
+                                ) : (
+                                    <span
+                                        className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-800 border border-indigo-200/80 text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-2xs"
+                                        title={sharedPolls.map(s => `${s.emoji} ${s.label}`).join(' • ')}
+                                    >
+                                        <span>🤝 {sharedPolls.length} {sharedPolls.length === 1 ? 'Shared Value' : 'Shared Values'}:</span>
+                                        <span className="font-black">{sharedPolls[0].emoji} {sharedPolls[0].label}</span>
+                                    </span>
+                                )
                             )}
                         </div>
                     )}

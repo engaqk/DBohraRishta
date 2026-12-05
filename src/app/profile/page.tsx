@@ -795,20 +795,22 @@ function ProfileContent() {
                         )}
 
                         {/* Info grid — always visible, matches DiscoveryCard EXACTLY */}
-                        <div className="grid grid-cols-2 gap-1.5">
-                            {[
-                                { label: 'Education', value: completedUpto || education || educationDetails },
-                                { label: 'Profession', value: professionType },
-                                { label: 'Marital', value: maritalStatus || 'Single' },
-                                { label: 'Height', value: heightFeet ? `${heightFeet}'${heightInch || '0'}"` : null },
-                                { label: 'City', value: city || location || hizratLocation },
-                                { label: 'DOB', value: dob },
-                            ].filter(d => d.value).map(d => (
-                                <div key={d.label} className="bg-gray-50 rounded-xl px-3 py-2 border border-gray-100">
-                                    <p className="text-[8px] font-bold text-gray-400 uppercase tracking-wider">{d.label}</p>
-                                    <p className="text-xs font-bold text-gray-700 truncate">{d.value}</p>
-                                </div>
-                            ))}
+                        <div className="bg-gradient-to-br from-rose-50/50 via-white to-amber-50/40 rounded-2xl p-4 border border-rose-200/70 shadow-sm">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3">
+                                {[
+                                    { label: 'Education', value: completedUpto || education || educationDetails },
+                                    { label: 'Profession', value: professionType },
+                                    { label: 'Marital', value: maritalStatus || 'Single' },
+                                    { label: 'Height', value: heightFeet ? `${heightFeet}'${heightInch || '0'}"` : null },
+                                    { label: 'City', value: city || location || hizratLocation },
+                                    { label: 'DOB', value: dob },
+                                ].filter(d => d.value).map(d => (
+                                    <div key={d.label} className="min-w-0">
+                                        <p className="text-[9px] font-black text-[#881337]/70 uppercase tracking-wider leading-none">{d.label}</p>
+                                        <p className="text-xs font-bold text-gray-800 break-words leading-snug mt-0.5">{d.value}</p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Parents & Family Details */}

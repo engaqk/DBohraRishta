@@ -100,6 +100,9 @@ export default function AdminVerificationPage() {
             if (tab === 'notifications') {
                 setActiveMainTab('notifications');
             }
+            const handleOpenNotifs = () => setActiveMainTab('notifications');
+            window.addEventListener('open-admin-notifications', handleOpenNotifs);
+            return () => window.removeEventListener('open-admin-notifications', handleOpenNotifs);
         }
     }, []);
 

@@ -103,6 +103,9 @@ export default function GlobalNav() {
                                                 window.dispatchEvent(new CustomEvent('trigger-push-permission'));
                                             }
                                             const isAdmin = isAdminPage || (typeof window !== 'undefined' && localStorage.getItem('admin_auth_token') === 'secure_admin_session_active');
+                                            if (isAdmin) {
+                                                window.dispatchEvent(new CustomEvent('open-admin-notifications'));
+                                            }
                                             router.push(isAdmin ? '/admin/approvals?tab=notifications' : '/?tab=notifications');
                                         }}
                                         className={`relative p-2 transition-all duration-300 rounded-xl ${isNotificationsActive ? 'text-white bg-[#881337] shadow-md ring-2 ring-rose-100' : 'text-gray-500 hover:text-[#881337] hover:bg-rose-50'}`}
@@ -180,6 +183,9 @@ export default function GlobalNav() {
                                     <button
                                         onClick={() => {
                                             const isAdmin = isAdminPage || (typeof window !== 'undefined' && localStorage.getItem('admin_auth_token') === 'secure_admin_session_active');
+                                            if (isAdmin) {
+                                                window.dispatchEvent(new CustomEvent('open-admin-notifications'));
+                                            }
                                             router.push(isAdmin ? '/admin/approvals?tab=notifications' : '/?tab=notifications');
                                         }}
                                         className={`relative p-2 transition-all rounded-xl ${isNotificationsActive ? 'text-white bg-[#881337] shadow-lg' : 'text-[#881337]'}`}

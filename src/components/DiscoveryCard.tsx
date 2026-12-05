@@ -696,7 +696,9 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
 
                     {/* Smart Highlights */}
                     <div className="flex flex-col gap-2">
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{t("Key Highlights")}</p>
+                        {!ENABLE_EQUAL_HEIGHT_CARD_POLISH && (
+                            <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{t("Key Highlights")}</p>
+                        )}
                         <div className="flex flex-wrap gap-2">
                             {(bio?.toLowerCase().includes('hafiz') || education?.toLowerCase().includes('hafiz')) && (
                                 <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-100 shadow-sm transition-transform hover:scale-105">

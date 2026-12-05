@@ -3478,7 +3478,7 @@ export default function RishtaDashboard() {
                                     {/* ITS Re-upload in banner for rejected/hold */}
                                     {!myProfile.isItsVerified && (
                                         <label className="cursor-pointer bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-xl text-xs font-bold hover:bg-gray-50 transition-all flex items-center gap-1.5">
-                                            📷 {itsReuploadUrl ? 'ITS Uploaded ✓' : 'Re-upload ITS Photo'}
+                                            📷 {itsReuploadUrl ? 'ITS Uploaded ✓' : 'Re-upload ITS Card Soft Copy (Not Your Photo)'}
                                             <input type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleITSReupload(f); }} />
                                         </label>
                                     )}
@@ -3489,12 +3489,7 @@ export default function RishtaDashboard() {
                                         <MessageCircle className="w-3.5 h-3.5" />
                                         Message Admin
                                     </button>
-                                    <button
-                                        onClick={() => router.push('/success-stories')}
-                                        className="h-10 px-4 bg-rose-50 border border-rose-100 text-[#881337] rounded-xl text-xs font-bold hover:bg-rose-100 transition-colors flex items-center gap-2"
-                                    >
-                                        <Sparkles className="w-4 h-4 text-[#D4AF37]" /> Success Stories
-                                    </button>
+                                    {/* Success Stories button hidden for now */}
                                 </div>
                             </div>
                         </div>

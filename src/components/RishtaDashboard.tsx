@@ -3555,8 +3555,8 @@ export default function RishtaDashboard() {
                     onScroll={updateChipsScrollState}
                     className={`flex items-center overflow-x-auto no-scrollbar gap-2 pb-1 scroll-smooth ${chipsCanScrollLeft ? 'pl-8' : ''} ${(chipsCanScrollRight || chipsAtEnd) ? 'pr-12' : ''}`}
                 >
-                {/* 0. Mobile-First Quick Action Pills (Waiting Reply, Open Chat, Profile Boost, Mindset Poll) */}
-                {awaitingReplyReq && activeChat?.id !== awaitingReplyReq.id && (
+                {/* 0. Mobile-First Quick Action Pills (Hidden when profile is on hold) */}
+                {myProfile?.status !== 'hold' && awaitingReplyReq && activeChat?.id !== awaitingReplyReq.id && (
                     <button
                         onClick={() => {
                             const isAcc = awaitingReplyReq.status === 'accepted';

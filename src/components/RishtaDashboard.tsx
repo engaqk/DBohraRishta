@@ -3586,6 +3586,19 @@ export default function RishtaDashboard() {
                         <span>💬 {(awaitingReplyReq.otherUserName || 'Candidate').split(' ')[0]} replied</span>
                     </button>
                 )}
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('requests')}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                        (myProfile?.interestsCount || 0) > 0
+                            ? 'bg-rose-600 text-white border-rose-500 hover:bg-rose-700'
+                            : 'bg-rose-50 text-[#881337] border-rose-200 hover:bg-rose-100'
+                    }`}
+                    title="View Interest Requests Received"
+                >
+                    <Heart className={`w-3.5 h-3.5 ${(myProfile?.interestsCount || 0) > 0 ? 'text-white fill-white' : 'text-rose-500'}`} />
+                    <span>{myProfile?.interestsCount || 0} Interests</span>
+                </button>
                 {isOpenChatActive && (
                     <button
                         onClick={() => setShowOpenChatSheet(true)}
@@ -3630,9 +3643,6 @@ export default function RishtaDashboard() {
                 <div className="flex items-center gap-1.5 bg-white border border-gray-100 text-gray-700 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0">
                     <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
                     <Eye className="w-3.5 h-3.5 text-emerald-500" /> {myProfile?.viewsCount || 0} Views
-                </div>
-                <div className="flex items-center gap-1.5 bg-white border border-gray-100 text-gray-700 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0">
-                    <Heart className="w-3.5 h-3.5 text-rose-500" /> {myProfile?.interestsCount || 0} Interests
                 </div>
                 {(myProfile?.acceptedInterestsCount || 0) > 0 && (
                     <div className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0">

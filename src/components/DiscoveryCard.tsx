@@ -755,7 +755,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                         </div>
                     )}
 
-                    {bio && (
+                    {!ENABLE_EQUAL_HEIGHT_CARD_POLISH && bio && (
                         <div className="bg-[#D4AF37]/5 border-l-4 border-[#D4AF37] p-3 rounded-r-xl relative overflow-hidden group/bio">
                             <div className="absolute top-0 right-0 p-1 opacity-10">
                                 <Sparkles className="w-8 h-8 text-[#D4AF37]" />
@@ -770,6 +770,28 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                     {/* Details grid — always visible, no collapsible */}
                     {ENABLE_EQUAL_HEIGHT_CARD_POLISH ? (
                         <div className="bg-gradient-to-br from-rose-50/50 via-white to-amber-50/40 rounded-2xl p-3.5 border border-rose-200/70 space-y-2.5 shadow-sm">
+                            {bio && (
+                                <div className="pb-2 border-b border-rose-100/80">
+                                    <div className="flex items-center justify-between gap-2 mb-0.5">
+                                        <p className="text-[9px] font-black text-[#881337]/70 uppercase tracking-wider leading-none">{t("About")}</p>
+                                        {bio.length > 65 && (
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setFullTextModal({ title: t("About"), text: bio });
+                                                }}
+                                                className="text-[9px] font-black text-[#881337] bg-white border border-rose-200 px-1.5 py-0.5 rounded-md hover:bg-rose-50 cursor-pointer shrink-0"
+                                            >
+                                                Full
+                                            </button>
+                                        )}
+                                    </div>
+                                    <p className="text-xs text-[#881337] font-serif italic line-clamp-2 leading-snug">
+                                        &ldquo;{bio}&rdquo;
+                                    </p>
+                                </div>
+                            )}
                             <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                                 {[
                                     { label: t('Education'), value: education || educationDetails },

@@ -768,8 +768,8 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
 
                     {/* Details grid — always visible, no collapsible */}
                     {ENABLE_EQUAL_HEIGHT_CARD_POLISH ? (
-                        <div className="bg-gradient-to-br from-rose-50/40 via-white to-amber-50/30 rounded-2xl p-3 border border-rose-100/80 space-y-2 shadow-2xs">
-                            <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                        <div className="bg-gradient-to-br from-rose-50/50 via-white to-amber-50/40 rounded-2xl p-3.5 border border-rose-200/70 space-y-2.5 shadow-sm">
+                            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                                 {[
                                     { label: t('Education'), value: education || educationDetails },
                                     { label: t('Profession'), value: professionType },
@@ -779,25 +779,27 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('DOB'), value: dob },
                                 ].filter(d => d.value).map(d => (
                                     <div key={d.label} className="min-w-0">
-                                        <p className="text-[8px] font-black text-[#881337]/60 uppercase tracking-wider leading-none">{d.label}</p>
-                                        <p className="text-[11px] font-bold text-gray-800 truncate mt-0.5">{d.value}</p>
+                                        <p className="text-[9px] font-black text-[#881337]/70 uppercase tracking-wider leading-none">{d.label}</p>
+                                        <p className="text-xs font-bold text-gray-800 break-words leading-snug mt-0.5">{d.value}</p>
                                     </div>
                                 ))}
                             </div>
                             {(fatherName || motherName) && (
-                                <div className="pt-1.5 border-t border-rose-100/70">
-                                    <p className="text-[11px] font-semibold text-gray-600 truncate">
-                                        <span className="text-[8px] font-black text-[#881337]/60 uppercase tracking-wider mr-1.5">{t("Parents")}:</span>
-                                        <span className="text-[#881337]">{fatherName || 'N/A'}</span>
-                                        <span className="mx-1 text-gray-300">|</span>
-                                        <span className="text-[#881337]">{motherName || 'N/A'}</span>
+                                <div className="pt-2 border-t border-rose-100/80">
+                                    <p className="text-[9px] font-black text-[#881337]/70 uppercase tracking-wider leading-none mb-0.5">{t("Parents")}</p>
+                                    <p className="text-xs font-semibold text-gray-700 break-words leading-snug">
+                                        {t("Father:")} <span className="text-[#881337] font-bold">{fatherName || 'N/A'}</span>
+                                        <span className="mx-1.5 text-gray-300">|</span>
+                                        {t("Mother:")} <span className="text-[#881337] font-bold">{motherName || 'N/A'}</span>
                                     </p>
                                 </div>
                             )}
                             {partnerQualities && (
-                                <div className="pt-1.5 border-t border-amber-200/50">
-                                    <p className="text-[11px] text-gray-700 italic font-medium line-clamp-2">
-                                        <span className="not-italic text-[8px] font-black text-[#881337] uppercase tracking-wider mr-1.5">✨ {t("Partner Preferences")}:</span>
+                                <div className="pt-2 border-t border-amber-200/60 bg-amber-50/40 -mx-1 px-2.5 py-2 rounded-xl">
+                                    <p className="text-[9px] font-black text-[#881337] uppercase tracking-wider mb-0.5 flex items-center gap-1">
+                                        <Sparkles className="w-3 h-3 text-[#D4AF37]" /> {t("Partner Preferences")}
+                                    </p>
+                                    <p className="text-xs text-gray-700 italic font-medium line-clamp-2 leading-snug">
                                         &ldquo;{partnerQualities}&rdquo;
                                     </p>
                                 </div>

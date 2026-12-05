@@ -30,6 +30,19 @@ export const computeMatchScore = (me: any, them: any) => {
         score += 15;
     }
 
+    // 3b. Mindset Poll Alignment (Curated Match)
+    if (me.pollResponses && them.pollResponses) {
+        let pollMatches = 0;
+        Object.keys(me.pollResponses).forEach((pollId) => {
+            if (me.pollResponses[pollId] && them.pollResponses[pollId] && me.pollResponses[pollId] === them.pollResponses[pollId]) {
+                pollMatches += 1;
+            }
+        });
+        score += Math.min(20, pollMatches * 4);
+    } else if (them.pollResponses && Object.keys(them.pollResponses).length > 0) {
+        score += 2;
+    }
+
     // 4. Interests & Hobbies
     const myHobbies = (me.hobbies || '').toLowerCase();
     const theirHobbies = (them.hobbies || '').toLowerCase();

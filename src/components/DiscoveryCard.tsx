@@ -406,7 +406,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
         <>
             <div
                 onClick={() => router.push(`/profile?id=${id}`)}
-                className={`bg-white rounded-2xl shadow-lg border overflow-hidden w-full flex flex-col transition-all duration-300 cursor-pointer
+                className={`bg-white rounded-2xl shadow-lg border overflow-hidden w-full h-full flex flex-col transition-all duration-300 cursor-pointer
                 ${requestStatus === 'accepted'
                         ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/30 shadow-[0_0_20px_rgba(212,175,55,0.15)]'
                         : 'border-gray-100 hover:shadow-xl hover:-translate-y-0.5'}`}>

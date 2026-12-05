@@ -254,6 +254,10 @@ export default function AdminVerificationPage() {
                     headers: { 'Authorization': token || '' },
                     cache: 'no-store'
                 });
+                if (res.status === 429) {
+                    console.warn('Dashboard data rate-limited (429); skipping retry.');
+                    break;
+                }
                 const data = await res.json();
 
                 if (data.users) setAllUsers(data.users);

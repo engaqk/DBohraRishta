@@ -945,6 +945,56 @@ function ProfileContent() {
                             );
                         })()}
 
+                        {/* Mindset & Values Alignment */}
+                        {(() => {
+                            const theirPolls = profile?.pollResponses || {};
+                            const myPolls = viewerProfile?.pollResponses || {};
+                            const answered = COMPATIBILITY_POLLS.filter(p => theirPolls[p.id]);
+                            if (answered.length === 0) return null;
+
+                            const shared = answered.filter(p => myPolls[p.id] && myPolls[p.id] === theirPolls[p.id]);
+                            const others = answered.filter(p => !myPolls[p.id] || myPolls[p.id] !== theirPolls[p.id]);
+
+                            return (
+                                <div className="bg-rose-50/40 rounded-xl px-3 py-3 border border-rose-100 mt-2 space-y-2">
+                                    <div className="flex items-center justify-between">
+                                        <p className="text-[8px] font-black text-[#881337] uppercase tracking-wider">✨ Mindset &amp; Values</p>
+                                        {shared.length > 0 && (
+                                            <span className="text-[9px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                                {shared.length}/{answered.length} Aligned
+                                            </span>
+                                        )}
+                                    </div>
+                                    {shared.length > 0 && (
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {shared.map(p => {
+                                                const opt = p.options.find(o => o.id === theirPolls[p.id]);
+                                                if (!opt) return null;
+                                                return (
+                                                    <span key={p.id} className="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                                        ✅ {opt.emoji} {opt.label}
+                                                    </span>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                    {others.length > 0 && (
+                                        <div className="space-y-1 pt-1">
+                                            {others.slice(0, 4).map(p => {
+                                                const opt = p.options.find(o => o.id === theirPolls[p.id]);
+                                                if (!opt) return null;
+                                                return (
+                                                    <p key={p.id} className="text-[11px] text-gray-700 leading-snug">
+                                                        <span className="font-bold text-gray-500">{p.question}:</span> {opt.emoji} {opt.label}
+                                                    </p>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })()}
+
                         {/* Privacy notice if not accepted */}
                         {!canZoom && (
                             <div className="bg-amber-50 rounded-xl p-3 border border-amber-100 flex gap-3 items-start">

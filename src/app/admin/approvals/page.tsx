@@ -435,7 +435,7 @@ export default function AdminVerificationPage() {
         }
 
         fetchDashboardData();
-        const interval = setInterval(fetchDashboardData, 60000); // Increased to 60s for performance
+        const interval = setInterval(fetchDashboardData, 300000); // 5-minute background refresh to avoid 429 rate limits
         return () => clearInterval(interval);
     }, [router, fetchDashboardData]);
 

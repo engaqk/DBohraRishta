@@ -789,8 +789,8 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                             </button>
                                         )}
                                     </div>
-                                    <p className="text-xs text-[#881337] font-serif italic line-clamp-2 leading-snug">
-                                        &ldquo;{bio}&rdquo;
+                                    <p className="text-[13px] text-gray-800 font-medium line-clamp-2 leading-snug">
+                                        {bio}
                                     </p>
                                 </div>
                             )}
@@ -838,8 +838,8 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                             </button>
                                         )}
                                     </div>
-                                    <p className="text-xs text-gray-700 italic font-medium line-clamp-2 leading-snug">
-                                        &ldquo;{partnerQualities}&rdquo;
+                                    <p className="text-[13px] text-gray-800 font-medium line-clamp-2 leading-snug">
+                                        {partnerQualities}
                                     </p>
                                 </div>
                             )}

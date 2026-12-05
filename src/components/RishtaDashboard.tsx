@@ -1968,10 +1968,17 @@ export default function RishtaDashboard() {
             // to ensure consistency and prevent clobbering from multiple listeners.
 
             const isVerified = profileData.isItsVerified === true || profileData.status === 'verified' || profileData.status === 'approved';
-            const celebKey = `verified_celebrated_${user.uid}`;
-            if (isVerified && !localStorage.getItem(celebKey)) {
-                setShowVerifiedCelebration(true);
-                localStorage.setItem(celebKey, 'true');
+            const celebCountKey = `verified_celebration_count_${user.uid}`;
+            const sessionCountedKey = `verified_celeb_counted_${user.uid}`;
+            if (isVerified) {
+                const currentCount = Number(localStorage.getItem(celebCountKey) || '0');
+                if (currentCount < 2) {
+                    setShowVerifiedCelebration(true);
+                    if (!sessionStorage.getItem(sessionCountedKey)) {
+                        sessionStorage.setItem(sessionCountedKey, '1');
+                        localStorage.setItem(celebCountKey, String(currentCount + 1));
+                    }
+                }
             }
 
             if ((profileData.status === 'rejected' || profileData.status === 'hold' || profileData.status === 'pending_verification') && !isImpersonating) {

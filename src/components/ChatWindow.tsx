@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { collection, query, addDoc, onSnapshot, orderBy, serverTimestamp, doc, getDoc, setDoc, limit } from 'firebase/firestore';
+import { collection, query, addDoc, updateDoc, getDocs, where, onSnapshot, orderBy, serverTimestamp, doc, getDoc, setDoc, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import { Send, ArrowLeft, Loader2, Phone, Mic, Square, Trash2, Play, Pause, User, ExternalLink, Search, Users, Lock, ShieldCheck, Sparkles, Heart } from 'lucide-react';
 import { useAuth } from '@/lib/contexts/AuthContext';
@@ -38,7 +38,26 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [newMessage, setNewMessage] = useState("");
     const [loading, setLoading] = useState(true);
+    const [incomingPendingReqId, setIncomingPendingReqId] = useState<string | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!user?.uid || !otherUserId) {
+            setIncomingPendingReqId(null);
+            return;
+        }
+        const q = query(
+            collection(db, 'rishta_requests'),
+            where('from', '==', otherUserId),
+            where('to', '==', user.uid),
+            where('status', '==', 'pending')
+        );
+        getDocs(q)
+            .then((snap) => {
+                setIncomingPendingReqId(!snap.empty ? snap.docs[0].id : null);
+            })
+            .catch(() => {});
+    }, [user?.uid, otherUserId]);
 
     // Recording State
     const [isRecording, setIsRecording] = useState(false);
@@ -539,12 +558,32 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                                 <span className="xs:hidden">{myReadyForParents ? 'Parents 🔒' : 'Parents?'}</span>
                             </button>
                         )}
-                        <button
-                            onClick={() => router.push(`/profile?id=${otherUserId}&from=chat`)}
-                            className="text-[10px] font-black text-[#881337] bg-white hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg shadow-2xs transition-colors shrink-0 cursor-pointer"
-                        >
-                            Send Interest
-                        </button>
+                        {incomingPendingReqId ? (
+                            <button
+                                onClick={async () => {
+                                    try {
+                                        await updateDoc(doc(db, 'rishta_requests', incomingPendingReqId), {
+                                            status: 'accepted',
+                                            updatedAt: serverTimestamp()
+                                        });
+                                        setIncomingPendingReqId(null);
+                                        toast.success('Interest Accepted! 🎉');
+                                    } catch {
+                                        router.push(`/profile?id=${otherUserId}&from=chat`);
+                                    }
+                                }}
+                                className="text-[10px] font-black text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-500 px-2.5 py-1 rounded-lg shadow-2xs transition-colors shrink-0 cursor-pointer"
+                            >
+                                🤝 Accept Interest
+                            </button>
+                        ) : (
+                            <button
+                                onClick={() => router.push(`/profile?id=${otherUserId}&from=chat`)}
+                                className="text-[10px] font-black text-[#881337] bg-white hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg shadow-2xs transition-colors shrink-0 cursor-pointer"
+                            >
+                                Send Interest
+                            </button>
+                        )}
                     </div>
                 </div>
             )}

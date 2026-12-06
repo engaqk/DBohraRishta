@@ -177,8 +177,8 @@ export default function SoulSyncTab({
 
     return (
         <section className="lg:col-span-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            {/* Top Banner - Gen Z Bohra Aesthetic */}
-            <div className="bg-gradient-to-r from-amber-500 via-[#881337] to-[#4c0519] rounded-3xl p-6 md:p-8 text-white shadow-xl mb-6 relative overflow-hidden border border-amber-300/40">
+            {/* Top Banner - Gen Z Bohra Aesthetic (Compact) */}
+            <div className="bg-gradient-to-r from-amber-500 via-[#881337] to-[#4c0519] rounded-3xl p-4 md:p-5 text-white shadow-xl mb-4 relative overflow-hidden border border-amber-300/40">
                 <div className="absolute top-0 right-0 translate-x-8 -translate-y-8 w-48 h-48 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
                 <div className="absolute bottom-0 left-0 -translate-x-8 translate-y-8 w-48 h-48 bg-rose-500/20 rounded-full blur-2xl pointer-events-none" />
 
@@ -247,12 +247,12 @@ export default function SoulSyncTab({
 
                     {/* Active Candidate Card */}
                     <div className="bg-white rounded-3xl shadow-xl border border-rose-100 overflow-hidden animate-in zoom-in-95 duration-300">
-                        {/* Header Image & High-Level Identity */}
-                        <div className="relative h-64 sm:h-72 w-full bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+                        {/* Header Image & High-Level Identity (50-50 balanced ratio) */}
+                        <div className="relative h-[340px] sm:h-[380px] w-full bg-gradient-to-t from-black/80 via-black/30 to-transparent">
                             <img 
                                 src={currentCandidate.libasImageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentCandidate.name || 'Candidate')}&background=881337&color=ffffff&size=256`} 
                                 alt={currentCandidate.name} 
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover object-top"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 

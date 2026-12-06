@@ -5386,13 +5386,13 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
             )}
 
 
-            {/* ☕ Small Floating Buy Me a Coffee Button */}
+            {/* ☕ Small Floating Buy Me a Coffee Button (beside WhatsApp, mobile-friendly) */}
             {!activeChat && (
             <>
             <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-coffee-modal'))}
-                className="fixed bottom-40 right-7 z-[60] bg-gradient-to-br from-amber-500 to-amber-600 text-white p-3 rounded-full shadow-xl hover:scale-110 active:scale-90 transition-all cursor-pointer flex items-center justify-center group border border-amber-300"
+                className="fixed bottom-24 right-24 z-[60] bg-gradient-to-br from-amber-500 to-amber-600 text-white p-3.5 rounded-full shadow-xl hover:scale-110 active:scale-90 transition-all cursor-pointer flex items-center justify-center group border border-amber-300"
                 title="Fuel Tech / Buy a Coffee"
             >
                 <span className="text-base leading-none">☕</span>

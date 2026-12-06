@@ -5383,9 +5383,18 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
             )}
 
 
-            {/* 🟢 Floating WhatsApp Share Button */}
+            {/* ☕ Small Floating Buy Me a Coffee Button */}
             {!activeChat && (
             <>
+            <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-coffee-modal'))}
+                className="fixed bottom-40 right-7 z-[60] bg-gradient-to-br from-amber-500 to-amber-600 text-white p-3 rounded-full shadow-xl hover:scale-110 active:scale-90 transition-all cursor-pointer flex items-center justify-center group border border-amber-300"
+                title="Fuel Tech / Buy a Coffee"
+            >
+                <span className="text-base leading-none">☕</span>
+                <span className="absolute right-full mr-3 bg-gray-900 text-white text-[10px] px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl font-bold">Fuel Tech / Coffee</span>
+            </button>
             <a
                 href={`https://wa.me/?text=${encodeURIComponent(`Salam e Jameel!
 Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRishta.in is a trusted platform app built on respect, privacy, and meaningful connections — with ITS Card Verified Profiles and Matches to ensure authenticity and peace of mind. And the best part: it’s free of cost!

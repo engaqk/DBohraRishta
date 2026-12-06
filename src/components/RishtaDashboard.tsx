@@ -5415,7 +5415,7 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
                     className="w-10 h-10 bg-gradient-to-br from-amber-500 to-amber-600 text-white rounded-full shadow-lg hover:scale-110 active:scale-90 transition-all cursor-pointer flex items-center justify-center group border border-amber-300"
                     title="Fuel Tech / Buy a Coffee"
                 >
-                    <span className="text-sm leading-none">☕</span>
+                    <Coffee className="w-5 h-5" />
                     <span className="absolute right-full mr-3 bg-gray-900 text-white text-[10px] px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl font-bold">Fuel Tech / Coffee</span>
                 </button>
 

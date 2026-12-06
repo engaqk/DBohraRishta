@@ -50,7 +50,7 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
             collection(db, 'rishta_requests'),
             where('from', '==', otherUserId),
             where('to', '==', user.uid),
-            where('status', '==', 'pending')
+            where('status', 'in', ['pending', 'pending_response'])
         );
         getDocs(q)
             .then((snap) => {

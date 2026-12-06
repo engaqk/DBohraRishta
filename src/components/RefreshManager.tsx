@@ -38,6 +38,10 @@ export default function RefreshManager() {
                                 const cacheKeys = await caches.keys();
                                 await Promise.all(cacheKeys.map(k => caches.delete(k)));
                             }
+                            if ('serviceWorker' in navigator) {
+                                const regs = await navigator.serviceWorker.getRegistrations();
+                                await Promise.all(regs.map(r => r.update().catch(() => {})));
+                            }
                         } catch (_) {}
                         sessionStorage.setItem('app_just_updated', 'true');
                         (window as any).location.reload();

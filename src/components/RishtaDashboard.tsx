@@ -4796,9 +4796,9 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
                                                 { label: 'City', value: myProfile.city || myProfile.location || myProfile.hizratLocation },
                                                 { label: 'DOB', value: myProfile.dob },
                                             ].filter(d => d.value).map(d => (
-                                                <div key={d.label} className="bg-white rounded-2xl px-4 py-3 border border-gray-100 shadow-sm">
-                                                    <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-0.5">{d.label}</p>
-                                                    <p className="text-xs font-bold text-gray-800 truncate">{d.value}</p>
+                                                <div key={d.label} className="min-w-0">
+                                                    <p className="text-[9px] font-black text-[#881337]/70 uppercase tracking-wider leading-none">{d.label}</p>
+                                                    <p className="text-xs font-bold text-gray-800 break-words leading-snug mt-0.5">{d.value}</p>
                                                 </div>
                                             ))}
                                         </div>

@@ -2521,8 +2521,9 @@ export default function RishtaDashboard() {
                                 {(() => {
                                     const incomingInterestIds = new Set(
                                         (allRequests || [])
-                                            .filter(r => r && r.status === 'pending_response' && r.otherUserId)
-                                            .map(r => r.otherUserId)
+                                            .filter(r => r && (r.status === 'pending_response' || (r.status === 'pending' && r.isIncoming)))
+                                            .map(r => r.otherUserId || r.from)
+                                            .filter(Boolean)
                                     );
                                     const sortedConversations = [...acceptedRequests].sort((a, b) => {
                                         const aHas = incomingInterestIds.has(a.otherUserId) ? 1 : 0;

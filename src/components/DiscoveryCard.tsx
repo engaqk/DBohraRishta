@@ -411,8 +411,8 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                         ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/30 shadow-[0_0_20px_rgba(212,175,55,0.15)]'
                         : 'border-gray-100 hover:shadow-xl hover:-translate-y-0.5'}`}>
 
-                {/* ── PHOTO (50% balanced ratio) ── */}
-                <div className="relative h-64 sm:h-72 shrink-0 cursor-pointer overflow-hidden group/image" onClick={() => canZoom && setShowLightbox(true)}>
+                {/* ── PHOTO (50-50 balanced ratio) ── */}
+                <div className="relative h-[310px] sm:h-[340px] shrink-0 cursor-pointer overflow-hidden group/image" onClick={() => canZoom && setShowLightbox(true)}>
                     {currentPhoto ? (
                         <>
                             {/* Stacked Effect for Multiple Photos */}

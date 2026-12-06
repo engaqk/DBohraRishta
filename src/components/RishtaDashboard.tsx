@@ -2518,10 +2518,22 @@ export default function RishtaDashboard() {
                             )
                         ) : (
                             <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
-                                {acceptedRequests.map((msg) => {
+                                {(() => {
+                                    const incomingInterestIds = new Set(
+                                        (allRequests || [])
+                                            .filter(r => r && r.status === 'pending_response' && r.otherUserId)
+                                            .map(r => r.otherUserId)
+                                    );
+                                    const sortedConversations = [...acceptedRequests].sort((a, b) => {
+                                        const aHas = incomingInterestIds.has(a.otherUserId) ? 1 : 0;
+                                        const bHas = incomingInterestIds.has(b.otherUserId) ? 1 : 0;
+                                        return bHas - aHas;
+                                    });
+                                    return sortedConversations.map((msg) => {
                                     const isMsgAccepted = msg.status === 'accepted';
+                                    const hasIncomingInterest = incomingInterestIds.has(msg.otherUserId);
                                     return (
-                                    <div key={msg.id} className="p-5 flex flex-col md:flex-row items-start md:items-center gap-5 hover:bg-gray-50 transition-colors relative">
+                                    <div key={msg.id} className={`p-5 flex flex-col md:flex-row items-start md:items-center gap-5 transition-colors relative ${hasIncomingInterest ? 'bg-gradient-to-r from-rose-50/80 via-white to-amber-50/60 border-l-4 border-l-rose-600 hover:from-rose-50' : 'hover:bg-gray-50'}`}>
 
                                         <div 
                                             onClick={() => router.push(`/profile?id=${msg.otherUserId}&from=chat`)}
@@ -2549,9 +2561,14 @@ export default function RishtaDashboard() {
                                                     onClick={() => router.push(`/profile?id=${msg.otherUserId}&from=chat`)}
                                                     className="cursor-pointer group/name"
                                                 >
-                                                    <h4 className="font-bold text-lg text-[#881337] group-hover/name:underline flex items-center gap-1.5">
+                                                    <h4 className="font-bold text-lg text-[#881337] group-hover/name:underline flex items-center gap-1.5 flex-wrap">
                                                         {msg.otherUserName || 'Candidate'}
                                                         {msg.otherUserAge && <span className="text-xs text-gray-400 font-normal">({msg.otherUserAge} yrs)</span>}
+                                                        {hasIncomingInterest && (
+                                                            <span className="text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white px-2 py-0.5 rounded-full shadow-2xs">
+                                                                💌 Interest Received
+                                                            </span>
+                                                        )}
                                                     </h4>
                                                     {isMsgAccepted ? (
                                                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600 font-medium mt-1">
@@ -2638,7 +2655,8 @@ export default function RishtaDashboard() {
                                         </div>
                                     </div>
                                     );
-                                })}
+                                });
+                                })()}
                             </div>
                         )}
                     </section>

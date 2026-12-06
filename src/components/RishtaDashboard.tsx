@@ -2373,7 +2373,7 @@ export default function RishtaDashboard() {
                         ) : (
                             <div className="grid gap-4">
                                 {pendingRequests.map((req) => (
-                                    <div key={req.id} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center">
+                                    <div key={req.id} className="bg-gradient-to-r from-rose-50/80 via-white to-amber-50/70 p-5 rounded-2xl shadow-md border-2 border-rose-200 flex justify-between items-center transition-all hover:shadow-lg">
                                         <div className="flex items-center gap-4">
                                             <div className="w-14 h-14 bg-gradient-to-br from-[#881337] to-[#D4AF37] opacity-80 rounded-full flex items-center justify-center text-white font-bold border-2 border-white shadow-sm text-xl relative overflow-hidden shrink-0">
                                                 {req.otherUserLibasUrl ? (
@@ -3586,19 +3586,24 @@ export default function RishtaDashboard() {
                         <span>💬 {(awaitingReplyReq.otherUserName || 'Candidate').split(' ')[0]} replied</span>
                     </button>
                 )}
-                <button
-                    type="button"
-                    onClick={() => setActiveTab('requests')}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
-                        (myProfile?.interestsCount || 0) > 0
-                            ? 'bg-rose-600 text-white border-rose-500 hover:bg-rose-700'
-                            : 'bg-rose-50 text-[#881337] border-rose-200 hover:bg-rose-100'
-                    }`}
-                    title="View Interest Requests Received"
-                >
-                    <Heart className={`w-3.5 h-3.5 ${(myProfile?.interestsCount || 0) > 0 ? 'text-white fill-white' : 'text-rose-500'}`} />
-                    <span>{myProfile?.interestsCount || 0} Interests</span>
-                </button>
+                {(() => {
+                    const pendingIncomingCount = allRequests.filter(r => r.isIncoming && r.status === 'pending').length;
+                    return (
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab('requests')}
+                            className={`flex items-center gap-1.5 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                                pendingIncomingCount > 0
+                                    ? 'bg-gradient-to-r from-rose-600 to-[#881337] text-white border-[#D4AF37]/80 ring-2 ring-rose-200 hover:brightness-110'
+                                    : 'bg-rose-50 text-[#881337] border-rose-200 hover:bg-rose-100'
+                            }`}
+                            title="View Interest Requests Received"
+                        >
+                            <Heart className={`w-3.5 h-3.5 ${pendingIncomingCount > 0 ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-rose-500'}`} />
+                            <span>{pendingIncomingCount} {pendingIncomingCount === 1 ? 'Interest' : 'Interests'}</span>
+                        </button>
+                    );
+                })()}
                 {isOpenChatActive && (
                     <button
                         onClick={() => setShowOpenChatSheet(true)}

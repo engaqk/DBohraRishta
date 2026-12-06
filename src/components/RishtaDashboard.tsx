@@ -4786,8 +4786,9 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
                                             )}
                                         </div>
 
-                                        {/* info grid — exactly matching screenshot */}
-                                        <div className="grid grid-cols-2 gap-3 mb-4">
+                                        {/* info grid — matching DiscoveryCard branded box */}
+                                        <div className="bg-gradient-to-br from-rose-50/50 via-white to-amber-50/40 rounded-2xl p-4 border border-rose-200/70 shadow-sm mb-4">
+                                            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                                             {[
                                                 { label: 'Education', value: myProfile.completedUpto || myProfile.education || myProfile.educationDetails },
                                                 { label: 'Profession', value: myProfile.professionType },
@@ -4801,6 +4802,7 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
                                                     <p className="text-xs font-bold text-gray-800 break-words leading-snug mt-0.5">{d.value}</p>
                                                 </div>
                                             ))}
+                                            </div>
                                         </div>
 
                                         {/* Family Info */}

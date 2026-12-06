@@ -3587,7 +3587,7 @@ export default function RishtaDashboard() {
                     </button>
                 )}
                 {(() => {
-                    const pendingIncomingCount = allRequests.filter(r => r.isIncoming && r.status === 'pending').length;
+                    const pendingIncomingCount = (allRequests || []).filter(r => r && r.status === "pending_response" && r.otherUserName && r.otherUserName !== 'Unknown Member').length;
                     return (
                         <button
                             type="button"

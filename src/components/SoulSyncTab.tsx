@@ -252,7 +252,11 @@ export default function SoulSyncTab({
                             <img 
                                 src={currentCandidate.libasImageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentCandidate.name || 'Candidate')}&background=881337&color=ffffff&size=256`} 
                                 alt={currentCandidate.name} 
-                                className="w-full h-full object-cover object-top"
+                                className={`w-full h-full object-cover object-top transition-all ${
+                                    currentCandidate.gender?.toLowerCase() === 'female' && currentCandidate.isBlurSecurityEnabled !== false
+                                        ? 'blur-xl scale-110'
+                                        : ''
+                                }`}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 

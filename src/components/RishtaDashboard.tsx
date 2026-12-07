@@ -2543,7 +2543,17 @@ export default function RishtaDashboard() {
                                         >
                                             <div className="w-20 h-20 bg-rose-50 text-[#881337] rounded-full flex items-center justify-center text-xl font-bold border-2 border-rose-100 group-hover/card:border-[#881337] relative overflow-hidden mb-2 transition-all shadow-sm">
                                                 {msg.otherUserLibasUrl ? (
-                                                    <img src={msg.otherUserLibasUrl} alt="Match" className="w-full h-full object-cover group-hover/card:scale-105 transition-transform" />
+                                                    <img
+                                                        src={msg.otherUserLibasUrl}
+                                                        alt="Match"
+                                                        className={`w-full h-full object-cover transition-transform ${
+                                                            !isMsgAccepted &&
+                                                            myProfile?.gender?.toLowerCase() === 'male' &&
+                                                            msg.otherUserBlurSecurityEnabled !== false
+                                                                ? 'blur-md scale-105'
+                                                                : 'group-hover/card:scale-105'
+                                                        }`}
+                                                    />
                                                 ) : (
                                                     <span>{(msg.otherUserName || 'M').charAt(0)}</span>
                                                 )}

@@ -84,7 +84,7 @@ export default function BuyCoffeeModal({
                 <div className="p-5 flex flex-col items-center text-center space-y-4">
                     <div className="w-full bg-gradient-to-r from-amber-50 via-rose-50 to-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-center shadow-2xs">
                         <p className="text-xs font-black text-[#881337] uppercase tracking-wider">
-                            ✨ Want to Contribute or Volunteer?
+                            ✨ Want to Contribute Voluntarily?
                         </p>
                         <p className="text-[11px] text-amber-800 font-semibold mt-0.5">
                             100% Voluntary Khidmat — Your support keeps 53DBohraRishta free for our community!

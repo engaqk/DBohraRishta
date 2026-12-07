@@ -254,7 +254,7 @@ export default function SoulSyncTab({
                                 alt={currentCandidate.name} 
                                 className={`w-full h-full object-cover object-top transition-all ${
                                     currentCandidate.gender?.toLowerCase() === 'female' && currentCandidate.isBlurSecurityEnabled !== false
-                                        ? 'blur-xl scale-110'
+                                        ? 'blur-md scale-105'
                                         : ''
                                 }`}
                             />

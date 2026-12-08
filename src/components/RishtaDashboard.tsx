@@ -538,14 +538,15 @@ export default function RishtaDashboard() {
     // Open Chat Testing Mode State
         // SoulSync Settings Listener
     useEffect(() => {
-        const unsub = onSnapshot(doc(db, 'system_settings', 'soulsync'), (snap) => {
-            if (snap.exists()) {
-                setIsSoulSyncActive(snap.data()?.isSoulSyncActive === true);
-            } else {
-                setIsSoulSyncActive(false);
-            }
-        }, () => setIsSoulSyncActive(false));
-        return () => unsub();
+        getDoc(doc(db, 'system_settings', 'soulsync'))
+            .then((snap) => {
+                if (snap.exists()) {
+                    setIsSoulSyncActive(snap.data()?.isSoulSyncActive === true);
+                } else {
+                    setIsSoulSyncActive(false);
+                }
+            })
+            .catch(() => setIsSoulSyncActive(false));
     }, []);
 
     const [openChatData, setOpenChatData] = useState<{
@@ -599,19 +600,20 @@ export default function RishtaDashboard() {
             })
             .catch(() => {});
 
-        // 2. Real-time Firestore document listener
-        const unsub = onSnapshot(doc(db, 'system_settings', 'chat_window'), (snap) => {
-            if (snap.exists()) {
-                const s = snap.data() as any;
-                setOpenChatData(s);
-                try { localStorage.setItem('cached_open_chat_data', JSON.stringify(s)); } catch (_) {}
-            } else {
-                setOpenChatData({ isOpenChatActive: false });
-            }
-        }, (err) => {
-            console.error('Error listening to chat_window:', err);
-        });
-        return () => unsub();
+        // 2. One-time Firestore document fetch
+        getDoc(doc(db, 'system_settings', 'chat_window'))
+            .then((snap) => {
+                if (snap.exists()) {
+                    const s = snap.data() as any;
+                    setOpenChatData(s);
+                    try { localStorage.setItem('cached_open_chat_data', JSON.stringify(s)); } catch (_) {}
+                } else {
+                    setOpenChatData({ isOpenChatActive: false });
+                }
+            })
+            .catch((err) => {
+                console.error('Error fetching chat_window:', err);
+            });
     }, []);
 
     const isOpenChatActive = !!openChatData.isOpenChatActive && (!openChatData.expiresAt || new Date(openChatData.expiresAt).getTime() > Date.now());

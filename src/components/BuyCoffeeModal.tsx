@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import { Zap, X, QrCode, Copy, Check, Heart, Sparkles, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -15,14 +15,15 @@ export function useCoffeeSettings() {
     }>({});
 
     useEffect(() => {
-        const unsub = onSnapshot(doc(db, 'system_settings', 'coffee'), (snap) => {
-            if (snap.exists()) {
-                setCoffeeSettings(snap.data());
-            } else {
-                setCoffeeSettings({ isCoffeeActive: false });
-            }
-        }, () => setCoffeeSettings({ isCoffeeActive: false }));
-        return () => unsub();
+        getDoc(doc(db, 'system_settings', 'coffee'))
+            .then((snap) => {
+                if (snap.exists()) {
+                    setCoffeeSettings(snap.data());
+                } else {
+                    setCoffeeSettings({ isCoffeeActive: false });
+                }
+            })
+            .catch(() => setCoffeeSettings({ isCoffeeActive: false }));
     }, []);
 
     const isVisible = coffeeSettings.isCoffeeActive === true && Boolean(coffeeSettings.qrCodeImageUrl);

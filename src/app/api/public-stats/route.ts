@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase/admin';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300; // Cache for 5 minutes
 
 export async function GET() {
     try {
@@ -17,6 +17,10 @@ export async function GET() {
             success: true, 
             count: realCount,
             activeNow: Math.floor(Math.random() * 10) + 5 // Reduced range to be more realistic if count is small
+        }, {
+            headers: {
+                'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=60',
+            },
         });
     } catch (error: any) {
         console.error('Public stats error:', error);

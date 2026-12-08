@@ -1932,8 +1932,8 @@ export default function RishtaDashboard() {
         };
 
         const setupRequestsListeners = () => {
-            const outgoingQ = query(collection(db, "rishta_requests"), where("from", "==", user.uid));
-            const incomingQ = query(collection(db, "rishta_requests"), where("to", "==", user.uid));
+            const outgoingQ = query(collection(db, "rishta_requests"), where("from", "==", user.uid), limit(50));
+            const incomingQ = query(collection(db, "rishta_requests"), where("to", "==", user.uid), limit(50));
 
             unsubOutgoing = onSnapshot(outgoingQ, (snap) => {
                 currentOutSnap = snap;

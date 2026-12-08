@@ -6,7 +6,7 @@ import { useLanguage } from '@/lib/contexts/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useRouter, usePathname } from 'next/navigation';
 import { Menu, X, Home, User, LogOut, Bell, HelpCircle, Smartphone, ShieldCheck, Users, ShieldAlert, Zap } from 'lucide-react';
-import { collection, query, onSnapshot, where } from 'firebase/firestore';
+import { collection, query, onSnapshot, where, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import BuyCoffeeModal, { useCoffeeSettings } from './BuyCoffeeModal';
 
@@ -27,19 +27,46 @@ export default function GlobalNav() {
         return () => window.removeEventListener('open-coffee-modal', handler);
     }, []);
 
-    // Listen for notifications
+    // Listen for notifications (pauses when tab is hidden to save Firestore quota)
     useEffect(() => {
         if (!user) return;
         const q = query(
             collection(db, `users/${user.uid}/notifications`),
-            where('isRead', '==', false)
+            where('isRead', '==', false),
+            limit(50)
         );
 
-        const unsub = onSnapshot(q, (snap) => {
-            setUnreadCount(snap.size);
-        });
+        let unsub: (() => void) | null = null;
 
-        return () => unsub();
+        const startListener = () => {
+            if (unsub || document.visibilityState === 'hidden') return;
+            unsub = onSnapshot(q, (snap) => {
+                setUnreadCount(snap.size);
+            });
+        };
+
+        const stopListener = () => {
+            if (unsub) {
+                unsub();
+                unsub = null;
+            }
+        };
+
+        const handleVisibility = () => {
+            if (document.visibilityState === 'hidden') {
+                stopListener();
+            } else {
+                startListener();
+            }
+        };
+
+        startListener();
+        document.addEventListener('visibilitychange', handleVisibility);
+
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibility);
+            stopListener();
+        };
     }, [user]);
 
     const isActive = (path: string) => pathname === path;

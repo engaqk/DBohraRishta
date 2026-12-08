@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/contexts/LanguageContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { ShieldCheck, Sparkles, Users, Star, Lock, Eye, EyeOff, Smartphone, Download } from "lucide-react";
 import toast from "react-hot-toast";
-import { collection, query, where, limit, getDocs, getCountFromServer } from "firebase/firestore";
+import { collection, query, where, limit, getDocs } from "firebase/firestore";
 import DiscoveryCard from "@/components/DiscoveryCard";
 import { db } from "@/lib/firebase/config";
 
@@ -100,10 +100,14 @@ export default function LoginPage() {
                 }
 
                 // Live counts
-                const totalQ = query(collection(db, 'users'), where('isItsVerified', '==', true));
-                const totalSnap = await getCountFromServer(totalQ);
-                setLiveVerifiedCount(totalSnap.data().count);
-                localStorage.setItem('cached_live_count', totalSnap.data().count.toString());
+                const statsRes = await fetch('/api/public-stats');
+                if (statsRes.ok) {
+                    const statsData = await statsRes.json();
+                    if (typeof statsData?.count === 'number' && statsData.count > 0) {
+                        setLiveVerifiedCount(statsData.count);
+                        try { localStorage.setItem('cached_live_count', statsData.count.toString()); } catch {}
+                    }
+                }
 
             } catch (e) {
                 console.error("login data fetch error", e);

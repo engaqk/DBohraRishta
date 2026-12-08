@@ -8,6 +8,7 @@ import PWAInstallBanner from "@/components/PWAInstallBanner";
 import PushNotificationHandler from "@/components/PushNotificationHandler";
 import RefreshManager from "@/components/RefreshManager";
 import PageWrapper from "@/components/PageWrapper";
+import ScreenshotGuard from "@/components/ScreenshotGuard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -137,33 +138,17 @@ export default function RootLayout({
             })();
           `
         }} />
-        {/* Anti-screenshot / print styling hidden in normal display but covers screen on print */}
-        <div className="fixed inset-0 z-[9999] bg-black text-white flex justify-center items-center text-3xl font-bold opacity-0 pointer-events-none" id="screenshot-blocker">
-          Screenshots Disabled for Security
-        </div>
+        {/* Anti-screenshot / print styling */}
         <style dangerouslySetInnerHTML={{
           __html: `
             @media print {
-                html, body { display: none !important; }
+                html, body { display: none !important; visibility: hidden !important; }
             }
             body { -webkit-touch-callout: none; }
+            img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
+            input, textarea, select, [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; }
         `}} />
-        <script dangerouslySetInnerHTML={{
-          __html: `
-            document.addEventListener('contextmenu', event => event.preventDefault());
-            document.addEventListener('keydown', function (e) {
-              if (e.key === "PrintScreen") {
-                  navigator.clipboard.writeText('');
-                  alert("Screenshots are disabled for privacy.");
-              }
-              if (e.ctrlKey && e.key === 'p') {
-                  e.cancelBubble = true;
-                  e.preventDefault();
-                  e.stopImmediatePropagation();
-              }
-          });
-          `
-        }} />
+        <ScreenshotGuard />
         <Providers>
           <ImpersonationBanner />
           <PushNotificationHandler />

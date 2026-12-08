@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, setPersistence, browserLocalPersistence } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { getMessaging } from "firebase/messaging";
 
@@ -25,7 +25,18 @@ if (typeof window !== 'undefined') {
   );
 }
 
-export const db = getFirestore(app);
+export const db =
+  typeof window !== 'undefined'
+    ? (() => {
+        try {
+          return initializeFirestore(app, {
+            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+          });
+        } catch {
+          return getFirestore(app);
+        }
+      })()
+    : getFirestore(app);
 export const storage = getStorage(app);
 // Initialize Messaging safely
 let messagingInternal = null;

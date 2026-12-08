@@ -1235,22 +1235,45 @@ export default function RishtaDashboard() {
         }
     }, [user]);
 
-    // Subscribe to bookmarks
+    // Subscribe to bookmarks (pauses when tab is hidden)
     useEffect(() => {
         if (!user) return;
 
         const q = query(collection(db, 'bookmarks'), where('userId', '==', user.uid));
-        const unsub = onSnapshot(q, (snap) => {
-            const ids = new Set<string>();
-            snap.docs.forEach(d => ids.add(d.data().profileId));
-            setBookmarkedProfileIds(ids);
-        }, (err) => {
-            console.error("Bookmarks Listener Error:", err);
-        });
-        return () => unsub();
+        let unsub: (() => void) | null = null;
+
+        const start = () => {
+            if (unsub || document.visibilityState === 'hidden') return;
+            unsub = onSnapshot(q, (snap) => {
+                const ids = new Set<string>();
+                snap.docs.forEach(d => ids.add(d.data().profileId));
+                setBookmarkedProfileIds(ids);
+            }, (err) => {
+                console.error("Bookmarks Listener Error:", err);
+            });
+        };
+
+        const stop = () => {
+            if (unsub) {
+                unsub();
+                unsub = null;
+            }
+        };
+
+        const onVis = () => {
+            if (document.visibilityState === 'hidden') stop();
+            else start();
+        };
+
+        start();
+        document.addEventListener('visibilitychange', onVis);
+        return () => {
+            document.removeEventListener('visibilitychange', onVis);
+            stop();
+        };
     }, [user]);
 
-    // Subscribe to profile views
+    // Fetch profile views once on mount
     useEffect(() => {
         if (!user) return;
         const q = query(
@@ -1259,32 +1282,33 @@ export default function RishtaDashboard() {
             orderBy('timestamp', 'desc'),
             limit(10)
         );
-        const unsub = onSnapshot(q, (snap) => {
-            // Deduplicate by viewerId to show only valid, named recent visitors
-            const unique = new Map();
-            snap.docs.forEach(d => {
-                const data = d.data();
-                const vId = data.viewerId;
-                const vName = (data.viewerName || '').trim();
-                if (
-                    !vId ||
-                    vId === user.uid ||
-                    vId.includes('admin-') ||
-                    vId.includes('service-account') ||
-                    !vName ||
-                    vName.toLowerCase() === 'anonymous'
-                ) {
-                    return;
-                }
-                if (!unique.has(vId)) {
-                    unique.set(vId, { id: d.id, ...data, viewerName: vName });
-                }
+        getDocs(q)
+            .then((snap) => {
+                // Deduplicate by viewerId to show only valid, named recent visitors
+                const unique = new Map();
+                snap.docs.forEach(d => {
+                    const data = d.data();
+                    const vId = data.viewerId;
+                    const vName = (data.viewerName || '').trim();
+                    if (
+                        !vId ||
+                        vId === user.uid ||
+                        vId.includes('admin-') ||
+                        vId.includes('service-account') ||
+                        !vName ||
+                        vName.toLowerCase() === 'anonymous'
+                    ) {
+                        return;
+                    }
+                    if (!unique.has(vId)) {
+                        unique.set(vId, { id: d.id, ...data, viewerName: vName });
+                    }
+                });
+                setRecentViews(Array.from(unique.values()));
+            })
+            .catch((err) => {
+                console.error("Profile Views Fetch Error:", err);
             });
-            setRecentViews(Array.from(unique.values()));
-        }, (err) => {
-            console.error("Profile Views Listener Error:", err);
-        });
-        return () => unsub();
     }, [user]);
 
     // Accept Request Contact Modal
@@ -1373,11 +1397,11 @@ export default function RishtaDashboard() {
         return () => unsub();
     }, [user]);
 
-    // Fetch Admin Last Seen for Help Chat
+    // Fetch Admin Last Seen for Help Chat (one-time fetch)
     useEffect(() => {
         if (!db) return;
         const q = query(collection(db, 'users'), where('role', '==', 'admin'), limit(1));
-        const unsub = onSnapshot(q, (snap: any) => {
+        getDocs(q).then((snap: any) => {
             if (!snap.empty) {
                 const adminData = snap.docs[0].data();
                 if (adminData.lastActive) {
@@ -1395,8 +1419,7 @@ export default function RishtaDashboard() {
                     }
                 }
             }
-        });
-        return () => unsub();
+        }).catch(() => {});
     }, []);
 
     const markAllNotificationsRead = async () => {

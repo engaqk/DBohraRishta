@@ -3,19 +3,24 @@ import { adminDb } from '@/lib/firebase/admin';
 
 export const revalidate = 300; // Cache for 5 minutes
 
+let lastKnownCount = 98; // Last known verified/registered count fallback
+
 export async function GET() {
     try {
         if (!adminDb || typeof adminDb.collection !== 'function') {
-            return NextResponse.json({ count: 1250 }); // Fallback
+            return NextResponse.json({ count: lastKnownCount, activeNow: 8 });
         }
 
         // We use a simple count() aggregation for efficiency
         const snapshot = await adminDb.collection('users').count().get();
         const realCount = snapshot.data().count;
+        if (realCount > 0) {
+            lastKnownCount = realCount;
+        }
 
         return NextResponse.json({ 
             success: true, 
-            count: realCount,
+            count: realCount > 0 ? realCount : lastKnownCount,
             activeNow: Math.floor(Math.random() * 10) + 5 // Reduced range to be more realistic if count is small
         }, {
             headers: {
@@ -24,6 +29,6 @@ export async function GET() {
         });
     } catch (error: any) {
         console.error('Public stats error:', error);
-        return NextResponse.json({ count: 0, activeNow: 0 });
+        return NextResponse.json({ count: lastKnownCount, activeNow: 8 });
     }
 }

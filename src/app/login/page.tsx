@@ -116,7 +116,7 @@ export default function LoginPage() {
                 if (cachedCount) {
                     setLiveVerifiedCount(parseInt(cachedCount));
                 } else {
-                    setLiveVerifiedCount(53); // Fallback matching actual verified count
+                    setLiveVerifiedCount(98); // Fallback matching last known verified count
                 }
 
                 const cachedProfiles = localStorage.getItem('cached_demo_profiles');
@@ -260,7 +260,7 @@ export default function LoginPage() {
                     <div className="grid grid-cols-2 gap-3 mb-5 max-w-[340px] mx-auto">
                         <div className="bg-white/95 backdrop-blur-xs border border-amber-200/60 rounded-xl p-3 shadow-xs text-center flex flex-col justify-center items-center hover:shadow-md transition-all">
                             <p className="text-[26px] font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#881337] to-[#D4AF37] leading-none mb-1">
-                                {liveVerifiedCount ? `${liveVerifiedCount}+` : '85+'}
+                                {liveVerifiedCount ? `${liveVerifiedCount}+` : '98+'}
                             </p>
                             <p className="text-[10px] font-extrabold text-gray-600 uppercase tracking-wider flex items-center justify-center gap-1">
                                 <span className="text-emerald-600 font-bold">✓</span> {t("Verified Members")}

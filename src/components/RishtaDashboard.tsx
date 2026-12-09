@@ -3218,7 +3218,6 @@ export default function RishtaDashboard() {
                                                 </React.Fragment>
                                             );
                                         })}
-                                    </div>
                                     {visibleDiscoveryCount < sortedWithPicks.length && (
                                         <div ref={loadMoreRef} className="mt-8 flex justify-center col-span-full">
                                             <button
@@ -3230,6 +3229,7 @@ export default function RishtaDashboard() {
                                             </button>
                                         </div>
                                     )}
+                                    </div>
                                 )}
                             </>
                         )}

@@ -11,8 +11,8 @@ export async function GET() {
             return NextResponse.json({ count: lastKnownCount, activeNow: 8 });
         }
 
-        // We use a simple count() aggregation for efficiency
-        const snapshot = await adminDb.collection('users').count().get();
+        // Count only ITS-verified profiles for accurate login page display
+        const snapshot = await adminDb.collection('users').where('isItsVerified', '==', true).count().get();
         const realCount = snapshot.data().count;
         if (realCount > 0) {
             lastKnownCount = realCount;

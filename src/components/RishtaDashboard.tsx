@@ -535,6 +535,25 @@ export default function RishtaDashboard() {
     const [decliningRequest, setDecliningRequest] = useState<{ id: string; requesterName: string; requesterEmail?: string } | null>(null);
     const [isDecliningSubmitting, setIsDecliningSubmitting] = useState(false);
 
+    // Infinite scroll state for Discovery feed (renders 12 initially for fast mobile paint, loads more on scroll)
+    const [visibleDiscoveryCount, setVisibleDiscoveryCount] = useState(12);
+    const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const el = loadMoreRef.current;
+        if (!el) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0]?.isIntersecting) {
+                    setVisibleDiscoveryCount((prev) => prev + 12);
+                }
+            },
+            { rootMargin: '400px' }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    });
+
     // Open Chat Testing Mode State
         // SoulSync Settings Listener
     useEffect(() => {
@@ -3135,7 +3154,7 @@ export default function RishtaDashboard() {
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 auto-rows-max">
-                                        {sortedWithPicks.map((p: UserProfile, gridIdx: number) => {
+                                        {sortedWithPicks.slice(0, visibleDiscoveryCount).map((p: UserProfile, gridIdx: number) => {
                                             const relatedReq = allRequests.find(r => {
                                                 const otherId = r.isIncoming ? r.from : r.to;
                                                 return otherId === p.id;
@@ -3200,6 +3219,18 @@ export default function RishtaDashboard() {
                                             );
                                         })}
                                     </div>
+                                    {visibleDiscoveryCount < sortedWithPicks.length && (
+                                        <div ref={loadMoreRef} className="mt-8 flex justify-center">
+                                            <button
+                                                type="button"
+                                                onClick={() => setVisibleDiscoveryCount((prev) => prev + 12)}
+                                                className="px-6 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[#881337] text-xs font-bold border border-rose-200 transition"
+                                            >
+                                                Show More Profiles ({sortedWithPicks.length - visibleDiscoveryCount} remaining)
+                                            </button>
+                                        </div>
+                                    )}
+                                </>
                                 )}
                             </>
                         )}

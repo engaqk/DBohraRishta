@@ -3220,7 +3220,7 @@ export default function RishtaDashboard() {
                                         })}
                                     </div>
                                     {visibleDiscoveryCount < sortedWithPicks.length && (
-                                        <div ref={loadMoreRef} className="mt-8 flex justify-center">
+                                        <div ref={loadMoreRef} className="mt-8 flex justify-center col-span-full">
                                             <button
                                                 type="button"
                                                 onClick={() => setVisibleDiscoveryCount((prev) => prev + 12)}
@@ -3230,7 +3230,6 @@ export default function RishtaDashboard() {
                                             </button>
                                         </div>
                                     )}
-                                </>
                                 )}
                             </>
                         )}

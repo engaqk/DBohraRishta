@@ -1,6 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Roboto } from "next/font/google";
+
+const roboto = Roboto({
+    weight: ["400", "500", "700", "900"],
+    subsets: ["latin"],
+});
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/contexts/AuthContext";
 import { useLanguage } from "@/lib/contexts/LanguageContext";
@@ -185,7 +191,7 @@ export default function LoginPage() {
             <div id="recaptcha-container" className="hidden" />
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-[0.03] pointer-events-none" />
 
-<div className="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 relative">
+<div className={`max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 relative ${roboto.className}`}>
 
                 {/* ── HEADER ── */}
                 <div className="bg-[#881337] p-8 text-center relative overflow-hidden">

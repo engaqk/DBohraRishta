@@ -331,7 +331,7 @@ export default function LoginPage() {
                     {isNewUser ? (
                         <div className="bg-gradient-to-br from-rose-50 to-amber-50 border border-rose-200 rounded-xl px-4 py-3.5 mb-5 text-center shadow-sm">
                             <p className="text-[11px] font-black text-[#881337] uppercase tracking-wider mb-1">
-                                ✨ ITS-Verified Community — Register Now
+                                ✨ ITS Card Verified Community — Register Now
                             </p>
                             <p className="text-[11px] text-gray-700 leading-relaxed font-medium">
                                 {t("Register in under 60 seconds with Google — private, and exclusively for ITS-verified Dawoodi Bohra candidates.")}

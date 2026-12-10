@@ -169,7 +169,7 @@ export default function LoginPage() {
 
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 flex flex-col items-center justify-start pt-2 pb-6 px-4 sm:pt-4 sm:pb-10 text-[#881337]">
+        <div className={`min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 flex flex-col items-center justify-start pt-2 pb-6 px-4 sm:pt-4 sm:pb-10 text-[#881337] ${roboto.className}`}>
             <style>{`
                 @keyframes scrollUp {
                     0% { transform: translateY(0); }
@@ -201,7 +201,7 @@ export default function LoginPage() {
                     </div>
                     <div className="absolute top-0 right-0 p-4 opacity-10"><Sparkles className="w-24 h-24" /></div>
                     <div className="w-16 h-16 bg-gradient-to-br from-white to-rose-100 text-[#D4AF37] rounded-full flex items-center justify-center font-bold text-3xl shadow-[0_0_30px_rgba(212,175,55,0.5)] mx-auto mb-4 border-2 border-[#D4AF37] ring-4 ring-white/20">53</div>
-                    <h1 className="text-4xl font-extrabold font-serif text-white mb-1 tracking-tight drop-shadow-md">DBohra<span className="text-[#D4AF37] font-medium italic">Rishta</span></h1>
+                    <h1 className="text-4xl font-extrabold text-white mb-1 tracking-tight drop-shadow-md">DBohra<span className="text-[#D4AF37] font-medium italic">Rishta</span></h1>
                     <p className="text-white/80 font-bold tracking-[0.25em] uppercase text-[10px] mt-2 border-t border-white/20 pt-2 inline-block">{t("Intelligent search with extraordinary features")}</p>
                     <div className="mt-4 inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 backdrop-blur-sm">
                         <span className="relative flex h-2 w-2">

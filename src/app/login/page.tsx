@@ -185,7 +185,7 @@ export default function LoginPage() {
             <div id="recaptcha-container" className="hidden" />
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-[0.03] pointer-events-none" />
 
-<div className="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 relative font-serif">
+<div className="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 relative">
 
                 {/* ── HEADER ── */}
                 <div className="bg-[#881337] p-8 text-center relative overflow-hidden">

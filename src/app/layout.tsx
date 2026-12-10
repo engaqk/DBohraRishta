@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import GlobalNav from "@/components/GlobalNav";
@@ -10,8 +10,8 @@ import RefreshManager from "@/components/RefreshManager";
 import PageWrapper from "@/components/PageWrapper";
 import ScreenshotGuard from "@/components/ScreenshotGuard";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
+  weight: ["400", "500", "700", "900"],
   subsets: ["latin"],
 });
 
@@ -71,7 +71,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`} style={{ WebkitUserSelect: 'none', userSelect: 'none' }}>
+      <body suppressHydrationWarning className={`${roboto.className} ${geistMono.variable} antialiased`} style={{ WebkitUserSelect: 'none', userSelect: 'none' }}>
         {/* ChunkLoadError & Stale Build Auto-Healing Script */}
         <script dangerouslySetInnerHTML={{
           __html: `

@@ -27,7 +27,7 @@ export default function LoginPage() {
 
     const reviews = [
         {
-            text: "We registered our daughter and within 2 weeks received 3 ITS-verified proposals from respectable families. The privacy controls gave us complete peace of mind.",
+            text: "We registered our daughter and within 2 weeks received 3 ITS Card Verified proposals from respectable families. The privacy controls gave us complete peace of mind.",
             name: "Fatema",
             location: "Indore",
             initial: "F"
@@ -334,7 +334,7 @@ export default function LoginPage() {
                                 ✨ ITS Card Verified Community — Register Now
                             </p>
                             <p className="text-[11px] text-gray-700 leading-relaxed font-medium">
-                                {t("Register in under 60 seconds with Google — private, and exclusively for ITS-verified Dawoodi Bohra candidates.")}
+                                {t("Register in under 60 seconds with Google — private, and exclusively for ITS Card Verified Dawoodi Bohra candidates.")}
                             </p>
                         </div>
                     ) : (
@@ -481,7 +481,7 @@ export default function LoginPage() {
                     <div className="bg-gradient-to-br from-rose-50 to-white border border-rose-100 rounded-2xl px-5 py-4">
                         <p className="text-[13px] font-extrabold text-[#881337] mb-1">👰 For Brides & Their Families</p>
                         <p className="text-[12px] text-gray-700 leading-relaxed">
-                            Your photo is <strong>blurred by default</strong> — no one sees you without your approval. ITS-verified grooms are actively waiting. The right rishta won't wait forever.
+                            Your photo is <strong>blurred by default</strong> — no one sees you without your approval. ITS Card Verified grooms are actively waiting. The right rishta won't wait forever.
                         </p>
                     </div>
                     <div className="bg-gradient-to-br from-amber-50 to-white border border-amber-100 rounded-2xl px-5 py-4">

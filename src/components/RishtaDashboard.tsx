@@ -4688,7 +4688,7 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
                                 </button>
                             )}
                             <p className="text-center text-[9px] text-gray-400 mt-4 leading-relaxed">
-                                Version 2.1.0 (ITS-Verified)<br />
+                                Version 2.1.0 (ITS Card Verified)<br />
                                 © 2026 53DBohraRishta Online
                             </p>
                         </div>

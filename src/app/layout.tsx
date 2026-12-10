@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "53DBohraRishta | Intelligent Rishta Platform for the Dawoodi Bohra Community",
-  description: "A trusted, community-centric Rishta platform for the Dawoodi Bohra community. ITS-verified profiles, dynamic photo privacy, and intelligent Rishta connections.",
+  description: "A trusted, community-centric Rishta platform for the Dawoodi Bohra community. ITS Card Verified profiles, dynamic photo privacy, and intelligent Rishta connections.",
   keywords: "Bohra, Dawoodi Bohra, Rishta, matrimony, ITS verified, Muslim matrimony",
   manifest: "/manifest.json",
   appleWebApp: {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "53DBohraRishta — Intelligent Bohra Rishta Platform",
-    description: "ITS-verified profiles. Privacy-first. Bohra community Rishta platform.",
+    description: "ITS Card Verified profiles. Privacy-first. Bohra community Rishta platform.",
     url: "https://www.53dbohrarishta.in",
     siteName: "53DBohraRishta",
     locale: "en_US",

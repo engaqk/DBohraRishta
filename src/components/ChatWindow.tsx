@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { collection, query, addDoc, updateDoc, getDocs, where, onSnapshot, orderBy, serverTimestamp, doc, getDoc, setDoc, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
-import { Send, ArrowLeft, Loader2, Phone, Mic, Square, Trash2, Play, Pause, User, ExternalLink, Search, Users, Lock, ShieldCheck, Sparkles, Heart } from 'lucide-react';
+import { Send, ArrowLeft, Loader2, Phone, Mic, Square, Trash2, Play, Pause, User, ExternalLink, Search, Users, Lock, ShieldCheck, Sparkles, Heart, CheckCheck } from 'lucide-react';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -156,8 +156,16 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
 
         const unsubscribe = onSnapshot(q, (snapshot) => {
             const msgs: ChatMessage[] = [];
-            snapshot.forEach((doc) => {
-                msgs.push({ id: doc.id, ...doc.data() } as ChatMessage);
+            snapshot.forEach((d) => {
+                const data = d.data();
+                msgs.push({ id: d.id, ...data } as ChatMessage);
+                // Mark incoming messages as read for WhatsApp-style blue double ticks
+                if (user?.uid && data.senderId && data.senderId !== user.uid && !data.readAt && !data.isRead) {
+                    updateDoc(doc(db, 'chats', connectionId, 'messages', d.id), {
+                        isRead: true,
+                        readAt: serverTimestamp(),
+                    }).catch(() => {});
+                }
             });
             setMessages(msgs.reverse());
             setLoading(false);
@@ -650,8 +658,17 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                                     ) : (
                                         <span style={{ wordBreak: 'break-word' }} className="pr-6">{msg.text}</span>
                                     )}
-                                    <span className={`text-[10px] self-end mt-[-4px] mb-[-2px] ${isMe ? 'text-green-800/60' : 'text-gray-400'}`}>
+                                    <span className={`text-[10px] self-end mt-[-4px] mb-[-2px] inline-flex items-center gap-1 ${isMe ? 'text-green-800/60' : 'text-gray-400'}`}>
                                         {formatMessageTime(msg.timestamp)}
+                                        {isMe && (
+                                            <CheckCheck
+                                                className={`w-3.5 h-3.5 ${
+                                                    (msg as any).readAt || (msg as any).isRead
+                                                        ? 'text-[#34B7F1]'
+                                                        : 'text-gray-500/70'
+                                                }`}
+                                            />
+                                        )}
                                     </span>
                                 </div>
                             );

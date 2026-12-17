@@ -3433,8 +3433,13 @@ export default function RishtaDashboard() {
                                                     </p>
                                                     <p className="leading-relaxed font-medium">{msg.text}</p>
                                                 </div>
-                                                <p className="text-[8px] text-gray-400 font-bold mt-1 px-1 uppercase tracking-tighter">
+                                                <p className="text-[8px] text-gray-400 font-bold mt-1 px-1 uppercase tracking-tighter inline-flex items-center gap-1">
                                                     {msg.createdAt?.seconds ? new Date(msg.createdAt.seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Sending...'}
+                                                    {!isAdmin && (
+                                                        <span className={`font-black ${(msg as any).readAt || (msg as any).isRead ? 'text-[#34B7F1]' : 'text-gray-400'}`}>
+                                                            ✓✓
+                                                        </span>
+                                                    )}
                                                 </p>
                                             </div>
                                         </div>

@@ -495,6 +495,22 @@ export default function AdminVerificationPage() {
                     fetchMessages(); // Refresh messages
                 }
 
+                // Dispatch urgent push notification to the candidate when put on hold
+                if (newStatus === 'hold') {
+                    const pushBody = message?.trim() || "Thank you for your registration! To complete the verification and approval process, please re-upload your own ITS Card. Once done please let admin know for the same.";
+                    fetch('/api/notify/push', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            targetUserId: userId,
+                            title: '⚠️ Urgent: ITS Card Re-upload Required',
+                            body: pushBody,
+                            url: '/profile',
+                            data: { type: 'profile_hold', userId }
+                        })
+                    }).catch(() => {});
+                }
+
                 // If they have an email, we still try to send it (already handled in UI previously, 
                 // but let's just keep the API result as source of truth for UI state)
             } else {
@@ -996,7 +1012,7 @@ export default function AdminVerificationPage() {
                                             {/* HOLD */}
                                             <button
                                                 onClick={() => {
-                                                    const defaultHoldMsg = "Please re-upload your own ITS Card for verification and approval process. Once done please let admin know for the same.\n\nકૃપા કરીને વેરિફિકેશન અને એપ્રૂવલ પ્રક્રિયા માટે તમારું પોતાનું ITS કાર્ડ ફરીથી અપલોડ કરો. થઈ જાય એટલે કૃપા કરીને એડમિનને જાણ કરો.";
+                                                    const defaultHoldMsg = "Thank you for your registration! To complete the verification and approval process, please re-upload your own ITS Card. Once done please let admin know for the same.\n\nતમારા રજીસ્ટ્રેશન બદલ આભાર! વેરિફિકેશન અને એપ્રૂવલ પ્રક્રિયા પૂર્ણ કરવા માટે, કૃપા કરીને તમારું પોતાનું ITS કાર્ડ ફરીથી અપલોડ કરો. થઈ જાય એટલે કૃપા કરીને એડમિનને જાણ કરો.";
                                                     handleStatusMove(selectedUser.id, 'hold', adminComment.trim() || defaultHoldMsg);
                                                     closeDetails();
                                                 }}
@@ -1571,7 +1587,7 @@ export default function AdminVerificationPage() {
                                                     )}
                                                     {u.status !== 'hold' && (
                                                         <button 
-                                                            onClick={() => handleStatusMove(u.id, 'hold', "Please re-upload your own ITS Card for verification and approval process. Once done please let admin know for the same.\n\nકૃપા કરીને વેરિફિકેશન અને એપ્રૂવલ પ્રક્રિયા માટે તમારું પોતાનું ITS કાર્ડ ફરીથી અપલોડ કરો. થઈ જાય એટલે કૃપા કરીને એડમિનને જાણ કરો.")}
+                                                            onClick={() => handleStatusMove(u.id, 'hold', "Thank you for your registration! To complete the verification and approval process, please re-upload your own ITS Card. Once done please let admin know for the same.\n\nતમારા રજીસ્ટ્રેશન બદલ આભાર! વેરિફિકેશન અને એપ્રૂવલ પ્રક્રિયા પૂર્ણ કરવા માટે, કૃપા કરીને તમારું પોતાનું ITS કાર્ડ ફરીથી અપલોડ કરો. થઈ જાય એટલે કૃપા કરીને એડમિનને જાણ કરો.")}
                                                             className="px-2.5 py-1.5 bg-yellow-50 text-yellow-600 border border-yellow-200 rounded-lg text-[10px] font-black uppercase hover:bg-yellow-100 transition-all text-center shrink-0 cursor-pointer"
                                                             title="Put on Hold"
                                                         >

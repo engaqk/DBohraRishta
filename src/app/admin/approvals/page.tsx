@@ -995,7 +995,11 @@ export default function AdminVerificationPage() {
                                         <div className="flex flex-wrap gap-3 justify-end mt-2">
                                             {/* HOLD */}
                                             <button
-                                                onClick={() => { handleStatusMove(selectedUser.id, 'hold', adminComment); closeDetails(); }}
+                                                onClick={() => {
+                                                    const defaultHoldMsg = "Please re-upload your own ITS Card for verification and approval process. Once done please let admin know for the same.\n\nકૃપા કરીને વેરિફિકેશન અને એપ્રૂવલ પ્રક્રિયા માટે તમારું પોતાનું ITS કાર્ડ ફરીથી અપલોડ કરો. થઈ જાય એટલે કૃપા કરીને એડમિનને જાણ કરો.";
+                                                    handleStatusMove(selectedUser.id, 'hold', adminComment.trim() || defaultHoldMsg);
+                                                    closeDetails();
+                                                }}
                                                 className="px-5 py-2.5 bg-yellow-500 hover:bg-yellow-600 text-white font-bold text-sm rounded-xl transition-colors shadow-sm flex items-center gap-2"
                                             >
                                                 <PauseCircle className="w-4 h-4" /> Put on Hold
@@ -1567,7 +1571,7 @@ export default function AdminVerificationPage() {
                                                     )}
                                                     {u.status !== 'hold' && (
                                                         <button 
-                                                            onClick={() => handleStatusMove(u.id, 'hold')}
+                                                            onClick={() => handleStatusMove(u.id, 'hold', "Please re-upload your own ITS Card for verification and approval process. Once done please let admin know for the same.\n\nકૃપા કરીને વેરિફિકેશન અને એપ્રૂવલ પ્રક્રિયા માટે તમારું પોતાનું ITS કાર્ડ ફરીથી અપલોડ કરો. થઈ જાય એટલે કૃપા કરીને એડમિનને જાણ કરો.")}
                                                             className="px-2.5 py-1.5 bg-yellow-50 text-yellow-600 border border-yellow-200 rounded-lg text-[10px] font-black uppercase hover:bg-yellow-100 transition-all text-center shrink-0 cursor-pointer"
                                                             title="Put on Hold"
                                                         >

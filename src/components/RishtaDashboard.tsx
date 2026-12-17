@@ -1998,7 +1998,7 @@ export default function RishtaDashboard() {
             // SKIP this for Admins or if Impersonating.
             const isAdminSession = typeof window !== 'undefined' && localStorage.getItem('admin_auth_token') === 'secure_admin_session_active';
             if (!isImpersonating && !isAdminSession && profileData.role !== 'admin') {
-                const isLegacyVerified = profileData.status === 'verified' || profileData.status === 'approved';
+                const isLegacyVerified = profileData.isItsVerified === true || profileData.status === 'verified' || profileData.status === 'approved';
                 if (!meRef.exists() || (!profileData.isCandidateFormComplete && !isLegacyVerified)) {
                     console.log("Redirecting to onboarding: Incomplete profile.");
                     router.push('/onboarding');

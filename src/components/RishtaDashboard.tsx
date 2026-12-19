@@ -3559,7 +3559,7 @@ export default function RishtaDashboard() {
                                         ? 'An Admin has reviewed your profile and requested some adjustments. Please fix the issue below and resubmit.'
                                         : myProfile.status === 'pending_verification'
                                         ? 'Your biodata is currently under review. Once verified, you will be able to send interest and connect with others. This typically takes less than 24 hours.'
-                                        : 'See the message from Administration below to understand what needs to be corrected to get your profile Accepted. You may also send a message to Admin by the below chat option.'}
+                                        : 'Please upload your own ITS Card soft copy for verification and profile activation ASAP. You may also send a message to Admin using the chat button below.'}
                                 </p>
                                 {myProfile.adminMessage && (
                                     <div className={`px-4 py-3 rounded-xl text-sm italic font-medium border ${myProfile.status === 'rejected' ? 'bg-white border-rose-100 text-rose-800' : 'bg-white border-yellow-100 text-yellow-800'}`}>
@@ -3574,8 +3574,8 @@ export default function RishtaDashboard() {
                                     )}
                                     {/* ITS Re-upload in banner for rejected/hold */}
                                     {!myProfile.isItsVerified && (
-                                        <label className="cursor-pointer bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-xl text-xs font-bold hover:bg-gray-50 transition-all flex items-center gap-1.5">
-                                            📷 {itsReuploadUrl ? 'ITS Uploaded ✓' : 'Re-upload ITS Card Soft Copy (Not Your Photo)'}
+                                        <label className="cursor-pointer bg-[#881337] hover:bg-[#6b0f2b] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-lg ring-2 ring-amber-300 transition-all active:scale-95 flex items-center gap-2">
+                                            🪪 {itsReuploadUrl ? 'ITS Card Uploaded ✓' : 'Re-upload Your Own ITS Card (Soft Copy)'}
                                             <input type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleITSReupload(f); }} />
                                         </label>
                                     )}

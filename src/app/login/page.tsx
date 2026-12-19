@@ -367,6 +367,10 @@ export default function LoginPage() {
                         {isNewUser ? t("Join with Google — It's Private") : t("Login with Google")}
                     </button>
 
+                    <div className="mt-3 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-[11px] text-amber-900 leading-relaxed text-center">
+                        <span className="font-bold">📧 Important:</span> All match alerts, verification updates &amp; notifications are sent to your registered email. Please always use a <span className="font-bold">valid, remembered email</span> for login.
+                    </div>
+
                     <p className="text-[10px] text-gray-400 text-center mt-3 font-bold uppercase tracking-wider">
                         {t("Dawoodi Bohra Community Only")}
                     </p>

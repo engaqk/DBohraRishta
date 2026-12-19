@@ -1229,10 +1229,6 @@ export default function RishtaDashboard() {
             }
         }, (err) => {
             console.error("Broadcast Listener Error:", err);
-            // If we get permission denied, it's a sign our auth token is stale
-            if (err.code === 'permission-denied' && !isImpersonating) {
-                refreshUser().catch(() => { });
-            }
         });
         return () => {
             unsub();

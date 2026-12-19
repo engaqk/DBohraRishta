@@ -50,9 +50,7 @@ export default function LoginPage() {
 
     // Redirect if already logged in
     useEffect(() => {
-        // Keep admin and normal user sessions segregated: don't auto-redirect /login if only admin is signed in
-        const isAdminOnly = user?.email?.toLowerCase() === '53dbohrarishta@gmail.com';
-        if (!loading && user && !isAdminOnly) router.push("/");
+        if (!loading && user) router.push("/");
     }, [user, loading, router]);
 
     useEffect(() => {
@@ -196,7 +194,7 @@ export default function LoginPage() {
 <div className={`max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 relative ${roboto.className}`}>
 
                 {/* ── HEADER ── */}
-                <div className="bg-[#881337] p-5 sm:p-7 text-center relative overflow-hidden">
+                <div className="bg-[#881337] p-8 text-center relative overflow-hidden">
                     {/* Absolute Language Switcher */}
                     <div className="absolute top-4 right-4 z-50">
                         <LanguageSwitcher variant="login" />
@@ -318,6 +316,64 @@ export default function LoginPage() {
 
                 {/* ── AUTH ZONE ── */}
                 <div className="bg-gray-50/90 border-t border-b border-gray-100 px-6 py-7 fade-up fade-up-4">
+
+                    {/* Toggle: New / Returning */}
+                    <div className="flex rounded-xl border border-rose-100 overflow-hidden mb-5 shadow-sm">
+                        <button
+                            onClick={() => setIsNewUser(true)}
+                            className={`flex-1 py-2.5 text-[13px] font-black transition-all ${isNewUser ? 'bg-[#881337] text-white shadow' : 'bg-white text-gray-500 hover:bg-rose-50'}`}
+                        >
+                            ✨ {t("Join")}
+                        </button>
+                        <button
+                            onClick={() => setIsNewUser(false)}
+                            className={`flex-1 py-2.5 text-[13px] font-black transition-all ${!isNewUser ? 'bg-[#881337] text-white shadow' : 'bg-white text-gray-500 hover:bg-rose-50'}`}
+                        >
+                            🔑 {t("Login")}
+                        </button>
+                    </div>
+
+                    {/* Contextual hint */}
+                    {isNewUser ? (
+                        <div className="bg-gradient-to-br from-rose-50 to-amber-50 border border-rose-200 rounded-xl px-4 py-3.5 mb-5 text-center shadow-sm">
+                            <p className="text-[11px] font-black text-[#881337] uppercase tracking-wider mb-1">
+                                ✨ ITS Card Verified Community — Register Now
+                            </p>
+                            <p className="text-[11px] text-gray-700 leading-relaxed font-medium">
+                                {t("Register in under 60 seconds with Google — private, and exclusively for ITS Card Verified Dawoodi Bohra candidates.")}
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="bg-white border border-rose-100 rounded-xl px-4 py-3 mb-5 text-center shadow-sm">
+                            <p className="text-[11.5px] text-gray-600 leading-relaxed">
+                                {t("Please use your same registered Google account to access your profile and messages.")}
+                            </p>
+                        </div>
+                    )}
+
+                    {errorMsg && (
+                        <div className="p-3 bg-red-50 text-red-500 text-sm font-bold rounded-xl border border-red-100 mb-4">{errorMsg}</div>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={handleGoogleLogin}
+                        disabled={authLoading}
+                        className="w-full bg-[#881337] text-white py-3.5 rounded-xl font-black shadow-[0_8px_24px_rgba(136,19,55,0.28)] hover:bg-[#70102d] active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50 transition-all text-[15px]"
+                    >
+                        <div className="bg-white p-1 rounded-full w-7 h-7 flex items-center justify-center shrink-0">
+                            <GoogleIcon />
+                        </div>
+                        {isNewUser ? t("Join with Google — It's Private") : t("Login with Google")}
+                    </button>
+
+                    <div className="mt-3 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-[11px] text-amber-900 leading-relaxed text-center">
+                        <span className="font-bold">📧 Important:</span> All match alerts, verification updates &amp; notifications are sent to your registered email. Please always use <span className="font-bold">your own valid, remembered email</span> for login.
+                    </div>
+
+                    <p className="text-[10px] text-gray-400 text-center mt-3 font-bold uppercase tracking-wider">
+                        {t("Dawoodi Bohra Community Only")}
+                    </p>
                     {/* ── MOBILE APP DOWNLOAD SECTION ── */}
                     <div className="mt-5 pt-4 border-t border-gray-200/80">
                         <div className="flex items-center justify-between mb-2.5">

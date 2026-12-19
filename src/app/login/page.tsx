@@ -196,7 +196,7 @@ export default function LoginPage() {
 <div className={`max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 z-10 relative ${roboto.className}`}>
 
                 {/* ── HEADER ── */}
-                <div className="bg-[#881337] p-8 text-center relative overflow-hidden">
+                <div className="bg-[#881337] p-5 sm:p-7 text-center relative overflow-hidden">
                     {/* Absolute Language Switcher */}
                     <div className="absolute top-4 right-4 z-50">
                         <LanguageSwitcher variant="login" />

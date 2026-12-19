@@ -215,26 +215,6 @@ export default function LoginPage() {
                         </span>
                     </div>
 
-                    {/* Above-the-fold Quick Register & Login Buttons */}
-                    <div className="mt-4 grid grid-cols-2 gap-2.5">
-                        <button
-                            type="button"
-                            onClick={() => { setIsNewUser(true); handleGoogleLogin(); }}
-                            disabled={authLoading}
-                            className="py-2.5 px-3 rounded-xl bg-white text-[#881337] font-black text-xs shadow-md hover:bg-rose-50 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
-                        >
-                            <span>? {t("New Registration")}</span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => { setIsNewUser(false); handleGoogleLogin(); }}
-                            disabled={authLoading}
-                            className="py-2.5 px-3 rounded-xl bg-[#D4AF37] text-[#451a03] font-black text-xs shadow-md hover:brightness-105 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
-                        >
-                            <span>?? {t("Login")}</span>
-                        </button>
-                    </div>
-
                 </div>
 
                 {/* ⚠️ High Traffic Banner */}

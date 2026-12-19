@@ -4483,12 +4483,32 @@ Looking for genuine, serious matches in our Dawoodi Bohra community? 53DBohraRis
                         )}
 
                         {myProfile?.status === 'hold' && (
-                            <div className="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-5 shadow-sm flex gap-4 items-start">
+                            <div className="bg-gradient-to-br from-yellow-50 via-amber-50 to-rose-50 border-2 border-yellow-400 rounded-2xl p-5 shadow-md flex flex-col sm:flex-row gap-4 items-start">
                                 <div className="text-3xl shrink-0">⏸️</div>
                                 <div className="flex-1">
-                                    <p className="font-black text-yellow-800 text-base">Profile On Hold</p>
-                                    <p className="text-gray-700 text-sm mt-1">Your profile is temporarily on hold pending admin review.</p>
-                                    {myProfile.adminMessage && <p className="mt-2 italic text-yellow-700 text-sm bg-white border border-yellow-100 px-3 py-2 rounded-xl">💬 "{myProfile.adminMessage}"</p>}
+                                    <p className="font-black text-yellow-900 text-base">Profile On Hold — Action Required</p>
+                                    <p className="text-gray-800 text-sm font-semibold mt-1">
+                                        Please upload your own ITS Card soft copy for verification and profile activation ASAP.
+                                    </p>
+                                    {myProfile.adminMessage && (
+                                        <p className="mt-2 italic text-yellow-800 text-xs sm:text-sm bg-white border border-yellow-200 px-3 py-2 rounded-xl whitespace-pre-line">
+                                            💬 "{myProfile.adminMessage}"
+                                        </p>
+                                    )}
+                                    <div className="mt-4">
+                                        <label className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#881337] hover:bg-[#6b0f2b] text-white font-black text-xs sm:text-sm shadow-lg ring-2 ring-amber-300 cursor-pointer transition-all active:scale-95">
+                                            <span>🪪 Re-upload Your Own ITS Card (Soft Copy)</span>
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                className="hidden"
+                                                onChange={(e) => {
+                                                    const f = e.target.files?.[0];
+                                                    if (f) handleITSReupload(f);
+                                                }}
+                                            />
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
                         )}

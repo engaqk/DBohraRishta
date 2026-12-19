@@ -50,7 +50,9 @@ export default function LoginPage() {
 
     // Redirect if already logged in
     useEffect(() => {
-        if (!loading && user) router.push("/");
+        // Keep admin and normal user sessions segregated: don't auto-redirect /login if only admin is signed in
+        const isAdminOnly = user?.email?.toLowerCase() === '53dbohrarishta@gmail.com';
+        if (!loading && user && !isAdminOnly) router.push("/");
     }, [user, loading, router]);
 
     useEffect(() => {

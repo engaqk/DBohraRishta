@@ -91,7 +91,7 @@ export default function AdminVerificationPage() {
     // Auth Directory States
     const [authUsers, setAuthUsers] = useState<any[]>([]);
     const [loadingAuth, setLoadingAuth] = useState(false);
-    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications' | 'recent_comms'>('firestore');
+    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'hold' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications' | 'recent_comms'>('firestore');
     const [newChatsCount, setNewChatsCount] = useState(0);
 
     useEffect(() => {
@@ -723,6 +723,14 @@ export default function AdminVerificationPage() {
                         {activeMainTab === 'firestore' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
                     </button>
                     <button
+                        onClick={() => setActiveMainTab('hold')}
+                        className={`py-2.5 px-3 sm:px-4 text-xs font-black uppercase tracking-wider transition-all relative flex items-center gap-1.5 shrink-0 cursor-pointer ${activeMainTab === 'hold' ? 'text-yellow-700' : 'text-gray-400 hover:text-gray-600'}`}
+                    >
+                        <PauseCircle className="w-3.5 h-3.5" />
+                        <span>Hold ({analytics.holdCount})</span>
+                        {activeMainTab === 'hold' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-yellow-600 rounded-full" />}
+                    </button>
+                    <button
                         onClick={() => setActiveMainTab('push')}
                         className={`py-2.5 px-3 sm:px-4 text-xs font-black uppercase tracking-wider transition-all relative flex items-center gap-1.5 shrink-0 cursor-pointer ${activeMainTab === 'push' ? 'text-[#881337]' : 'text-gray-400 hover:text-gray-600'}`}
                     >
@@ -1125,7 +1133,7 @@ export default function AdminVerificationPage() {
                         <p className="animate-pulse tracking-widest uppercase text-xs">Scanning database identities...</p>
                     </div>
                 ) : (
-                    activeMainTab === 'firestore' ? (
+                    (activeMainTab === 'firestore' || activeMainTab === 'hold') ? (
                         <>
                         {/* 1-Tap Admin Section Navigator */}
                         {(() => {

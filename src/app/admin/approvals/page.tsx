@@ -1366,6 +1366,17 @@ export default function AdminVerificationPage() {
                                     Incomplete Drafts
                                 </button>
                                 <button
+                                    onClick={() => setActiveMainViewTab('hold')}
+                                    className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-1.5 ${activeMainViewTab === 'hold' ? 'bg-yellow-600 text-white shadow-md' : 'text-gray-500 hover:text-gray-800'}`}
+                                >
+                                    Hold
+                                    {allUsers.filter(u => u.status === 'hold' && u.status !== 'deactivated' && u.status !== 'archived' && u.isDeactivated !== true).length > 0 && (
+                                        <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-black ${activeMainViewTab === 'hold' ? 'bg-white text-yellow-700' : 'bg-yellow-100 text-yellow-800'}`}>
+                                            {allUsers.filter(u => u.status === 'hold' && u.status !== 'deactivated' && u.status !== 'archived' && u.isDeactivated !== true).length}
+                                        </span>
+                                    )}
+                                </button>
+                                <button
                                     onClick={() => setActiveMainViewTab('deactivated')}
                                     className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-1.5 ${activeMainViewTab === 'deactivated' ? 'bg-gray-800 text-white shadow-md' : 'text-gray-500 hover:text-gray-800'}`}
                                 >

@@ -567,23 +567,28 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                             </button>
                         )}
                         {incomingPendingReqId ? (
-                            <button
-                                onClick={async () => {
-                                    try {
-                                        await updateDoc(doc(db, 'rishta_requests', incomingPendingReqId), {
-                                            status: 'accepted',
-                                            updatedAt: serverTimestamp()
-                                        });
-                                        setIncomingPendingReqId(null);
-                                        toast.success('Interest Accepted! 🎉');
-                                    } catch {
-                                        router.push(`/profile?id=${otherUserId}&from=chat`);
-                                    }
-                                }}
-                                className="text-[10px] font-black text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-500 px-2.5 py-1 rounded-lg shadow-2xs transition-colors shrink-0 cursor-pointer"
-                            >
-                                🤝 Accept Interest
-                            </button>
+                            <div className="flex flex-col items-end gap-1 shrink-0">
+                                <button
+                                    onClick={async () => {
+                                        try {
+                                            await updateDoc(doc(db, 'rishta_requests', incomingPendingReqId), {
+                                                status: 'accepted',
+                                                updatedAt: serverTimestamp()
+                                            });
+                                            setIncomingPendingReqId(null);
+                                            toast.success('Interest Accepted! 🎉');
+                                        } catch {
+                                            router.push(`/profile?id=${otherUserId}&from=chat`);
+                                        }
+                                    }}
+                                    className="text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-400 px-3.5 py-1.5 rounded-xl shadow-md ring-2 ring-emerald-300/80 transition-all active:scale-95 shrink-0 cursor-pointer"
+                                >
+                                    🤝 Accept Interest
+                                </button>
+                                <span className="text-[9.5px] font-bold text-emerald-800 text-right leading-tight max-w-[190px]">
+                                    Accept to unlock contact details for both sides (and vice versa).
+                                </span>
+                            </div>
                         ) : (
                             <button
                                 onClick={() => router.push(`/profile?id=${otherUserId}&from=chat`)}

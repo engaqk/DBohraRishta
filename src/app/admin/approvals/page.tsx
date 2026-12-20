@@ -166,6 +166,8 @@ export default function AdminVerificationPage() {
                 matchesTab = !isDeactivated && isVerified;
             } else if (activeMainViewTab === 'incomplete') {
                 matchesTab = !isDeactivated && !isCompletedCandidate;
+            } else if (activeMainViewTab === 'hold') {
+                matchesTab = !isDeactivated && u.status === 'hold';
             } else {
                 // 'complete' (All Pipeline): includes both pending verification (prioritized at the top) and verified members
                 matchesTab = !isDeactivated && isCompletedCandidate;

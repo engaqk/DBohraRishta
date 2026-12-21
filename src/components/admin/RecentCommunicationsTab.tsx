@@ -203,7 +203,17 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                             {loadingMessages ? (
                                 <p className="text-center text-xs text-gray-500 py-8 font-semibold">Loading messages...</p>
                             ) : roomMessages.length === 0 ? (
-                                <p className="text-center text-xs text-gray-500 py-8 font-semibold">No messages in this chat yet.</p>
+                                selectedRoom.room.lastMessage ? (
+                                    <div className="flex flex-col items-start">
+                                        <span className="text-[9px] font-bold text-gray-500 px-1 mb-0.5">Latest Message</span>
+                                        <div className="max-w-[85%] px-3.5 py-2 rounded-2xl text-xs shadow-xs bg-white text-gray-900 rounded-tl-sm">
+                                            <p className="whitespace-pre-wrap break-words">{selectedRoom.room.lastMessage}</p>
+                                            <p className="text-[9px] text-gray-400 text-right mt-1">{formatTime(selectedRoom.room.lastMessageAt || selectedRoom.room.updatedAt)}</p>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <p className="text-center text-xs text-gray-500 py-8 font-semibold">No messages in this chat yet.</p>
+                                )
                             ) : (
                                 roomMessages.map((m) => {
                                     const isA = m.senderId === selectedRoom.userA.id;

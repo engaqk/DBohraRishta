@@ -144,7 +144,9 @@ export default function RootLayout({
             @media print {
                 html, body { display: none !important; visibility: hidden !important; }
             }
+            html { scroll-behavior: smooth; }
             body { -webkit-touch-callout: none; }
+            button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
             img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
             input, textarea, select, [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; }
         `}} />

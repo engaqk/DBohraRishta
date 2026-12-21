@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/profile-tips",
+      "schedule": "0 10 * * *"
+    }
+  ]
+}

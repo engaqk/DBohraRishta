@@ -212,7 +212,7 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                                         <div key={m.id} className={`flex flex-col ${isA ? "items-start" : "items-end"}`}>
                                             <span className="text-[9px] font-bold text-gray-500 px-1 mb-0.5">{senderName}</span>
                                             <div className={`max-w-[80%] px-3.5 py-2 rounded-2xl text-xs shadow-xs ${isA ? "bg-white text-gray-900 rounded-tl-sm" : "bg-[#dcf8c6] text-gray-900 rounded-tr-sm"}`}>
-                                                <p className="whitespace-pre-wrap break-words">{m.text || (m.type === "audio" ? "🎤 Voice Note" : "")}</p>
+                                                <p className="whitespace-pre-wrap break-words">{m.text || m.message || m.content || (m.type === "audio" ? "🎤 Voice Note" : "")}</p>
                                                 <p className="text-[9px] text-gray-400 text-right mt-1">{formatTime(m.timestamp)}</p>
                                             </div>
                                         </div>

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase/admin';
-import { sendEmailServer } from '@/lib/emailServiceServer';
+import { sendEmailDirect } from '@/lib/emailServiceServer';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,7 +79,7 @@ export async function GET() {
             `;
 
             try {
-                await sendEmailServer({
+                await sendEmailDirect({
                     toEmail: u.email,
                     subject: `✨ ${firstName}, Your Curated Rishta & Rank #1 Profile Tips — 53DBohraRishta`,
                     htmlBody,

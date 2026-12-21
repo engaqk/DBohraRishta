@@ -2512,9 +2512,64 @@ export default function RishtaDashboard() {
                     );
                 }
 
+                const incomingInterestRequests = (allRequests || []).filter(
+                    r => r && (r.status === 'pending_response' || (r.status === 'pending' && r.isIncoming))
+                );
                 return (
-                    <section className="lg:col-span-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <h2 className="text-2xl font-bold font-serif mb-6">Unblurred Alignments</h2>
+                    <section className="lg:col-span-4 animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
+                        <h2 className="text-2xl font-bold font-serif">Unblurred Alignments</h2>
+                        {incomingInterestRequests.length > 0 && (
+                            <div className="bg-white rounded-3xl shadow-sm border border-rose-200 overflow-hidden">
+                                <div className="px-5 py-3 bg-gradient-to-r from-rose-100/80 to-amber-50 border-b border-rose-200 flex items-center justify-between">
+                                    <span className="text-xs font-black uppercase tracking-wider text-[#881337]">
+                                        💖 Interest Received ({incomingInterestRequests.length})
+                                    </span>
+                                    <span className="text-[10px] font-bold text-rose-700">Action Required</span>
+                                </div>
+                                <div className="divide-y divide-gray-100">
+                                    {incomingInterestRequests.map((req) => (
+                                        <div key={req.id} className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gradient-to-r from-rose-50/60 via-white to-amber-50/40">
+                                            <div
+                                                onClick={() => router.push(`/profile?id=${req.otherUserId}&from=chat`)}
+                                                className="flex items-center gap-3.5 cursor-pointer"
+                                            >
+                                                <div className="w-14 h-14 rounded-full bg-rose-50 border-2 border-rose-200 overflow-hidden flex items-center justify-center shrink-0">
+                                                    {req.otherUserLibasUrl ? (
+                                                        <img
+                                                            src={req.otherUserLibasUrl}
+                                                            alt="Candidate"
+                                                            className={`w-full h-full object-cover ${myProfile?.gender?.toLowerCase() === 'male' && req.otherUserBlurSecurityEnabled !== false ? 'blur-md scale-105' : ''}`}
+                                                        />
+                                                    ) : (
+                                                        <span className="font-bold text-[#881337]">{(req.otherUserName || 'M').charAt(0)}</span>
+                                                    )}
+                                                </div>
+                                                <div>
+                                                    <p className="font-black text-gray-900 text-sm">{req.otherUserName || 'Bohra Member'}</p>
+                                                    <p className="text-xs text-gray-500">{req.otherUserLocation || 'Bohra'} {req.otherUserEducation ? `• ${req.otherUserEducation}` : ''}</p>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center gap-2 shrink-0">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleAcceptClick(req)}
+                                                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm cursor-pointer"
+                                                >
+                                                    🤝 Accept Interest
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleRequestAction(req.id, 'rejected')}
+                                                    className="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold cursor-pointer"
+                                                >
+                                                    Decline
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                         {acceptedRequests.length === 0 ? (
                             isOpenChatActive ? (
                                 <div className="bg-gradient-to-br from-rose-50/60 to-amber-50/60 p-8 md:p-12 rounded-3xl shadow-sm text-center border-2 border-dashed border-amber-300 flex flex-col items-center">

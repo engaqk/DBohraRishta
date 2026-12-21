@@ -2387,7 +2387,7 @@ export default function RishtaDashboard() {
 
         switch (activeTab) {
             case 'requests':
-                const pendingRequests = (allRequests || []).filter(r => r && r.status === "pending_response" && r.otherUserName && r.otherUserName !== 'Unknown Member');
+                const pendingRequests = (allRequests || []).filter(r => r && (r.status === "pending_response" || (r.status === "pending" && r.isIncoming)) && r.otherUserName && r.otherUserName !== 'Unknown Member');
                 return (
                     <section className="lg:col-span-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <div className="flex justify-between items-center mb-6">

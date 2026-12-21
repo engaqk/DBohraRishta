@@ -30,8 +30,8 @@ export default function SuccessStoriesPage() {
 
     useEffect(() => {
         const fetch = async () => {
-            // Fetch all accepted requests that opted into sharing
-            const q = query(collection(db, 'rishta_requests'), where('status', '==', 'accepted'), where('shareStory', '==', true));
+            // Fetch all mutually accepted requests (surnames are hidden for privacy)
+            const q = query(collection(db, 'rishta_requests'), where('status', '==', 'accepted'));
             const snap = await getDocs(q);
             const list: Story[] = [];
             for (const d of snap.docs) {

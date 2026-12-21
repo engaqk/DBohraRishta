@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { collection, query, orderBy, limit, onSnapshot } from "firebase/firestore";
+import { collection, query, orderBy, limit, onSnapshot, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
-import { MessageCircle, UserCheck, Clock, ArrowLeftRight } from "lucide-react";
+import { MessageCircle, UserCheck, Clock, ArrowLeftRight, X } from "lucide-react";
 
 interface RecentCommunicationsTabProps {
     allUsers: any[];
@@ -20,6 +20,28 @@ const formatTime = (ts: any) => {
 export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: RecentCommunicationsTabProps) {
     const [rooms, setRooms] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [selectedRoom, setSelectedRoom] = useState<{ room: any; userA: any; userB: any } | null>(null);
+    const [roomMessages, setRoomMessages] = useState<any[]>([]);
+    const [loadingMessages, setLoadingMessages] = useState(false);
+
+    const openRoomChat = async (room: any, userA: any, userB: any) => {
+        setSelectedRoom({ room, userA, userB });
+        setLoadingMessages(true);
+        setRoomMessages([]);
+        try {
+            const q = query(
+                collection(db, "chats", room.id, "messages"),
+                orderBy("timestamp", "asc"),
+                limit(100)
+            );
+            const snap = await getDocs(q);
+            setRoomMessages(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        } catch (err) {
+            console.error("Failed to load room messages:", err);
+        } finally {
+            setLoadingMessages(false);
+        }
+    };
 
     useEffect(() => {
         const q = query(
@@ -106,10 +128,15 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
 
                                 {/* Center Communication Info */}
                                 <div className="lg:col-span-4 flex flex-col items-center text-center px-2">
-                                    <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#881337] bg-rose-50 px-2.5 py-1 rounded-full border border-rose-100">
+                                    <button
+                                        type="button"
+                                        onClick={() => openRoomChat(room, userA, userB)}
+                                        className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-white bg-[#881337] hover:bg-[#6b0f2b] px-3 py-1.5 rounded-full shadow-sm transition-all active:scale-95 cursor-pointer"
+                                        title="View messages between these two candidates"
+                                    >
                                         <ArrowLeftRight className="w-3 h-3" />
-                                        <span>{room.status === "open_chat" ? "Open Chat" : "Connected"}</span>
-                                    </div>
+                                        <span>Open Chat</span>
+                                    </button>
                                     {room.lastMessage && (
                                         <p className="text-xs text-gray-600 mt-1.5 line-clamp-1 italic max-w-full">
                                             &ldquo;{room.lastMessage}&rdquo;
@@ -141,6 +168,58 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                             </div>
                         );
                     })}
+                </div>
+            )}
+
+            {/* Admin Read-Only Chat Viewer Modal between the two candidates */}
+            {selectedRoom && (
+                <div
+                    className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+                    onClick={() => setSelectedRoom(null)}
+                >
+                    <div
+                        className="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden shadow-2xl border border-rose-100"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="bg-[#881337] text-white px-5 py-4 flex items-center justify-between">
+                            <div className="min-w-0">
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-rose-200">
+                                    Candidate Conversation
+                                </p>
+                                <h4 className="text-sm font-black truncate">
+                                    {selectedRoom.userA.name || "Candidate A"} ↔ {selectedRoom.userB.name || "Candidate B"}
+                                </h4>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setSelectedRoom(null)}
+                                className="p-1.5 rounded-full hover:bg-white/10 transition"
+                            >
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#efeae2]">
+                            {loadingMessages ? (
+                                <p className="text-center text-xs text-gray-500 py-8 font-semibold">Loading messages...</p>
+                            ) : roomMessages.length === 0 ? (
+                                <p className="text-center text-xs text-gray-500 py-8 font-semibold">No messages in this chat yet.</p>
+                            ) : (
+                                roomMessages.map((m) => {
+                                    const isA = m.senderId === selectedRoom.userA.id;
+                                    const senderName = isA ? (selectedRoom.userA.name || "Candidate A") : (selectedRoom.userB.name || "Candidate B");
+                                    return (
+                                        <div key={m.id} className={`flex flex-col ${isA ? "items-start" : "items-end"}`}>
+                                            <span className="text-[9px] font-bold text-gray-500 px-1 mb-0.5">{senderName}</span>
+                                            <div className={`max-w-[80%] px-3.5 py-2 rounded-2xl text-xs shadow-xs ${isA ? "bg-white text-gray-900 rounded-tl-sm" : "bg-[#dcf8c6] text-gray-900 rounded-tr-sm"}`}>
+                                                <p className="whitespace-pre-wrap break-words">{m.text || (m.type === "audio" ? "🎤 Voice Note" : "")}</p>
+                                                <p className="text-[9px] text-gray-400 text-right mt-1">{formatTime(m.timestamp)}</p>
+                                            </div>
+                                        </div>
+                                    );
+                                })
+                            )}
+                        </div>
+                    </div>
                 </div>
             )}
         </div>

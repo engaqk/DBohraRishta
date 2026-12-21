@@ -2000,7 +2000,7 @@ export default function RishtaDashboard() {
             const sessionCountedKey = `verified_celeb_counted_${user.uid}`;
             if (isVerified) {
                 const currentCount = Number(localStorage.getItem(celebCountKey) || '0');
-                if (currentCount < 2) {
+                if (currentCount < 1) {
                     setShowVerifiedCelebration(true);
                     if (!sessionStorage.getItem(sessionCountedKey)) {
                         sessionStorage.setItem(sessionCountedKey, '1');

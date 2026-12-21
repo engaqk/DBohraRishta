@@ -1932,7 +1932,7 @@ export default function RishtaDashboard() {
                         const uRef = await getDoc(doc(db, "users", targetId));
                         if (!uRef.exists()) return null;
                         const uData = uRef.data();
-                        if (uData.role === 'admin' || uData.status === 'deactivated' || uData.status === 'archived' || uData.isDeactivated === true || uData.status === 'deleted') {
+                        if (uData.role === 'admin' || uData.status === 'hold' || uData.status === 'deactivated' || uData.status === 'archived' || uData.isDeactivated === true || uData.status === 'deleted') {
                             return null;
                         }
                         return {

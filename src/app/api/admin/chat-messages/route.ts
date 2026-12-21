@@ -24,18 +24,21 @@ export async function GET(request: Request) {
             .collection('chats')
             .doc(roomId)
             .collection('messages')
-            .orderBy('timestamp', 'asc')
             .limit(100)
             .get();
 
-        const messages = snap.docs.map((d: any) => {
-            const data = d.data();
-            return {
-                id: d.id,
-                ...data,
-                timestamp: data.timestamp?.toMillis ? data.timestamp.toMillis() : data.timestamp || null,
-            };
-        });
+        const messages = snap.docs
+            .map((d: any) => {
+                const data = d.data();
+                const rawTs = data.timestamp || data.createdAt;
+                const tsMs = rawTs?.toMillis ? rawTs.toMillis() : (typeof rawTs === 'number' ? rawTs : (rawTs ? new Date(rawTs).getTime() : 0));
+                return {
+                    id: d.id,
+                    ...data,
+                    timestamp: tsMs || null,
+                };
+            })
+            .sort((a: any, b: any) => (a.timestamp || 0) - (b.timestamp || 0));
 
         return NextResponse.json({ success: true, messages });
     } catch (error: any) {

@@ -2870,7 +2870,13 @@ export default function RishtaDashboard() {
                     return getTime(b.lastActive) - getTime(a.lastActive);
                 });
 
-                const sortedWithPicks = searchQuery || filters.education || filters.location || filters.maritalStatus || showOnlyBookmarked || showOnlyMutualBookmarks || showOnlyUnseen 
+                const isCandidateOnline = (p: any) => {
+                    if (p?.isOnline === true) return true;
+                    const ts = p?.lastActive?.toMillis ? p.lastActive.toMillis() : (p?.lastActive?.seconds ? p.lastActive.seconds * 1000 : (p?.lastActive ? new Date(p.lastActive).getTime() : 0));
+                    return ts > 0 && Date.now() - ts < 5 * 60 * 1000;
+                };
+
+                const sortedWithPicksBase = searchQuery || filters.education || filters.location || filters.maritalStatus || showOnlyBookmarked || showOnlyMutualBookmarks || showOnlyUnseen 
                     ? filteredProfiles 
                     : (() => {
                         const incomingPendingIds = new Set(allRequests.filter(r => r.to === user?.uid && r.status?.includes('pending')).map(r => r.from));
@@ -2887,6 +2893,8 @@ export default function RishtaDashboard() {
                         
                         return [...priorityIncoming, ...validPicks, ...remaining];
                     })();
+
+                const sortedWithPicks = [...sortedWithPicksBase].sort((a, b) => (isCandidateOnline(b) ? 1 : 0) - (isCandidateOnline(a) ? 1 : 0));
 
                 if (myProfile?.status === 'hold') return null;
                 return (

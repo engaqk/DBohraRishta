@@ -2553,12 +2553,9 @@ export default function RishtaDashboard() {
                                             .map(r => r.otherUserId || r.from)
                                             .filter(Boolean)
                                     );
-                                    const sortedConversations = [...acceptedRequests].sort((a, b) => {
-                                        const aHas = incomingInterestIds.has(a.otherUserId) ? 1 : 0;
-                                        const bHas = incomingInterestIds.has(b.otherUserId) ? 1 : 0;
-                                        return bHas - aHas;
-                                    });
-                                    return sortedConversations.map((msg) => {
+                                    const interestReceivedList = acceptedRequests.filter(m => incomingInterestIds.has(m.otherUserId));
+                                    const normalChatsList = acceptedRequests.filter(m => !incomingInterestIds.has(m.otherUserId));
+                                    const renderConversationRow = (msg: any) => {
                                     const isMsgAccepted = msg.status === 'accepted';
                                     const hasIncomingInterest = incomingInterestIds.has(msg.otherUserId);
                                     return (
@@ -2694,7 +2691,38 @@ export default function RishtaDashboard() {
                                         </div>
                                     </div>
                                     );
-                                });
+                                };
+                                    return (
+                                        <>
+                                            {interestReceivedList.length > 0 && (
+                                                <div>
+                                                    <div className="px-5 py-3 bg-gradient-to-r from-rose-100/80 to-amber-50 border-b border-rose-200 flex items-center justify-between">
+                                                        <span className="text-xs font-black uppercase tracking-wider text-[#881337]">
+                                                            💖 Interest Received ({interestReceivedList.length})
+                                                        </span>
+                                                        <span className="text-[10px] font-bold text-rose-700">Action Required</span>
+                                                    </div>
+                                                    <div className="divide-y divide-gray-100">
+                                                        {interestReceivedList.map(renderConversationRow)}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {normalChatsList.length > 0 && (
+                                                <div>
+                                                    {interestReceivedList.length > 0 && (
+                                                        <div className="px-5 py-3 bg-gray-50 border-y border-gray-200 flex items-center justify-between">
+                                                            <span className="text-xs font-black uppercase tracking-wider text-gray-700">
+                                                                💬 Conversations ({normalChatsList.length})
+                                                            </span>
+                                                        </div>
+                                                    )}
+                                                    <div className="divide-y divide-gray-100">
+                                                        {normalChatsList.map(renderConversationRow)}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </>
+                                    );
                                 })()}
                             </div>
                         )}

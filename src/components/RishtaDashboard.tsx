@@ -2336,7 +2336,7 @@ export default function RishtaDashboard() {
             );
         }
 
-        if ((myProfile?.status === 'hold' || myProfile?.status === 'pending_verification') && !isImpersonating) {
+        if (myProfile?.status === 'hold' || myProfile?.status === 'pending_verification') {
             const isPending = myProfile?.status === 'pending_verification';
             return (
                 <section className={`${activeTab === 'discovery' ? 'lg:col-span-3' : 'lg:col-span-4'} flex items-center justify-center p-12`}>

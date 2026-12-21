@@ -12,6 +12,8 @@ export async function GET(request: Request) {
 
         const { searchParams } = new URL(request.url);
         const roomId = searchParams.get('roomId');
+        const userA = searchParams.get('userA');
+        const userB = searchParams.get('userB');
         if (!roomId) {
             return NextResponse.json({ error: 'roomId is required' }, { status: 400 });
         }
@@ -20,12 +22,24 @@ export async function GET(request: Request) {
             return NextResponse.json({ error: 'Admin DB unavailable' }, { status: 503 });
         }
 
-        const snap = await adminDb
+        let snap = await adminDb
             .collection('chats')
             .doc(roomId)
             .collection('messages')
             .limit(100)
             .get();
+
+        if (snap.empty && userA && userB) {
+            const pairId = [userA, userB].sort().join('_');
+            if (pairId !== roomId) {
+                snap = await adminDb
+                    .collection('chats')
+                    .doc(pairId)
+                    .collection('messages')
+                    .limit(100)
+                    .get();
+            }
+        }
 
         const messages = snap.docs
             .map((d: any) => {

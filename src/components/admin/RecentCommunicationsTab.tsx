@@ -30,7 +30,7 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
         setRoomMessages([]);
         try {
             const token = typeof window !== "undefined" ? localStorage.getItem("admin_auth_token") || "" : "";
-            const res = await fetch(`/api/admin/chat-messages?roomId=${encodeURIComponent(room.id)}`, {
+            const res = await fetch(`/api/admin/chat-messages?roomId=${encodeURIComponent(room.id)}&userA=${encodeURIComponent(userA.id || '')}&userB=${encodeURIComponent(userB.id || '')}`, {
                 headers: { Authorization: token },
             });
             const data = await res.json();

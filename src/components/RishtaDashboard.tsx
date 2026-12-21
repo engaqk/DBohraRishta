@@ -1912,59 +1912,47 @@ export default function RishtaDashboard() {
             }
             requestsRaw = Array.from(latestRequests.values());
 
-            const resolvedRequests: RishtaRequest[] = [];
-            for (const req of requestsRaw) {
-                const targetId = req.isIncoming ? req.from : req.to;
+            const resolvedOrNull = await Promise.all(
+                requestsRaw.map(async (req): Promise<RishtaRequest | null> => {
+                    const targetId = req.isIncoming ? req.from : req.to;
 
-                // Ghosting Prevention: Auto-expire pending requests older than 14 days
-                if (req.status === "pending_response" && req.timestamp) {
-                    const reqDate = req.timestamp?.toDate ? req.timestamp.toDate() : new Date(req.timestamp);
-                    const diffDays = Math.floor((new Date().getTime() - reqDate.getTime()) / (1000 * 3600 * 24));
-                    if (diffDays >= 14) {
-                        try {
-                            await updateDoc(doc(db, "rishta_requests", req.id), { status: "expired" });
+                    // Ghosting Prevention: Auto-expire pending requests older than 14 days
+                    if (req.status === "pending_response" && req.timestamp) {
+                        const reqDate = req.timestamp?.toDate ? req.timestamp.toDate() : new Date(req.timestamp);
+                        const diffDays = Math.floor((new Date().getTime() - reqDate.getTime()) / (1000 * 3600 * 24));
+                        if (diffDays >= 14) {
+                            updateDoc(doc(db, "rishta_requests", req.id), { status: "expired" }).catch(() => {});
                             req.status = "expired";
-                        } catch (e) { }
+                        }
                     }
-                }
 
-                try {
-                    if (!targetId || targetId === user.uid || targetId.includes('service-account') || targetId.includes('admin-')) continue;
+                    try {
+                        if (!targetId || targetId === user.uid || targetId.includes('service-account') || targetId.includes('admin-')) return null;
 
-                    const uRef = await getDoc(doc(db, "users", targetId));
-                    if (!uRef.exists()) continue;
+                        const uRef = await getDoc(doc(db, "users", targetId));
+                        if (!uRef.exists()) return null;
+                        const uData = uRef.data();
+                        if (uData.role === 'admin' || uData.status === 'deactivated' || uData.status === 'archived' || uData.isDeactivated === true || uData.status === 'deleted') {
+                            return null;
+                        }
+                        return {
+                            ...req,
+                            otherUserName: uData.name || "Bohra Member",
+                            otherUserLocation: uData.hizratLocation || uData.city || "Bohra",
+                            otherUserEducation: uData.education || "",
+                            otherUserMobile: uData.mobile || "Not Shared",
+                            otherUserEmail: uData.email || "Not Shared",
+                            otherUserLibasUrl: uData.libasImageUrl || null,
+                            otherUserBlurSecurityEnabled: uData.isBlurSecurityEnabled !== false,
+                            otherUserId: targetId,
+                        };
+                    } catch {
+                        return null;
+                    }
+                })
+            );
 
-                    const uData = uRef.data();
-                    if (!uData) continue;
-
-                    // Exclude internal admin / service accounts
-                    if (uData.role === 'admin') continue;
-
-                    // Exclude archived, deleted, or deactivated accounts
-                    if (uData.status === 'archived' || uData.status === 'deleted' || uData.status === 'deactivated') continue;
-
-                    // Exclude users without a valid real name (prevent "Unknown Member" / blank profiles from showing)
-                    const validName = (uData.name || '').trim();
-                    if (!validName || validName.toLowerCase() === 'unknown' || validName.toLowerCase() === 'unknown member') continue;
-
-                    // Exclude incomplete registration drafts
-                    if (uData.isCandidateFormComplete === false) continue;
-
-                    resolvedRequests.push({
-                        ...req,
-                        otherUserName: validName,
-                        otherUserAge: uData.dob ? Math.floor((new Date().getTime() - new Date(uData.dob).getTime()) / 31557600000) : 25,
-                        otherUserLocation: uData.location || uData.hizratLocation || "Global Network",
-                        otherUserEducation: uData.education || uData.profession || "Graduated",
-                        otherUserMobile: uData.mobile ? formatMobileDisplay(uData.mobileCode, uData.mobile) : "Not Shared",
-                        otherUserEmail: uData.email || "Not Shared",
-                        otherUserLibasUrl: uData.libasImageUrl || null,
-                        otherUserBlurSecurityEnabled: uData.isBlurSecurityEnabled !== false,
-                        otherUserId: targetId,
-                    });
-                } catch (e) { }
-            }
-
+            const resolvedRequests = resolvedOrNull.filter((r): r is RishtaRequest => r !== null);
             setAllRequests(resolvedRequests.sort((a, b) => b.status.localeCompare(a.status)));
             setDataLoading(false);
         };

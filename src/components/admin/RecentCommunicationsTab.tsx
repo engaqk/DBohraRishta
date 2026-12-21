@@ -29,13 +29,14 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
         setLoadingMessages(true);
         setRoomMessages([]);
         try {
-            const q = query(
-                collection(db, "chats", room.id, "messages"),
-                orderBy("timestamp", "asc"),
-                limit(100)
-            );
-            const snap = await getDocs(q);
-            setRoomMessages(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+            const token = typeof window !== "undefined" ? localStorage.getItem("admin_auth_token") || "" : "";
+            const res = await fetch(`/api/admin/chat-messages?roomId=${encodeURIComponent(room.id)}`, {
+                headers: { Authorization: token },
+            });
+            const data = await res.json();
+            if (data?.success && Array.isArray(data.messages)) {
+                setRoomMessages(data.messages);
+            }
         } catch (err) {
             console.error("Failed to load room messages:", err);
         } finally {

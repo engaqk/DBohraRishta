@@ -34,7 +34,9 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                 headers: { Authorization: token },
             });
             const data = await res.json();
-            if (data?.success && Array.isArray(data.messages)) {
+            if (!res.ok) {
+                setRoomMessages([{ id: 'err', senderId: '', text: `Error (${res.status}): ${data?.error || 'Failed to load messages'}`, timestamp: null }]);
+            } else if (data?.success && Array.isArray(data.messages)) {
                 setRoomMessages(data.messages);
             }
         } catch (err) {

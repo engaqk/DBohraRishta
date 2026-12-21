@@ -2350,11 +2350,26 @@ export default function RishtaDashboard() {
                         <p className="text-yellow-600 mb-6 max-w-md">
                             {isPending 
                                 ? "Your biodata has been submitted and is currently being reviewed by our administrators. This usually takes less than 24 hours."
-                                : "Your biodata is currently on hold by an administrator. Please check your messages from admin for details."}
+                                : "Please upload your own ITS Card for verification. Once uploaded, it will take around or before 24 hours for verification."}
                         </p>
-                        <button onClick={() => router.push('/candidate-registration')} className="bg-yellow-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-yellow-700 transition-all">
-                            {isPending ? "View My Biodata" : "Review My Biodata"}
-                        </button>
+                        {isPending ? (
+                            <button onClick={() => router.push('/candidate-registration')} className="bg-yellow-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-yellow-700 transition-all">
+                                View My Biodata
+                            </button>
+                        ) : (
+                            <label className="inline-flex items-center gap-2 bg-[#881337] hover:bg-[#6b0f2b] text-white px-6 py-3 rounded-xl font-black text-sm shadow-lg ring-2 ring-amber-300 cursor-pointer transition-all active:scale-95">
+                                <span>🪪 {itsReuploadUrl ? 'ITS Card Uploaded ✓' : 'Upload Your Own ITS Card'}</span>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    className="hidden"
+                                    onChange={(e) => {
+                                        const f = e.target.files?.[0];
+                                        if (f) handleITSReupload(f);
+                                    }}
+                                />
+                            </label>
+                        )}
                     </div>
                 </section>
             );

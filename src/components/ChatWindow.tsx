@@ -31,7 +31,7 @@ interface ChatMessage {
 
 export default function ChatWindow({ connectionId, otherUserId, otherUserName, otherUserImageUrl, isInterestAccepted = false, otherUserMobile, otherUserEmail, onClose, onStartCall, onBrowseProfiles }: ChatWindowProps) {
     const router = useRouter();
-    const { user } = useAuth();
+    const { user, isImpersonating } = useAuth();
     const [resolvedOtherUserName, setResolvedOtherUserName] = useState<string>(otherUserName && otherUserName !== 'Unknown Member' ? otherUserName : 'Candidate');
     const [mySenderName, setMySenderName] = useState<string>(user?.displayName || 'Candidate');
     const [otherUserStatus, setOtherUserStatus] = useState<{ isOnline: boolean; lastActive: any } | null>(null);
@@ -159,8 +159,8 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
             snapshot.forEach((d) => {
                 const data = d.data();
                 msgs.push({ id: d.id, ...data } as ChatMessage);
-                // Mark incoming messages as read for WhatsApp-style blue double ticks
-                if (user?.uid && data.senderId && data.senderId !== user.uid && !data.readAt && !data.isRead) {
+                // Mark incoming messages as read for WhatsApp-style blue double ticks (skip during admin impersonation)
+                if (!isImpersonating && user?.uid && data.senderId && data.senderId !== user.uid && !data.readAt && !data.isRead) {
                     updateDoc(doc(db, 'chats', connectionId, 'messages', d.id), {
                         isRead: true,
                         readAt: serverTimestamp(),

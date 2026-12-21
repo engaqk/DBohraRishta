@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import DiscoveryCard from './DiscoveryCard';
+import CompareProfilesModal from './CompareProfilesModal';
 import PrivacyToggle from './PrivacyToggle';
 import ChatWindow from './ChatWindow';
 import SoulSyncTab from './SoulSyncTab';
@@ -534,6 +535,7 @@ export default function RishtaDashboard() {
     const [activeChat, setActiveChat] = useState<{ id: string, otherUserId: string, name: string, imageUrl?: string, isAccepted?: boolean, otherUserMobile?: string, otherUserEmail?: string } | null>(null);
     const [decliningRequest, setDecliningRequest] = useState<{ id: string; requesterName: string; requesterEmail?: string } | null>(null);
     const [isDecliningSubmitting, setIsDecliningSubmitting] = useState(false);
+    const [showCompareModal, setShowCompareModal] = useState(false);
 
     // Infinite scroll state for Discovery feed (renders 12 initially for fast mobile paint, loads more on scroll)
     const [visibleDiscoveryCount, setVisibleDiscoveryCount] = useState(12);
@@ -3304,6 +3306,40 @@ export default function RishtaDashboard() {
                                             </button>
                                         </div>
                                     )}
+                                    {showOnlyBookmarked && sortedWithPicks.length > 0 && (
+                                        <div className="col-span-full mt-4 flex flex-wrap items-center justify-center gap-3 bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+                                            {sortedWithPicks.length >= 2 && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowCompareModal(true)}
+                                                    className="px-4 py-2 rounded-xl bg-[#881337] text-white text-xs font-black shadow-sm hover:bg-[#6b0f2b] transition cursor-pointer"
+                                                >
+                                                    ⚖️ Compare Shortlisted ({Math.min(3, sortedWithPicks.length)})
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const ids = sortedWithPicks.slice(0, 10).map(p => p.id).join(',');
+                                                    const url = `${window.location.origin}/wali-view?ids=${encodeURIComponent(ids)}`;
+                                                    if (navigator.share) {
+                                                        navigator.share({ title: 'Shortlisted Biodatas — 53DBohraRishta', url }).catch(() => {});
+                                                    } else {
+                                                        navigator.clipboard?.writeText(url);
+                                                        toast.success('Wali / Parent view-only link copied!');
+                                                    }
+                                                }}
+                                                className="px-4 py-2 rounded-xl bg-white border border-rose-300 text-[#881337] text-xs font-black shadow-2xs hover:bg-rose-50 transition cursor-pointer"
+                                            >
+                                                👨‍👩‍👧 Share with Parents (Wali View)
+                                            </button>
+                                        </div>
+                                    )}
+                                    <CompareProfilesModal
+                                        isOpen={showCompareModal}
+                                        onClose={() => setShowCompareModal(false)}
+                                        profiles={sortedWithPicks.slice(0, 3)}
+                                    />
                                     </div>
                                 )}
                             </>

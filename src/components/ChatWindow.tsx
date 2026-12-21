@@ -689,12 +689,19 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                     <button
                         type="button"
                         onClick={() => {
-                            const icebreakers = [
-                                "Salam! Found your profile suitable and would love to introduce our family.",
-                                "Salam! Appreciated your education & background, let's connect Insha Allah.",
-                                "Salam e Jameel! Hope you're doing well, would like to discuss family details.",
-                                "Salam! Liked your mindset poll perspectives, looking forward to speaking."
-                            ];
+                            const icebreakers = isInterestAccepted
+                                ? [
+                                    "Salam! Alhamdulillah we matched — would love to know more about your family & future plans.",
+                                    "Salam! What are your thoughts on relocation / settling after Nikah?",
+                                    "Salam! When would be a good time for our families to connect?",
+                                    "Salam! Liked your mindset poll perspectives, looking forward to speaking."
+                                ]
+                                : [
+                                    "Salam! Found your profile suitable and would love to introduce our family.",
+                                    "Salam! Appreciated your education & background, let's connect Insha Allah.",
+                                    "Salam e Jameel! Hope you're doing well, would like to discuss family details.",
+                                    "Salam! Liked your mindset poll perspectives, looking forward to speaking."
+                                ];
                             const random = icebreakers[Math.floor(Math.random() * icebreakers.length)];
                             setNewMessage(random);
                         }}

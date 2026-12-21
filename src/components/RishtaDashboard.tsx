@@ -3743,7 +3743,7 @@ export default function RishtaDashboard() {
                     </button>
                 )}
                 {(() => {
-                    const pendingIncomingCount = (allRequests || []).filter(r => r && r.status === "pending_response" && r.otherUserName && r.otherUserName !== 'Unknown Member').length;
+                    const pendingIncomingCount = (allRequests || []).filter(r => r && (r.status === "pending_response" || (r.status === "pending" && r.isIncoming)) && r.otherUserName && r.otherUserName !== 'Unknown Member').length;
                     return (
                         <button
                             type="button"

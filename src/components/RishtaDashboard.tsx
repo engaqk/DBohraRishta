@@ -2533,7 +2533,7 @@ export default function RishtaDashboard() {
                                                 onClick={() => router.push(`/profile?id=${req.otherUserId}&from=chat`)}
                                                 className="flex items-center gap-3.5 cursor-pointer"
                                             >
-                                                <div className="w-14 h-14 rounded-full bg-rose-50 border-2 border-rose-200 overflow-hidden flex items-center justify-center shrink-0">
+                                                <div className="w-20 h-20 rounded-full bg-rose-50 border-2 border-rose-200 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
                                                     {req.otherUserLibasUrl ? (
                                                         <img
                                                             src={req.otherUserLibasUrl}
@@ -2621,7 +2621,7 @@ export default function RishtaDashboard() {
                                             className="flex flex-col items-center shrink-0 cursor-pointer group/card"
                                             title="Click to view full biodata & profile"
                                         >
-                                            <div className="w-20 h-20 bg-rose-50 text-[#881337] rounded-full flex items-center justify-center text-xl font-bold border-2 border-rose-100 group-hover/card:border-[#881337] relative overflow-hidden mb-2 transition-all shadow-sm">
+                                            <div className="w-24 h-24 bg-rose-50 text-[#881337] rounded-full flex items-center justify-center text-xl font-bold border-2 border-rose-100 group-hover/card:border-[#881337] relative overflow-hidden mb-2 transition-all shadow-sm">
                                                 {msg.otherUserLibasUrl ? (
                                                     <img
                                                         src={msg.otherUserLibasUrl}

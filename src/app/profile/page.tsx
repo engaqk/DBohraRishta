@@ -1019,7 +1019,11 @@ function ProfileContent() {
                                 </div>
                             ) : (
                                 <div className="flex flex-col gap-3">
-                                    {(isIncoming && requestStatus?.toLowerCase().includes('pending')) ? (
+                                    {isAccepted ? (
+                                        <div className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#881337] to-[#9F1239] text-white font-black text-sm text-center shadow-md flex items-center justify-center gap-2">
+                                            <span>❤️ Mutual Match — Interest Accepted</span>
+                                        </div>
+                                    ) : (isIncoming && requestStatus?.toLowerCase().includes('pending')) ? (
                                         <div className="flex gap-2">
                                             <button
                                                 onClick={async () => {

@@ -2631,7 +2631,12 @@ export default function RishtaDashboard() {
                                     const isMsgAccepted = msg.status === 'accepted';
                                     const hasIncomingInterest = incomingInterestIds.has(msg.otherUserId);
                                     return (
-                                    <div key={msg.id} className={`p-5 flex flex-col md:flex-row items-start md:items-center gap-5 transition-colors relative ${hasIncomingInterest ? 'bg-gradient-to-r from-rose-50/80 via-white to-amber-50/60 border-l-4 border-l-rose-600 hover:from-rose-50' : 'hover:bg-gray-50'}`}>
+                                    <div key={msg.id} className={`p-5 flex flex-col md:flex-row items-start md:items-center gap-5 transition-colors relative ${isMsgAccepted ? 'bg-gradient-to-r from-rose-50/90 via-white to-amber-50/70 border-l-4 border-l-[#881337] hover:from-rose-50' : hasIncomingInterest ? 'bg-gradient-to-r from-rose-50/80 via-white to-amber-50/60 border-l-4 border-l-rose-600 hover:from-rose-50' : 'hover:bg-gray-50'}`}>
+                                        {isMsgAccepted && (
+                                            <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#881337] text-white text-[10px] font-black shadow-sm">
+                                                ❤️ Mutual Match
+                                            </span>
+                                        )}
 
                                         <div 
                                             onClick={() => router.push(`/profile?id=${msg.otherUserId}&from=chat`)}
@@ -2784,7 +2789,7 @@ export default function RishtaDashboard() {
                                                     {interestReceivedList.length > 0 && (
                                                         <div className="px-5 py-3 bg-gray-50 border-y border-gray-200 flex items-center justify-between">
                                                             <span className="text-xs font-black uppercase tracking-wider text-gray-700">
-                                                                💬 Conversations ({normalChatsList.length})
+                                                                💬 Chats ({normalChatsList.length})
                                                             </span>
                                                         </div>
                                                     )}

@@ -30,32 +30,37 @@ export default function SuccessStoriesPage() {
 
     useEffect(() => {
         const fetch = async () => {
-            // Fetch all mutually accepted requests (surnames are hidden for privacy)
-            const q = query(collection(db, 'rishta_requests'), where('status', '==', 'accepted'));
-            const snap = await getDocs(q);
-            const list: Story[] = [];
-            for (const d of snap.docs) {
-                const data = d.data();
-                const [fromDoc, toDoc] = await Promise.all([
-                    getDoc(doc(db, 'users', data.from)),
-                    getDoc(doc(db, 'users', data.to)),
-                ]);
-                const from = fromDoc.data() || {};
-                const to = toDoc.data() || {};
-                list.push({
-                    id: d.id,
-                    fromName: from.name?.split(' ')[0] || 'Member',
-                    toName: to.name?.split(' ')[0] || 'Member',
-                    fromJamaat: from.jamaat,
-                    toJamaat: to.jamaat,
-                    fromCity: from.city || from.hizratLocation,
-                    toCity: to.city || to.hizratLocation,
-                    acceptedAt: data.acceptedAt,
-                    message: data.storyMessage,
-                });
+            try {
+                // Fetch all mutually accepted requests (surnames are hidden for privacy)
+                const q = query(collection(db, 'rishta_requests'), where('status', '==', 'accepted'));
+                const snap = await getDocs(q);
+                const list: Story[] = [];
+                for (const d of snap.docs) {
+                    const data = d.data();
+                    const [fromDoc, toDoc] = await Promise.all([
+                        getDoc(doc(db, 'users', data.from)),
+                        getDoc(doc(db, 'users', data.to)),
+                    ]);
+                    const from = fromDoc.data() || {};
+                    const to = toDoc.data() || {};
+                    list.push({
+                        id: d.id,
+                        fromName: from.name?.split(' ')[0] || 'Member',
+                        toName: to.name?.split(' ')[0] || 'Member',
+                        fromJamaat: from.jamaat,
+                        toJamaat: to.jamaat,
+                        fromCity: from.city || from.hizratLocation,
+                        toCity: to.city || to.hizratLocation,
+                        acceptedAt: data.acceptedAt,
+                        message: data.storyMessage,
+                    });
+                }
+                setStories(list);
+            } catch {
+                setStories([]);
+            } finally {
+                setLoading(false);
             }
-            setStories(list);
-            setLoading(false);
         };
         fetch();
     }, []);

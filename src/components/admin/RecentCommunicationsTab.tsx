@@ -105,6 +105,7 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                         const userA = userMap.get(room.from);
                         const userB = userMap.get(room.to);
                         if (!userA || !userB) return null;
+                        const isMutualAccepted = room.status === "accepted";
 
                         return (
                             <div
@@ -131,6 +132,11 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
 
                                 {/* Center Communication Info */}
                                 <div className="lg:col-span-4 flex flex-col items-center text-center px-2">
+                                    {isMutualAccepted && (
+                                        <span className="mb-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-100 text-[#881337] border border-rose-300 text-[10px] font-black uppercase tracking-wider">
+                                            ❤️ Mutual Match (Accepted Both Sides)
+                                        </span>
+                                    )}
                                     <button
                                         type="button"
                                         onClick={() => openRoomChat(room, userA, userB)}

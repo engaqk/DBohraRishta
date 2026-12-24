@@ -262,7 +262,6 @@ export default function AdminVerificationPage() {
                         setAllUsers(parsed.users);
                         if (parsed.stats) setRequestStats(parsed.stats);
                         setLoading(false);
-                        return;
                     }
                 }
             } catch {}

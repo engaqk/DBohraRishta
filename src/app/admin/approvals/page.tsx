@@ -251,7 +251,22 @@ export default function AdminVerificationPage() {
         };
     }, [allUsers, requestStats]);
 
-    const fetchDashboardData = useCallback(async () => {
+    const fetchDashboardData = useCallback(async (forceRefresh = false) => {
+        // Hydrate immediately from sessionStorage cache if available (< 60s old) to reduce server/Firestore calls
+        if (!forceRefresh && typeof window !== 'undefined') {
+            try {
+                const raw = sessionStorage.getItem('admin_dashboard_cache_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed?.ts && Date.now() - parsed.ts < 60_000 && Array.isArray(parsed.users)) {
+                        setAllUsers(parsed.users);
+                        if (parsed.stats) setRequestStats(parsed.stats);
+                        setLoading(false);
+                        return;
+                    }
+                }
+            } catch {}
+        }
         if (allUsers.length === 0) setLoading(true);
         const token = localStorage.getItem('admin_auth_token');
         for (let attempt = 1; attempt <= 3; attempt++) {

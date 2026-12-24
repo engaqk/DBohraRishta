@@ -100,8 +100,16 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
             ) : rooms.length === 0 ? (
                 <div className="py-12 text-center text-xs font-bold text-gray-400">No recent candidate communications found.</div>
             ) : (
-                <div className="space-y-3">
-                    {rooms.map((room) => {
+                <div className="space-y-4">
+                    {rooms.some(r => r.status === "accepted" && userMap.has(r.from) && userMap.has(r.to)) && (
+                        <div className="px-4 py-2.5 rounded-xl bg-rose-100/80 border border-rose-200 flex items-center justify-between">
+                            <span className="text-xs font-black uppercase tracking-wider text-[#881337]">
+                                ❤️ Accepted Both Sides ({rooms.filter(r => r.status === "accepted" && userMap.has(r.from) && userMap.has(r.to)).length})
+                            </span>
+                            <span className="text-[10px] font-bold text-rose-700">Mutual Matches</span>
+                        </div>
+                    )}
+                    {[...rooms].sort((a, b) => (b.status === "accepted" ? 1 : 0) - (a.status === "accepted" ? 1 : 0)).map((room) => {
                         const userA = userMap.get(room.from);
                         const userB = userMap.get(room.to);
                         if (!userA || !userB) return null;

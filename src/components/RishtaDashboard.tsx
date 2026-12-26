@@ -3907,6 +3907,14 @@ export default function RishtaDashboard() {
                 {(() => {
                     const pendingIncomingCount = (allRequests || []).filter(r => r && (r.status === "pending_response" || (r.status === "pending" && r.isIncoming)) && r.otherUserName && r.otherUserName !== 'Unknown Member').length;
                     return (
+                        <>
+                        <button
+                            type="button"
+                            onClick={() => setShowReviewModal(true)}
+                            className="flex items-center gap-1 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100 transition-all"
+                        >
+                            ⭐ Rate App
+                        </button>
                         <button
                             type="button"
                             onClick={() => setActiveTab('requests')}
@@ -3920,6 +3928,7 @@ export default function RishtaDashboard() {
                             <Heart className={`w-3.5 h-3.5 ${pendingIncomingCount > 0 ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-rose-500'}`} />
                             <span>{pendingIncomingCount} {pendingIncomingCount === 1 ? 'Interest' : 'Interests'}</span>
                         </button>
+                        </>
                     );
                 })()}
                 {isOpenChatActive && (

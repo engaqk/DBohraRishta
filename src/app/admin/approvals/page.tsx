@@ -91,7 +91,9 @@ export default function AdminVerificationPage() {
     // Auth Directory States
     const [authUsers, setAuthUsers] = useState<any[]>([]);
     const [loadingAuth, setLoadingAuth] = useState(false);
-    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications' | 'recent_comms'>('firestore');
+    const [activeMainTab, setActiveMainTab] = useState<'firestore' | 'push' | 'broadcast' | 'auth' | 'sms' | 'audit' | 'notifications' | 'recent_comms' | 'reviews'>('firestore');
+    const [adminReviews, setAdminReviews] = useState<any[]>([]);
+    const [loadingReviews, setLoadingReviews] = useState(false);
     const [newChatsCount, setNewChatsCount] = useState(0);
 
     useEffect(() => {
@@ -799,6 +801,22 @@ export default function AdminVerificationPage() {
                             </span>
                         )}
                         {activeMainTab === 'recent_comms' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
+                    </button>
+                    <button
+                        onClick={() => {
+                            setActiveMainTab('reviews');
+                            setLoadingReviews(true);
+                            const token = localStorage.getItem('admin_auth_token') || '';
+                            fetch('/api/admin/reviews', { headers: { Authorization: token } })
+                                .then(r => r.json())
+                                .then(d => { if (d?.success && Array.isArray(d.reviews)) setAdminReviews(d.reviews); })
+                                .catch(() => {})
+                                .finally(() => setLoadingReviews(false));
+                        }}
+                        className={`py-2.5 px-3 sm:px-4 text-xs font-black uppercase tracking-wider transition-all relative flex items-center gap-1.5 shrink-0 cursor-pointer ${activeMainTab === 'reviews' ? 'text-[#881337]' : 'text-gray-400 hover:text-gray-600'}`}
+                    >
+                        <span>⭐ Reviews</span>
+                        {activeMainTab === 'reviews' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#881337] rounded-full" />}
                     </button>
                 </div>
 
@@ -1826,6 +1844,28 @@ export default function AdminVerificationPage() {
                                 router.push('/?tab=messages');
                             }}
                         />
+                    ) : activeMainTab === 'reviews' ? (
+                        <div className="bg-white rounded-3xl border border-gray-200 p-5 shadow-sm space-y-3">
+                            <h2 className="text-lg font-black text-[#881337]">Candidate App Reviews ({adminReviews.length})</h2>
+                            {loadingReviews ? (
+                                <p className="text-xs text-gray-500 py-8 text-center">Loading reviews...</p>
+                            ) : adminReviews.length === 0 ? (
+                                <p className="text-xs text-gray-500 py-8 text-center">No reviews submitted yet.</p>
+                            ) : (
+                                <div className="divide-y divide-gray-100">
+                                    {adminReviews.map((rev) => (
+                                        <div key={rev.id} className="py-3.5 flex flex-col gap-1">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="text-sm font-black text-gray-900">{rev.userName || 'Member'} <span className="text-xs font-normal text-gray-500">({rev.userEmail || rev.userId})</span></span>
+                                                <span className="text-xs font-black text-amber-600">{'⭐'.repeat(rev.rating || 5)} ({rev.rating || 5}/5)</span>
+                                            </div>
+                                            {rev.review && <p className="text-xs text-gray-700 bg-rose-50/40 p-2.5 rounded-xl">{rev.review}</p>}
+                                            <span className="text-[10px] text-gray-400">{rev.createdAt ? new Date(rev.createdAt).toLocaleString() : ''}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     ) : null
                 )}
                 {/* Image Full-View Modal for Admin */}

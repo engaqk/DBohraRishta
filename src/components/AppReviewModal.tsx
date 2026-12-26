@@ -99,7 +99,7 @@ export default function AppReviewModal({
                         value={review}
                         onChange={(e) => setReview(e.target.value)}
                         rows={3}
-                        placeholder="How has your experience been on 53DBohraRishta? (Private — not shown publicly)"
+                        placeholder="How has your experience been on 53DBohraRishta?"
                         className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#881337] resize-none"
                     />
 

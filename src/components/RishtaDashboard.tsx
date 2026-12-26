@@ -2922,6 +2922,86 @@ export default function RishtaDashboard() {
                 return (
                     <section className="lg:col-span-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <div className="mb-3">
+                            {/* Profile Completeness Meter & Actionable Boosts */}
+                            {myProfile && (() => {
+                                const checks = [
+                                    { ok: Boolean(myProfile.name), label: 'Name' },
+                                    { ok: Boolean(myProfile.age), label: 'Age' },
+                                    { ok: Boolean(myProfile.hizratLocation || myProfile.city), label: 'City' },
+                                    { ok: Boolean(myProfile.education), label: 'Education' },
+                                    { ok: Boolean(myProfile.occupation || myProfile.profession), label: 'Occupation' },
+                                    { ok: Boolean(myProfile.bio && myProfile.bio.trim().length >= 20), label: 'Add 2-line Bio', action: () => router.push('/candidate-registration') },
+                                    { ok: Boolean(myProfile.libasImageUrl), label: 'Primary Photo', action: () => router.push('/candidate-registration') },
+                                    { ok: Boolean(myProfile.extraImageUrl), label: 'Upload Extra Photo', action: () => router.push('/candidate-registration') },
+                                    { ok: Boolean(myProfile.compatibilityPolls && Object.keys(myProfile.compatibilityPolls).length >= 3), label: 'Answer Mindset Polls', action: () => document.getElementById('infeed-mindset-poll')?.scrollIntoView({ behavior: 'smooth' }) },
+                                ];
+                                const done = checks.filter(c => c.ok).length;
+                                const pct = Math.round((done / checks.length) * 100);
+                                const missing = checks.filter(c => !c.ok && c.action);
+                                if (pct >= 100) return null;
+                                return (
+                                    <div className="mb-3 bg-white border border-rose-100 rounded-2xl p-3.5 shadow-2xs">
+                                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                                            <span className="text-xs font-black text-[#881337]">Profile Completeness: {pct}%</span>
+                                            <span className="text-[10px] font-bold text-gray-500">Complete to rank higher in Discovery</span>
+                                        </div>
+                                        <div className="w-full h-2 bg-rose-100 rounded-full overflow-hidden mb-2.5">
+                                            <div className="h-full bg-gradient-to-r from-[#881337] to-amber-500 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                                        </div>
+                                        {missing.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {missing.map(m => (
+                                                    <button
+                                                        key={m.label}
+                                                        type="button"
+                                                        onClick={m.action}
+                                                        className="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-[#881337] text-[10px] font-bold border border-rose-200 transition cursor-pointer"
+                                                    >
+                                                        + {m.label}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })()}
+
+                            {/* Saved Search & Instant Match Alerts */}
+                            <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                                {(filters.education || filters.location || filters.maritalStatus) && user && (
+                                    <button
+                                        type="button"
+                                        onClick={async () => {
+                                            try {
+                                                await updateDoc(doc(db, 'users', user.uid), {
+                                                    savedSearchFilters: filters,
+                                                    savedSearchAlertsEnabled: true,
+                                                });
+                                                localStorage.setItem(`saved_search_${user.uid}`, JSON.stringify(filters));
+                                                toast.success('Search saved! You will get alerts for new matching profiles.');
+                                            } catch {
+                                                toast.error('Could not save search.');
+                                            }
+                                        }}
+                                        className="px-3 py-1.5 rounded-full bg-[#881337] text-white text-[10px] font-black shadow-2xs hover:bg-[#6b0f2b] transition cursor-pointer"
+                                    >
+                                        💾 Save Search &amp; Enable Alerts
+                                    </button>
+                                )}
+                                {myProfile?.savedSearchFilters && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setFilters(myProfile.savedSearchFilters);
+                                            toast.success('Loaded your saved search filters!');
+                                        }}
+                                        className="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-bold hover:bg-amber-100 transition cursor-pointer"
+                                    >
+                                        🔔 Apply Saved Search
+                                    </button>
+                                )}
+                            </div>
+
                             {/* Compact Mobile-First Discovery Header */}
                             <div className="flex items-center justify-between gap-2 mb-2.5">
                                 <div className="min-w-0">

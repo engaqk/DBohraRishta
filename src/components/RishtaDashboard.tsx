@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import DiscoveryCard from './DiscoveryCard';
 import CompareProfilesModal from './CompareProfilesModal';
+import AppReviewModal from './AppReviewModal';
 import PrivacyToggle from './PrivacyToggle';
 import ChatWindow from './ChatWindow';
 import SoulSyncTab from './SoulSyncTab';
@@ -536,6 +537,7 @@ export default function RishtaDashboard() {
     const [decliningRequest, setDecliningRequest] = useState<{ id: string; requesterName: string; requesterEmail?: string } | null>(null);
     const [isDecliningSubmitting, setIsDecliningSubmitting] = useState(false);
     const [showCompareModal, setShowCompareModal] = useState(false);
+    const [showReviewModal, setShowReviewModal] = useState(false);
 
     // Infinite scroll state for Discovery feed (renders 12 initially for fast mobile paint, loads more on scroll)
     const [visibleDiscoveryCount, setVisibleDiscoveryCount] = useState(12);
@@ -3440,6 +3442,15 @@ export default function RishtaDashboard() {
                                         onClose={() => setShowCompareModal(false)}
                                         profiles={sortedWithPicks.slice(0, 3)}
                                     />
+                                    {user && (
+                                        <AppReviewModal
+                                            isOpen={showReviewModal}
+                                            onClose={() => setShowReviewModal(false)}
+                                            userId={user.uid}
+                                            userName={myProfile?.name}
+                                            userEmail={myProfile?.email || user.email}
+                                        />
+                                    )}
                                     </div>
                                 )}
                             </>
@@ -3796,6 +3807,13 @@ export default function RishtaDashboard() {
                                     >
                                         <MessageCircle className="w-3.5 h-3.5" />
                                         Message Admin
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowReviewModal(true)}
+                                        className="bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-amber-100 transition-all flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                        ⭐ Rate App
                                     </button>
                                     {/* Success Stories button hidden for now */}
                                 </div>

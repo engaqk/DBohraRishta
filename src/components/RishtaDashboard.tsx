@@ -859,6 +859,7 @@ export default function RishtaDashboard() {
         }
     };
     const [showOnlyBookmarked, setShowOnlyBookmarked] = useState(false);
+    const [showOnlySameCity, setShowOnlySameCity] = useState(false);
     const [mutualBookmarkIds, setMutualBookmarkIds] = useState<Set<string>>(new Set());
     const [showOnlyMutualBookmarks, setShowOnlyMutualBookmarks] = useState(false);
     const [seenProfileIds, setSeenProfileIds] = useState<Set<string>>(new Set());
@@ -2823,6 +2824,9 @@ export default function RishtaDashboard() {
                     if (showOnlyMutualBookmarks) {
                         return matchesSearch && matchesEducation && matchesLocation && matchesMarital && mutualBookmarkIds.has(p.id);
                     }
+                    if (showOnlySameCity && myProfile?.liveCity) {
+                        if ((p as any).liveCity?.toLowerCase().trim() !== myProfile.liveCity.toLowerCase().trim()) return false;
+                    }
                     if (showOnlyBookmarked) {
                         return matchesSearch && matchesEducation && matchesLocation && matchesMarital && bookmarkedProfileIds.has(p.id);
                     }
@@ -2899,7 +2903,7 @@ export default function RishtaDashboard() {
                     return ts > 0 && Date.now() - ts < 5 * 60 * 1000;
                 };
 
-                const sortedWithPicksBase = searchQuery || filters.education || filters.location || filters.maritalStatus || showOnlyBookmarked || showOnlyMutualBookmarks || showOnlyUnseen 
+                const sortedWithPicksBase = searchQuery || filters.education || filters.location || filters.maritalStatus || showOnlyBookmarked || showOnlyMutualBookmarks || showOnlyUnseen || showOnlySameCity 
                     ? filteredProfiles 
                     : (() => {
                         const incomingPendingIds = new Set(allRequests.filter(r => r.to === user?.uid && r.status?.includes('pending')).map(r => r.from));
@@ -3953,6 +3957,19 @@ export default function RishtaDashboard() {
                                 }`}
                             >
                                 📍 {myProfile?.liveCity ? `Currently in ${myProfile.liveCity}` : 'Show Your Location to Prospects?'}
+                            </button>
+                        )}
+                        {myProfile?.liveCity && (
+                            <button
+                                type="button"
+                                onClick={() => setShowOnlySameCity(prev => !prev)}
+                                className={`flex items-center gap-1 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                                    showOnlySameCity
+                                        ? 'bg-[#881337] text-white border-[#881337]'
+                                        : 'bg-white border-rose-200 text-[#881337] hover:bg-rose-50'
+                                }`}
+                            >
+                                📍 Same City
                             </button>
                         )}
                         <button

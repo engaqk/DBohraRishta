@@ -22,6 +22,7 @@ interface DiscoveryCardProps {
     education?: string;
     location?: string;
     hizratLocation?: string;
+    liveCity?: string;
     itsImageUrl?: string;
     libasImageUrl?: string;
     matchScore?: number;
@@ -74,7 +75,7 @@ interface DiscoveryCardProps {
 }
 
 const DiscoveryCard = React.memo(function DiscoveryCard({
-    id, name, dob, jamaat, education, location, hizratLocation, libasImageUrl, matchScore = 85,
+    id, name, dob, jamaat, education, location, hizratLocation, liveCity, libasImageUrl, matchScore = 85,
     isMyProfileVerified = false, heightFeet, heightInch,
     partnerQualities, isBlurSecurityEnabled = true, isItsVerified = false, bio,
     isOnline = false, viewerItsNumber = '', extraImageUrl,
@@ -800,7 +801,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('Profession'), value: professionType },
                                     { label: t('Marital'), value: maritalStatus || 'Single' },
                                     { label: t('Height'), value: heightFeet ? `${heightFeet}'${heightInch || '0'}"` : null },
-                                    { label: t('City'), value: city || location || hizratLocation },
+                                    { label: t('City'), value: liveCity ? `📍 ${liveCity}` : (city || location || hizratLocation) },
                                     { label: t('DOB'), value: dob },
                                 ].filter(d => d.value).map(d => (
                                     <div key={d.label} className="min-w-0">
@@ -852,7 +853,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('Profession'), value: professionType },
                                     { label: t('Marital'), value: maritalStatus || 'Single' },
                                     { label: t('Height'), value: heightFeet ? `${heightFeet}'${heightInch || '0'}"` : null },
-                                    { label: t('City'), value: city || location || hizratLocation },
+                                    { label: t('City'), value: liveCity ? `📍 ${liveCity}` : (city || location || hizratLocation) },
                                     { label: t('DOB'), value: dob },
                                     {
                                         label: t('Created'), value: createdAt ? (() => {

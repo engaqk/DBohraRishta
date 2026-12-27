@@ -2011,12 +2011,6 @@ export default function RishtaDashboard() {
                     try { localStorage.setItem(guideKey, '1'); } catch {}
                 }
             }
-                    if (!sessionStorage.getItem(sessionCountedKey)) {
-                        sessionStorage.setItem(sessionCountedKey, '1');
-                        localStorage.setItem(celebCountKey, String(currentCount + 1));
-                    }
-                }
-            }
 
             if ((profileData.status === 'rejected' || profileData.status === 'hold' || profileData.status === 'pending_verification') && !isImpersonating) {
                 setDataLoading(false);

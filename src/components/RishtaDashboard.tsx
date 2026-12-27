@@ -3918,6 +3918,43 @@ export default function RishtaDashboard() {
                         >
                             ⭐ Rate App
                         </button>
+                        {user && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    if (!navigator.geolocation) {
+                                        toast.error('Location is not supported on this device.');
+                                        return;
+                                    }
+                                    toast.loading('Detecting your city...', { id: 'geo-city' });
+                                    navigator.geolocation.getCurrentPosition(
+                                        async (pos) => {
+                                            try {
+                                                const { latitude, longitude } = pos.coords;
+                                                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+                                                const data = await res.json();
+                                                const addr = data?.address || {};
+                                                const city = addr.city || addr.town || addr.village || addr.state_district || addr.state || 'Verified City';
+                                                await updateDoc(doc(db, 'users', user.uid), { liveCity: city, liveCityUpdatedAt: serverTimestamp() });
+                                                setMyProfile((prev: any) => prev ? { ...prev, liveCity: city } : prev);
+                                                toast.success(`City updated: ${city}`, { id: 'geo-city' });
+                                            } catch {
+                                                toast.error('Could not detect city name.', { id: 'geo-city' });
+                                            }
+                                        },
+                                        () => toast.error('Location permission declined.', { id: 'geo-city' }),
+                                        { timeout: 10000 }
+                                    );
+                                }}
+                                className={`flex items-center gap-1 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                                    myProfile?.liveCity
+                                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                                        : 'bg-rose-50 border-rose-200 text-[#881337] hover:bg-rose-100'
+                                }`}
+                            >
+                                📍 {myProfile?.liveCity ? `Currently in ${myProfile.liveCity}` : 'Show Your Location to Prospects?'}
+                            </button>
+                        )}
                         <button
                             type="button"
                             onClick={() => setActiveTab('requests')}

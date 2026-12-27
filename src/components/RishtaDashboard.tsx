@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import DiscoveryCard from './DiscoveryCard';
 import CompareProfilesModal from './CompareProfilesModal';
 import AppReviewModal from './AppReviewModal';
+import UserGuideModal from './UserGuideModal';
 import PrivacyToggle from './PrivacyToggle';
 import ChatWindow from './ChatWindow';
 import SoulSyncTab from './SoulSyncTab';
@@ -538,6 +539,7 @@ export default function RishtaDashboard() {
     const [isDecliningSubmitting, setIsDecliningSubmitting] = useState(false);
     const [showCompareModal, setShowCompareModal] = useState(false);
     const [showReviewModal, setShowReviewModal] = useState(false);
+    const [showUserGuide, setShowUserGuide] = useState(false);
 
     // Infinite scroll state for Discovery feed (renders 12 initially for fast mobile paint, loads more on scroll)
     const [visibleDiscoveryCount, setVisibleDiscoveryCount] = useState(12);
@@ -2003,9 +2005,12 @@ export default function RishtaDashboard() {
             const celebCountKey = `verified_celebration_count_${user.uid}`;
             const sessionCountedKey = `verified_celeb_counted_${user.uid}`;
             if (isVerified) {
-                const currentCount = Number(localStorage.getItem(celebCountKey) || '0');
-                if (currentCount < 1) {
-                    setShowVerifiedCelebration(true);
+                const guideKey = `user_guide_seen_${user.uid}`;
+                if (!localStorage.getItem(guideKey)) {
+                    setShowUserGuide(true);
+                    try { localStorage.setItem(guideKey, '1'); } catch {}
+                }
+            }
                     if (!sessionStorage.getItem(sessionCountedKey)) {
                         sessionStorage.setItem(sessionCountedKey, '1');
                         localStorage.setItem(celebCountKey, String(currentCount + 1));
@@ -3451,6 +3456,10 @@ export default function RishtaDashboard() {
                                             userEmail={myProfile?.email || user.email}
                                         />
                                     )}
+                                    <UserGuideModal
+                                        isOpen={showUserGuide}
+                                        onClose={() => setShowUserGuide(false)}
+                                    />
                                     </div>
                                 )}
                             </>

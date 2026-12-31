@@ -106,6 +106,11 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
     const [isPlayingVoice, setIsPlayingVoice] = useState(false);
     const [audioInstance, setAudioInstance] = useState<HTMLAudioElement | null>(null);
     const [showVideoIntro, setShowVideoIntro] = useState(false);
+    const [privateNote, setPrivateNote] = useState<string>(() => {
+        if (typeof window === 'undefined') return '';
+        try { return localStorage.getItem(`profile_note_${id}`) || ''; } catch { return ''; }
+    });
+    const [editingNote, setEditingNote] = useState(false);
 
     // Voice Playback Handler
     const toggleVoicePlay = (e: React.MouseEvent) => {
@@ -802,6 +807,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('Marital'), value: maritalStatus || 'Single' },
                                     { label: t('Height'), value: heightFeet ? `${heightFeet}'${heightInch || '0'}"` : null },
                                     { label: t('City'), value: liveCity ? `📍 ${liveCity}` : (city || location || hizratLocation) },
+                                    ...(privateNote ? [{ label: '📝 My Note', value: privateNote }] : []),
                                     { label: t('DOB'), value: dob },
                                 ].filter(d => d.value).map(d => (
                                     <div key={d.label} className="min-w-0">
@@ -854,6 +860,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('Marital'), value: maritalStatus || 'Single' },
                                     { label: t('Height'), value: heightFeet ? `${heightFeet}'${heightInch || '0'}"` : null },
                                     { label: t('City'), value: liveCity ? `📍 ${liveCity}` : (city || location || hizratLocation) },
+                                    ...(privateNote ? [{ label: '📝 My Note', value: privateNote }] : []),
                                     { label: t('DOB'), value: dob },
                                     {
                                         label: t('Created'), value: createdAt ? (() => {

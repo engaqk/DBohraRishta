@@ -710,6 +710,14 @@ export default function ChatWindow({ connectionId, otherUserId, otherUserName, o
                     >
                         <span>💡 Icebreaker</span>
                     </button>
+                    <button
+                        type="button"
+                        onClick={() => setNewMessage("Salam! Since we've connected well, may we exchange our parents' contact numbers to take this forward Insha Allah?")}
+                        className="text-xs bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-full shadow-2xs text-emerald-900 font-bold whitespace-nowrap transition-all active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
+                        title="Politely ask to exchange parents' contact numbers"
+                    >
+                        <span>👨‍👩‍👧 Ask Parents&apos; Contact</span>
+                    </button>
                     {[
                         "Salam",
                         "Mubarak",

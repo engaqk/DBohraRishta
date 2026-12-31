@@ -860,6 +860,7 @@ export default function RishtaDashboard() {
     };
     const [showOnlyBookmarked, setShowOnlyBookmarked] = useState(false);
     const [showOnlySameCity, setShowOnlySameCity] = useState(false);
+    const [showOnlyActiveToday, setShowOnlyActiveToday] = useState(false);
     const [mutualBookmarkIds, setMutualBookmarkIds] = useState<Set<string>>(new Set());
     const [showOnlyMutualBookmarks, setShowOnlyMutualBookmarks] = useState(false);
     const [seenProfileIds, setSeenProfileIds] = useState<Set<string>>(new Set());
@@ -2824,6 +2825,11 @@ export default function RishtaDashboard() {
                     if (showOnlyMutualBookmarks) {
                         return matchesSearch && matchesEducation && matchesLocation && matchesMarital && mutualBookmarkIds.has(p.id);
                     }
+                    if (showOnlyActiveToday) {
+                        const ts = (p as any)?.lastActive?.toMillis ? (p as any).lastActive.toMillis() : ((p as any)?.lastActive?.seconds ? (p as any).lastActive.seconds * 1000 : ((p as any)?.lastActive ? new Date((p as any).lastActive).getTime() : 0));
+                        const isRecent = (p as any)?.isOnline === true || (ts > 0 && Date.now() - ts < 24 * 60 * 60 * 1000);
+                        if (!isRecent) return false;
+                    }
                     if (showOnlySameCity && myProfile?.liveCity) {
                         if ((p as any).liveCity?.toLowerCase().trim() !== myProfile.liveCity.toLowerCase().trim()) return false;
                     }
@@ -2903,7 +2909,7 @@ export default function RishtaDashboard() {
                     return ts > 0 && Date.now() - ts < 5 * 60 * 1000;
                 };
 
-                const sortedWithPicksBase = searchQuery || filters.education || filters.location || filters.maritalStatus || showOnlyBookmarked || showOnlyMutualBookmarks || showOnlyUnseen || showOnlySameCity 
+                const sortedWithPicksBase = searchQuery || filters.education || filters.location || filters.maritalStatus || showOnlyBookmarked || showOnlyMutualBookmarks || showOnlyUnseen || showOnlySameCity || showOnlyActiveToday 
                     ? filteredProfiles 
                     : (() => {
                         const incomingPendingIds = new Set(allRequests.filter(r => r.to === user?.uid && r.status?.includes('pending')).map(r => r.from));
@@ -3915,6 +3921,17 @@ export default function RishtaDashboard() {
                     const pendingIncomingCount = (allRequests || []).filter(r => r && (r.status === "pending_response" || (r.status === "pending" && r.isIncoming)) && r.otherUserName && r.otherUserName !== 'Unknown Member').length;
                     return (
                         <>
+                        <button
+                            type="button"
+                            onClick={() => setShowOnlyActiveToday(prev => !prev)}
+                            className={`flex items-center gap-1 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                                showOnlyActiveToday
+                                    ? 'bg-emerald-600 text-white border-emerald-600'
+                                    : 'bg-white border-emerald-200 text-emerald-800 hover:bg-emerald-50'
+                            }`}
+                        >
+                            ⚡ Active Today
+                        </button>
                         <button
                             type="button"
                             onClick={() => setShowReviewModal(true)}

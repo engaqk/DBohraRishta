@@ -3314,7 +3314,7 @@ export default function RishtaDashboard() {
                                                         )}
                                                         <DiscoveryCard
                                                             {...p}
-                                                        matchesAgePref={Boolean(agePrefMin && agePrefMax && p.age && p.age >= agePrefMin && p.age <= agePrefMax)}
+                                                        matchesAgePref={Boolean(agePrefMin && agePrefMax && (p as any).age && (p as any).age >= agePrefMin && (p as any).age <= agePrefMax)}
                                                             matchScore={computeMatchScore(myProfile, p)}
                                                             isMyProfileVerified={myProfile?.isItsVerified === true}
                                                             bio={p.bio}
@@ -3364,7 +3364,7 @@ export default function RishtaDashboard() {
                                                     )}
                                                     <DiscoveryCard
                                                         {...p}
-                                                        matchesAgePref={Boolean(agePrefMin && agePrefMax && p.age && p.age >= agePrefMin && p.age <= agePrefMax)}
+                                                        matchesAgePref={Boolean(agePrefMin && agePrefMax && (p as any).age && (p as any).age >= agePrefMin && (p as any).age <= agePrefMax)}
                                                         matchScore={computeMatchScore(myProfile, p)}
                                                         isMyProfileVerified={myProfile?.isItsVerified === true}
                                                         bio={p.bio}

@@ -31,9 +31,13 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
         setRoomMessages([]);
         try {
             const token = typeof window !== "undefined" ? localStorage.getItem("admin_auth_token") || "" : "";
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 10000);
             const res = await fetch(`/api/admin/chat-messages?roomId=${encodeURIComponent(room.id)}&userA=${encodeURIComponent(userA.id || '')}&userB=${encodeURIComponent(userB.id || '')}`, {
                 headers: { Authorization: token },
+                signal: controller.signal,
             });
+            clearTimeout(timer);
             const data = await res.json();
             if (!res.ok) {
                 setRoomMessages([{ id: 'err', senderId: '', text: `Error (${res.status}): ${data?.error || 'Failed to load messages'}`, timestamp: null }]);

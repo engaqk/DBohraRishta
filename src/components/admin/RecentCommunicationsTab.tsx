@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { collection, query, orderBy, limit, onSnapshot, getDocs } from "firebase/firestore";
+import { collection, query, orderBy, limit, onSnapshot, getDocs, where } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
 import { MessageCircle, UserCheck, Clock, ArrowLeftRight, X } from "lucide-react";
 
@@ -19,6 +19,7 @@ const formatTime = (ts: any) => {
 
 export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: RecentCommunicationsTabProps) {
     const [rooms, setRooms] = useState<any[]>([]);
+    const [acceptedRequests, setAcceptedRequests] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [selectedRoom, setSelectedRoom] = useState<{ room: any; userA: any; userB: any } | null>(null);
     const [roomMessages, setRoomMessages] = useState<any[]>([]);
@@ -72,6 +73,12 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
             }
         );
 
+        getDocs(query(collection(db, "rishta_requests"), where("status", "==", "accepted"), limit(50)))
+            .then((snap) => {
+                setAcceptedRequests(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+            })
+            .catch(() => {});
+
         return () => unsub();
     }, []);
 
@@ -101,15 +108,40 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                 <div className="py-12 text-center text-xs font-bold text-gray-400">No recent candidate communications found.</div>
             ) : (
                 <div className="space-y-4">
-                    {rooms.some(r => r.status === "accepted" && userMap.has(r.from) && userMap.has(r.to)) && (
-                        <div className="px-4 py-2.5 rounded-xl bg-rose-100/80 border border-rose-200 flex items-center justify-between">
-                            <span className="text-xs font-black uppercase tracking-wider text-[#881337]">
-                                ❤️ Accepted Both Sides ({rooms.filter(r => r.status === "accepted" && userMap.has(r.from) && userMap.has(r.to)).length})
-                            </span>
-                            <span className="text-[10px] font-bold text-rose-700">Mutual Matches</span>
-                        </div>
-                    )}
-                    {[...rooms].sort((a, b) => (b.status === "accepted" ? 1 : 0) - (a.status === "accepted" ? 1 : 0)).map((room) => {
+                    {(() => {
+                        const pairMap = new Map<string, any>();
+                        acceptedRequests.forEach((req) => {
+                            if (req.from && req.to) {
+                                const key = [req.from, req.to].sort().join("_");
+                                pairMap.set(key, { ...req, status: "accepted" });
+                            }
+                        });
+                        rooms.forEach((room) => {
+                            if (room.from && room.to) {
+                                const key = [room.from, room.to].sort().join("_");
+                                const existing = pairMap.get(key);
+                                if (existing) {
+                                    pairMap.set(key, { ...room, ...existing, status: "accepted" });
+                                } else {
+                                    pairMap.set(key, room);
+                                }
+                            }
+                        });
+                        const mergedRooms = Array.from(pairMap.values()).sort(
+                            (a, b) => (b.status === "accepted" ? 1 : 0) - (a.status === "accepted" ? 1 : 0)
+                        );
+                        const acceptedCount = mergedRooms.filter(r => r.status === "accepted" && userMap.has(r.from) && userMap.has(r.to)).length;
+                        return (
+                            <>
+                                {acceptedCount > 0 && (
+                                    <div className="px-4 py-2.5 rounded-xl bg-rose-100/80 border border-rose-200 flex items-center justify-between">
+                                        <span className="text-xs font-black uppercase tracking-wider text-[#881337]">
+                                            ❤️ Accepted Both Sides ({acceptedCount})
+                                        </span>
+                                        <span className="text-[10px] font-bold text-rose-700">Mutual Matches</span>
+                                    </div>
+                                )}
+                                {mergedRooms.map((room) => {
                         const userA = userMap.get(room.from);
                         const userB = userMap.get(room.to);
                         if (!userA || !userB) return null;
@@ -185,6 +217,9 @@ export default function RecentCommunicationsTab({ allUsers, onAssumeIdentity }: 
                             </div>
                         );
                     })}
+                    </>
+                    );
+                    })()}
                 </div>
             )}
 

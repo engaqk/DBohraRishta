@@ -1829,7 +1829,41 @@ export default function AdminVerificationPage() {
                     ) : activeMainTab === 'push' ? (
                         <PushNotificationTab />
                     ) : activeMainTab === 'broadcast' ? (
-                        <BroadcastTab />
+                        <div className="space-y-4">
+                            <div className="bg-gradient-to-r from-[#4c0519] via-[#881337] to-[#4c0519] text-white rounded-3xl p-5 shadow-md border border-[#D4AF37]/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                <div>
+                                    <p className="text-xs font-black uppercase tracking-wider text-amber-300">✨ Branded Festival Template</p>
+                                    <h3 className="text-base font-black mt-0.5">Happy New Year 2027 Greeting (Verified Candidates Only)</h3>
+                                    <p className="text-xs text-rose-100 mt-0.5">Sends the branded 53DBohraRishta New Year 2027 email to all active ITS-verified candidates.</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={async () => {
+                                        if (!confirm('Send Happy New Year 2027 email to all active ITS-verified candidates?')) return;
+                                        toast.loading('Sending New Year 2027 emails...', { id: 'ny-2027' });
+                                        try {
+                                            const token = localStorage.getItem('admin_auth_token') || '';
+                                            const res = await fetch('/api/admin/send-new-year', {
+                                                method: 'POST',
+                                                headers: { Authorization: token },
+                                            });
+                                            const d = await res.json();
+                                            if (res.ok && d.success) {
+                                                toast.success(`Sent to ${d.sentCount} verified candidates!`, { id: 'ny-2027' });
+                                            } else {
+                                                toast.error(d?.error || 'Failed to send', { id: 'ny-2027' });
+                                            }
+                                        } catch {
+                                            toast.error('Network error', { id: 'ny-2027' });
+                                        }
+                                    }}
+                                    className="px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:brightness-105 text-[#451a03] text-xs font-black shadow-md shrink-0 cursor-pointer"
+                                >
+                                    ✨ Send New Year 2027 Email
+                                </button>
+                            </div>
+                            <BroadcastTab />
+                        </div>
                     ) : activeMainTab === 'sms' ? (
                         <SmsBroadcastTab />
                     ) : activeMainTab === 'audit' ? (

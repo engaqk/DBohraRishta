@@ -2048,12 +2048,12 @@ export default function RishtaDashboard() {
                 }
                 currentSubscribedGender = targetGender;
 
-                // Server-side Firestore query strictly scoped to target opposite gender
+                // Server-side Firestore query strictly scoped to target opposite gender (one-time getDocs to prevent heartbeat-triggered re-reads)
                 const discoveryQuery = targetGender === 'all'
-                    ? query(collection(db, "users"), where("isItsVerified", "==", true), limit(100))
-                    : query(collection(db, "users"), where("gender", "==", targetGender), where("isItsVerified", "==", true), limit(100));
+                    ? query(collection(db, "users"), where("isItsVerified", "==", true), limit(60))
+                    : query(collection(db, "users"), where("gender", "==", targetGender), where("isItsVerified", "==", true), limit(60));
 
-                unsubDiscovery = onSnapshot(discoveryQuery, (snap) => {
+                getDocs(discoveryQuery).then((snap) => {
                     let profiles: UserProfile[] = [];
                     snap.forEach(d => {
                         const data = d.data();

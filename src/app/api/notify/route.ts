@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { transporter, GMAIL_USER } from '@/lib/nodemailer';
 import { isEmailBlocked, recordEmailFailure } from '@/lib/emailStatusServer';
+import { adminDb } from '@/lib/firebase/admin';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,23 @@ export async function POST(req: Request) {
 
         if (!to || !subject || !html) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+        }
+
+        // 🛡️ Server-side guard: never send duplicate New Registration / Onboarding Started emails for already-verified candidates
+        if ((subject.includes('New Registration') || subject.includes('Onboarding Started')) && adminDb && typeof adminDb.collection === 'function') {
+            try {
+                const emailMatch = String(html).match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+                if (emailMatch && emailMatch[0].toLowerCase() !== '53dbohrarishta@gmail.com') {
+                    const candidateEmail = emailMatch[0].toLowerCase();
+                    const snap = await adminDb.collection('users').where('email', '==', candidateEmail).limit(1).get();
+                    if (!snap.empty) {
+                        const uData = snap.docs[0].data();
+                        if (uData.isItsVerified === true || uData.status === 'verified' || uData.status === 'approved') {
+                            return NextResponse.json({ success: true, skipped: 'already_verified' });
+                        }
+                    }
+                }
+            } catch {}
         }
 
         if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {

@@ -3976,6 +3976,28 @@ export default function RishtaDashboard() {
                                 📍 {myProfile?.liveCity ? `Currently in ${myProfile.liveCity}` : 'Show Your Location to Prospects?'}
                             </button>
                         )}
+                        {user && (
+                            <button
+                                type="button"
+                                onClick={async () => {
+                                    const next = !myProfile?.openToShareProof;
+                                    try {
+                                        await updateDoc(doc(db, 'users', user.uid), { openToShareProof: next });
+                                        setMyProfile((prev: any) => prev ? { ...prev, openToShareProof: next } : prev);
+                                        toast.success(next ? 'Edu/Work Proof badge enabled!' : 'Edu/Work Proof badge hidden.');
+                                    } catch {
+                                        toast.error('Could not update setting.');
+                                    }
+                                }}
+                                className={`flex items-center gap-1 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                                    myProfile?.openToShareProof
+                                        ? 'bg-emerald-600 text-white border-emerald-600'
+                                        : 'bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100'
+                                }`}
+                            >
+                                🎓 {myProfile?.openToShareProof ? '✓ Edu/Work Proof Enabled' : 'Open to Sharing Edu/Work Proof?'}
+                            </button>
+                        )}
                         {myProfile?.liveCity && (
                             <button
                                 type="button"

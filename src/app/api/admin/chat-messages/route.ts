@@ -30,14 +30,23 @@ export async function GET(request: Request) {
             .get();
 
         if (snap.empty && userA && userB) {
-            const pairId = [userA, userB].sort().join('_');
-            if (pairId !== roomId) {
-                snap = await adminDb
+            const candidates = [
+                [userA, userB].sort().join('_'),
+                `${userA}_${userB}`,
+                `${userB}_${userA}`,
+            ];
+            for (const cid of candidates) {
+                if (cid === roomId) continue;
+                const trySnap = await adminDb
                     .collection('chats')
-                    .doc(pairId)
+                    .doc(cid)
                     .collection('messages')
                     .limit(100)
                     .get();
+                if (!trySnap.empty) {
+                    snap = trySnap;
+                    break;
+                }
             }
         }
 

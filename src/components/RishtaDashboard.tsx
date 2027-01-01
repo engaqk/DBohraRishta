@@ -861,6 +861,8 @@ export default function RishtaDashboard() {
     const [showOnlyBookmarked, setShowOnlyBookmarked] = useState(false);
     const [showOnlySameCity, setShowOnlySameCity] = useState(false);
     const [showOnlyActiveToday, setShowOnlyActiveToday] = useState(false);
+    const [agePrefMin, setAgePrefMin] = useState<number | null>(null);
+    const [agePrefMax, setAgePrefMax] = useState<number | null>(null);
     const [mutualBookmarkIds, setMutualBookmarkIds] = useState<Set<string>>(new Set());
     const [showOnlyMutualBookmarks, setShowOnlyMutualBookmarks] = useState(false);
     const [seenProfileIds, setSeenProfileIds] = useState<Set<string>>(new Set());
@@ -3312,6 +3314,7 @@ export default function RishtaDashboard() {
                                                         )}
                                                         <DiscoveryCard
                                                             {...p}
+                                                        matchesAgePref={Boolean(agePrefMin && agePrefMax && p.age && p.age >= agePrefMin && p.age <= agePrefMax)}
                                                             matchScore={computeMatchScore(myProfile, p)}
                                                             isMyProfileVerified={myProfile?.isItsVerified === true}
                                                             bio={p.bio}
@@ -3361,6 +3364,7 @@ export default function RishtaDashboard() {
                                                     )}
                                                     <DiscoveryCard
                                                         {...p}
+                                                        matchesAgePref={Boolean(agePrefMin && agePrefMax && p.age && p.age >= agePrefMin && p.age <= agePrefMax)}
                                                         matchScore={computeMatchScore(myProfile, p)}
                                                         isMyProfileVerified={myProfile?.isItsVerified === true}
                                                         bio={p.bio}
@@ -3921,6 +3925,39 @@ export default function RishtaDashboard() {
                     const pendingIncomingCount = (allRequests || []).filter(r => r && (r.status === "pending_response" || (r.status === "pending" && r.isIncoming)) && r.otherUserName && r.otherUserName !== 'Unknown Member').length;
                     return (
                         <>
+                        {user && (
+                            <button
+                                type="button"
+                                onClick={async () => {
+                                    const minStr = prompt('Preferred Minimum Age (e.g. 23):', agePrefMin ? String(agePrefMin) : '23');
+                                    if (minStr === null) return;
+                                    const maxStr = prompt('Preferred Maximum Age (e.g. 30):', agePrefMax ? String(agePrefMax) : '30');
+                                    if (maxStr === null) return;
+                                    const minVal = parseInt(minStr, 10);
+                                    const maxVal = parseInt(maxStr, 10);
+                                    if (isNaN(minVal) || isNaN(maxVal) || minVal < 18 || maxVal < minVal) {
+                                        toast.error('Please enter a valid age range.');
+                                        return;
+                                    }
+                                    setAgePrefMin(minVal);
+                                    setAgePrefMax(maxVal);
+                                    try {
+                                        localStorage.setItem(`age_pref_${user.uid}`, JSON.stringify({ min: minVal, max: maxVal }));
+                                        await updateDoc(doc(db, 'users', user.uid), { agePrefMin: minVal, agePrefMax: maxVal });
+                                        toast.success(`Age preference saved: ${minVal}–${maxVal} yrs`);
+                                    } catch {
+                                        toast.error('Could not save age preference.');
+                                    }
+                                }}
+                                className={`flex items-center gap-1 px-3 py-2 rounded-2xl shadow-sm text-[10px] font-black uppercase tracking-wider shrink-0 active:scale-95 cursor-pointer border transition-all ${
+                                    agePrefMin && agePrefMax
+                                        ? 'bg-amber-100 border-amber-300 text-amber-900'
+                                        : 'bg-white border-amber-200 text-amber-800 hover:bg-amber-50'
+                                }`}
+                            >
+                                🎯 {agePrefMin && agePrefMax ? `Age Pref: ${agePrefMin}–${agePrefMax}` : 'Set Age Preference'}
+                            </button>
+                        )}
                         <button
                             type="button"
                             onClick={() => setShowOnlyActiveToday(prev => !prev)}

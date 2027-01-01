@@ -24,6 +24,7 @@ interface DiscoveryCardProps {
     hizratLocation?: string;
     liveCity?: string;
     openToShareProof?: boolean;
+    matchesAgePref?: boolean;
     itsImageUrl?: string;
     libasImageUrl?: string;
     matchScore?: number;
@@ -76,7 +77,7 @@ interface DiscoveryCardProps {
 }
 
 const DiscoveryCard = React.memo(function DiscoveryCard({
-    id, name, dob, jamaat, education, location, hizratLocation, liveCity, openToShareProof, libasImageUrl, matchScore = 85,
+    id, name, dob, jamaat, education, location, hizratLocation, liveCity, openToShareProof, matchesAgePref, libasImageUrl, matchScore = 85,
     isMyProfileVerified = false, heightFeet, heightInch,
     partnerQualities, isBlurSecurityEnabled = true, isItsVerified = false, bio,
     isOnline = false, viewerItsNumber = '', extraImageUrl,
@@ -810,6 +811,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('City'), value: liveCity ? `📍 ${liveCity}` : (city || location || hizratLocation) },
                                     ...(privateNote ? [{ label: '📝 My Note', value: privateNote }] : []),
                                     ...(openToShareProof ? [{ label: '🎓 Transparency', value: '✓ Open to Sharing Edu/Work Proof' }] : []),
+                                    ...(matchesAgePref ? [{ label: '🎯 Age Match', value: 'Matches Your Age Preference' }] : []),
                                     { label: t('DOB'), value: dob },
                                 ].filter(d => d.value).map(d => (
                                     <div key={d.label} className="min-w-0">
@@ -864,6 +866,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
                                     { label: t('City'), value: liveCity ? `📍 ${liveCity}` : (city || location || hizratLocation) },
                                     ...(privateNote ? [{ label: '📝 My Note', value: privateNote }] : []),
                                     ...(openToShareProof ? [{ label: '🎓 Transparency', value: '✓ Open to Sharing Edu/Work Proof' }] : []),
+                                    ...(matchesAgePref ? [{ label: '🎯 Age Match', value: 'Matches Your Age Preference' }] : []),
                                     { label: t('DOB'), value: dob },
                                     {
                                         label: t('Created'), value: createdAt ? (() => {
